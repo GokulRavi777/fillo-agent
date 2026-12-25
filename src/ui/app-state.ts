@@ -3,7 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from 'react-native';
 import { brainFor } from '../core/brains';
 import { NotAllowed, newGame, step, type Action, type Deps, type Game } from '../core/engine';
+import { fits, lessonStep, newLesson, type LessonAction, type LessonState } from '../core/lesson';
 import type { Decision, Level, LevelDef } from '../core/mission';
+import { dayOf } from '../core/pathway';
+import { lessonById } from '../lessons';
 import type { PersonalModel } from '../core/model/personal';
 import { answerQuick, nextQuick } from '../core/quick';
 import { STARTERS } from '../core/model/starters';
@@ -11,7 +14,7 @@ import { ninetyDryDays } from '../missions/ninety-dry-days';
 import { makeJob } from '../missions/quick-jobs';
 import { clearCopies, openDevice } from '../storage/device';
 import {
-  addPlayer, deleteEverything, deletePlayer, listPlayers, loadProgress, saveProgress, setLevel,
+  addPlayer, checkPin, deleteEverything, deletePlayer, listPlayers, loadLessons, loadProgress, saveLesson, saveProgress, setLevel, setPin,
   type Db, type Draft, type Player, type Progress,
 } from '../storage/repo';
 import { liveAddress, liveBrain } from '../live/live-brain';
@@ -31,7 +34,14 @@ export interface AppData {
   progress: Progress | null;
   error: string | null;
   choosePlayer(p: Player | null): void;
-  createPlayer(avatar: string, level: Level): void;
+  /** Saved lessons of the student who is logged in. */
+  lessons: Record<string, LessonState>;
+  /** Returns false if the writing suggests distress. Nothing written is kept then. */
+  lessonAct(id: string, action: LessonAction): boolean;
+  createPlayer(name: string, avatar: string, level: Level, pin: string | null): void;
+  /** Opens the student only if the PIN is right. */
+  logIn(p: Player, pin: string): boolean;
+  clearPin(p: Player): void;
   changeLevel(level: Level): void;
   startMission(): void;
   leaveMission(): void;
@@ -54,6 +64,8 @@ export function useAppData(): AppData {
   const [player, setPlayer] = useState<Player | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [lessons, setLessons] = useState<Record<string, LessonState>>({});
+  const book = useRef<Record<string, LessonState>>({});
   const [liveCode, setLiveCode] = useState<string | null>(null);
   const code = useRef<string | null>(null);
   const live = useRef<{ player: Player | null; progress: Progress | null }>({ player: null, progress: null });
@@ -86,6 +98,8 @@ export function useAppData(): AppData {
       setPlayer(p);
       setProgress(live.current.progress);
       setError(null);
+      book.current = p ? loadLessons(store(), p.id) : {};
+      setLessons(book.current);
     };
     const forget = () => {
       // Nothing waiting to be saved may be written after a delete.
@@ -94,13 +108,38 @@ export function useAppData(): AppData {
       live.current = { player: null, progress: null };
       setPlayer(null);
       setProgress(null);
+      book.current = {};
+      setLessons({});
     };
     return {
       db: store(), players, player, progress, error, live: liveCode,
       setLive: (c) => { code.current = c; setLiveCode(c); },
       choosePlayer: open,
-      createPlayer: (avatar, level) => {
-        const p = addPlayer(store(), avatar, level);
+      logIn: (p, pin) => {
+        if (!checkPin(store(), p.id, pin)) return false;
+        open(p);
+        return true;
+      },
+      clearPin: (p) => { setPin(store(), p.id, null); setPlayers(listPlayers(store())); },
+      lessons,
+      lessonAct: (id, action) => {
+        const l = lessonById(id);
+        const p = live.current.player;
+        if (!l || !p) return true;
+        if (action.type !== 'draft') hush();
+        const old = book.current[id];
+        const now = old && fits(l, old) ? old : newLesson();
+        const r = lessonStep(l, now, action, dayOf(new Date()));
+        if (r === null) return true;
+        const next = r === 'support' ? { ...now, draft: '' } : r;
+        // Saved before it is shown, so closing the app loses nothing.
+        saveLesson(store(), p.id, id, next);
+        book.current = { ...book.current, [id]: next };
+        setLessons(book.current);
+        return r !== 'support';
+      },
+      createPlayer: (name, avatar, level, pin) => {
+        const p = addPlayer(store(), avatar, level, name, pin);
         setPlayers(listPlayers(store()));
         open(p);
       },
@@ -178,7 +217,7 @@ export function useAppData(): AppData {
       },
       refresh: () => setPlayers(listPlayers(store())),
     };
-  }, [players, player, progress, error, flush, put, liveCode]);
+  }, [players, player, progress, error, flush, put, liveCode, lessons]);
 }
 
 export const AppContext = createContext<AppData | null>(null);

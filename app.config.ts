@@ -9,7 +9,7 @@ const live = process.env.RELEASE_PROFILE === 'live';
 const config: ExpoConfig = {
   name: 'Fillo Agent',
   slug: 'fillo-agent',
-  version: '1.1.0',
+  version: '1.2.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
@@ -19,7 +19,7 @@ const config: ExpoConfig = {
     // Never change the package name or the signing key: updates would not install over the old app.
     package: 'org.filloagent.app',
     // Raise this for every release.
-    versionCode: 2,
+    versionCode: 3,
     adaptiveIcon: {
       backgroundColor: '#17708A',
       foregroundImage: './assets/android-icon-foreground.png',

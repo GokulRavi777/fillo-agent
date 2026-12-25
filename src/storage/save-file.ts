@@ -1,10 +1,12 @@
 // The save file moves one player to another phone. It is only made when someone asks for it.
 // A file from outside is untrusted, so every part is checked before anything is saved.
 import type { Game } from '../core/engine';
+import { isLessonState, type LessonState } from '../core/lesson';
 import type { Level } from '../core/mission';
 import type { PersonalModel } from '../core/model/personal';
+import { tidyName } from '../core/pin';
 import { SEATS } from '../core/simulation';
-import { addPlayer, allProgress, saveProgress, type Db, type Player, type Progress } from './repo';
+import { addPlayer, allProgress, loadLessons, saveLesson, saveProgress, type Db, type Player, type Progress } from './repo';
 
 export const FORMAT = 'fillo-agent-save';
 export const MAX_FILE_CHARS = 5_000_000;
@@ -17,9 +19,12 @@ export interface SaveFile {
   avatar: string;
   level: Level;
   progress: Progress[];
+  /** Missing in files made before version 1.2. The PIN is never put in a file. */
+  name?: string;
+  lessons?: Record<string, LessonState>;
 }
 export function exportPlayer(db: Db, player: Player): string {
-  const file: SaveFile = { format: FORMAT, version: 1, avatar: player.avatar, level: player.level, progress: allProgress(db, player.id) };
+  const file: SaveFile = { format: FORMAT, version: 1, avatar: player.avatar, level: player.level, progress: allProgress(db, player.id), name: player.name, lessons: loadLessons(db, player.id) };
   return JSON.stringify(file);
 }
 
@@ -88,6 +93,8 @@ export function parseSaveFile(text: string): SaveFile | null {
     return null;
   }
   if (!obj(v) || v.format !== FORMAT || v.version !== 1 || !str(v.avatar) || v.avatar.length > 20 || !LEVELS.includes(v.level as Level)) return null;
+  if (v.name !== undefined && (!str(v.name) || v.name.length > 16)) return null;
+  if (v.lessons !== undefined && !(obj(v.lessons) && Object.entries(v.lessons).every(([id, s]) => /^[a-z]-[a-z]-[a-z0-9]{1,20}$/.test(id) && isLessonState(s)))) return null;
   const seen = new Set<unknown>();
   const ok = list(v.progress, (p) => {
     if (!obj(p) || !LEVELS.includes(p.level as Level) || seen.has(p.level)) return false;
@@ -101,8 +108,9 @@ export function parseSaveFile(text: string): SaveFile | null {
 export function importPlayer(db: Db, text: string): Player | null {
   const file = parseSaveFile(text);
   if (!file) return null;
-  const player = addPlayer(db, file.avatar, file.level);
+  const player = addPlayer(db, file.avatar, file.level, tidyName(file.name ?? ''));
   // Drafts and a half-finished quick job are not worth carrying over.
   for (const p of file.progress) saveProgress(db, player.id, { ...p, draft: {}, quick: null });
+  for (const [id, s] of Object.entries(file.lessons ?? {})) saveLesson(db, player.id, id, { ...s, draft: '' });
   return player;
 }

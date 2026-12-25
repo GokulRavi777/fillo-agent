@@ -8,7 +8,9 @@ import { newGame, step, type Action, type Session } from '../core/engine';
 import { newModel } from '../core/model/personal';
 import { STARTERS } from '../core/model/starters';
 import { ninetyDryDays } from '../missions/ninety-dry-days';
-import { addPlayer, deleteEverything, deletePlayer, listPlayers, loadProgress, migrate, saveProgress, type Db } from './repo';
+import { newLesson } from '../core/lesson';
+import { tidyName } from '../core/pin';
+import { addPlayer, checkPin, deleteEverything, deletePlayer, listPlayers, loadLessons, loadProgress, migrate, saveLesson, saveProgress, setPin, type Db } from './repo';
 import { exportPlayer, importPlayer, parseSaveFile } from './save-file';
 
 let dir: string;
@@ -129,8 +131,52 @@ test('an update keeps the work saved by version 1 of the app', async () => {
   raw.close();
   for (let start = 0; start < 2; start++) {
     const db = openDb('old.db');
-    expect(listPlayers(db)).toEqual([{ id: 1, avatar: 'owl', level: 'leaders' }]);
+    expect(listPlayers(db)).toEqual([{ id: 1, name: '', avatar: 'owl', level: 'leaders', hasPin: false }]);
     expect(loadProgress(db, 1, 'leaders')).toEqual({ level: 'leaders', ...s, draft: { why: 'half' }, quick: null });
     open.pop()!.close();
   }
+});
+
+test('login: a nickname and PIN, and lessons kept apart for each student', () => {
+  const db = openDb('a.db');
+  const a = addPlayer(db, 'owl', 'leaders', 'Asha', '4821');
+  const b = addPlayer(db, 'fox', 'builders', 'Ravi', '4821');
+  expect(listPlayers(db)).toEqual([a, b]);
+  expect(a).toMatchObject({ name: 'Asha', hasPin: true });
+  expect([checkPin(db, a.id, '4821'), checkPin(db, a.id, '4822'), checkPin(db, a.id, ''), checkPin(db, 99, '4821')]).toEqual([true, false, false, false]);
+  const pins = db.all<{ pin: string }>('SELECT pin FROM players', []).map((r) => r.pin);
+  expect(pins[0]).not.toBe(pins[1]);
+  expect(pins.join()).not.toContain('4821');
+  setPin(db, a.id, null);
+  expect(checkPin(db, a.id, '')).toBe(true);
+  const s = { ...newLesson(), card: 2, draft: 'half typed', days: ['2026-12-25'] };
+  saveLesson(db, a.id, 'l-m-linear', s);
+  expect(loadLessons(db, a.id)).toEqual({ 'l-m-linear': s });
+  expect(loadLessons(db, b.id)).toEqual({});
+  open.pop()!.close();
+  expect(loadLessons(openDb('a.db'), a.id)).toEqual({ 'l-m-linear': s });
+});
+test('deleting a student removes the lessons, even from the raw file', () => {
+  const db = openDb('a.db');
+  const a = addPlayer(db, 'owl', 'leaders', 'Asha', '4821');
+  saveLesson(db, a.id, 'l-m-linear', { ...newLesson(), explanation: SECRET });
+  deletePlayer(db, a.id);
+  open.pop()!.close();
+  for (const f of readdirSync(dir)) expect(readFileSync(join(dir, f)).includes(SECRET), f).toBe(false);
+});
+test('a save file carries the nickname and lessons, but never the PIN', () => {
+  const db = openDb('a.db');
+  const a = addPlayer(db, 'owl', 'leaders', 'Asha', '4821');
+  saveLesson(db, a.id, 'l-m-linear', { ...newLesson(), card: 1 });
+  const text = exportPlayer(db, a);
+  expect(text).not.toContain('pin');
+  const copy = importPlayer(db, text)!;
+  expect(copy).toMatchObject({ name: 'Asha', hasPin: false });
+  expect(loadLessons(db, copy.id)['l-m-linear'].card).toBe(1);
+  expect(parseSaveFile(text.replace('"card":1', '"card":"x"'))).toBeNull();
+});
+test('nicknames are tidied', () => {
+  expect(tidyName('  Asha   K \n')).toBe('Asha K');
+  expect(tidyName('x'.repeat(40))).toHaveLength(16);
+  expect(tidyName('   ')).toBe('');
 });

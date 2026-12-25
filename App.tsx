@@ -2,13 +2,18 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { currentChapter } from './src/core/engine';
+import type { Subject } from './src/core/lesson';
+import { lessonById } from './src/lessons';
 import { Behind } from './src/screens/Behind';
 import { GrownUp } from './src/screens/GrownUp';
 import { LeadScreen } from './src/screens/Lead';
 import { Learned } from './src/screens/Learned';
 import { BehindContext } from './src/screens/parts';
 import { PlayerHome } from './src/screens/PlayerHome';
-import { Players } from './src/screens/Players';
+import { Home, type Tab } from './src/screens/Home';
+import { LessonView } from './src/screens/LessonView';
+import { Login } from './src/screens/Login';
+import { PathMap } from './src/screens/PathMap';
 import { BigQuestion, Warmup } from './src/screens/Questions';
 import { QuickJobs } from './src/screens/QuickJobs';
 import { Report } from './src/screens/Report';
@@ -19,7 +24,7 @@ import { Working } from './src/screens/Working';
 import { AppContext, useApp, useAppData } from './src/ui/app-state';
 import { YoungContext } from './src/ui/kit';
 
-type Page = 'home' | 'game' | 'behind' | 'learned' | 'quick' | 'grown-up';
+type Page = 'main' | 'path' | 'lesson' | 'home' | 'game' | 'behind' | 'learned' | 'quick' | 'grown-up';
 
 export default function App() {
   const app = useAppData();
@@ -35,13 +40,22 @@ export default function App() {
 
 function Pages() {
   const app = useApp();
-  const [page, setPage] = useState<Page>('home');
+  const [page, setPage] = useState<Page>('main');
+  const [tab, setTab] = useState<Tab>('learn');
+  const [subject, setSubject] = useState<Subject>('maths');
+  const [lesson, setLesson] = useState('');
   const home = () => setPage('home');
-  if (page === 'grown-up') return <GrownUp onBack={home} />;
-  if (!app.player) return <Players onGrownUp={() => setPage('grown-up')} />;
+  const main = () => setPage('main');
+  const open = (id: string) => { setLesson(id); setSubject(lessonById(id)!.subject); setPage('lesson'); };
+  if (page === 'grown-up') return <YoungContext.Provider value={false}><GrownUp onBack={main} /></YoungContext.Provider>;
+  if (!app.player && (page !== 'main' || tab !== 'learn')) { setPage('main'); setTab('learn'); }
+  if (!app.player) return <Login onGrownUp={() => setPage('grown-up')} />;
+  if (page === 'main') return <Home tab={tab} setTab={setTab} onSubject={(x) => { setSubject(x); setPage('path'); }} onLesson={open} onMission={home} onGrownUp={() => setPage('grown-up')} />;
+  if (page === 'path') return <PathMap subject={subject} onBack={main} onLesson={open} />;
+  if (page === 'lesson') return <LessonView id={lesson} onBack={() => setPage('path')} />;
   if (page === 'learned') return <Learned onBack={home} />;
   if (page === 'quick') return <QuickJobs onBack={home} />;
-  if (page === 'home' || !app.progress?.game) return <PlayerHome onPlay={() => setPage('game')} onLearned={() => setPage('learned')} onQuick={() => setPage('quick')} />;
+  if (page === 'home' || !app.progress?.game) return <PlayerHome onBack={main} onPlay={() => setPage('game')} onLearned={() => setPage('learned')} onQuick={() => setPage('quick')} />;
   if (page === 'behind') return <Behind onBack={() => setPage('game')} />;
   return <BehindContext.Provider value={() => setPage('behind')}><Mission onHome={home} /></BehindContext.Provider>;
 }

@@ -46,12 +46,12 @@ export function Say({ children, style, big }: { children: string; style?: StyleP
   );
 }
 
-export function Button({ label, onPress, kind = 'main', disabled, hint }: {
-  label: string; onPress: () => void; kind?: 'main' | 'plain' | 'danger'; disabled?: boolean; hint?: string;
+export function Button({ label, onPress, kind = 'main', disabled, hint, tint }: {
+  label: string; onPress: () => void; kind?: 'main' | 'plain' | 'danger'; disabled?: boolean; hint?: string; tint?: { main: string; edge: string };
 }) {
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} accessibilityHint={hint} disabled={disabled} onPress={onPress}
-      style={({ pressed }) => [s.button, kind === 'main' && s.chunky, kind === 'plain' && s.plain, kind === 'danger' && [s.danger, s.chunkyDanger], disabled && s.off, pressed && s.sink]}>
+      style={({ pressed }) => [s.button, kind === 'main' && s.chunky, kind === 'plain' && s.plain, kind === 'danger' && [s.danger, s.chunkyDanger], kind === 'main' && tint && { backgroundColor: tint.main, borderBottomColor: tint.edge }, disabled && s.off, pressed && s.sink]}>
       <Text style={[s.buttonText, kind === 'plain' && s.plainText]}>{label}</Text>
     </Pressable>
   );
@@ -108,15 +108,15 @@ export function Stepper({ label, value, min, max, onChange }: { label: string; v
   );
 }
 
-export function TextBox({ value, onChange, label, numeric, line, placeholder }: {
-  value: string; onChange: (t: string) => void; label: string; numeric?: boolean; line?: boolean; placeholder?: string;
+export function TextBox({ value, onChange, label, numeric, line, secret, max, placeholder }: {
+  value: string; onChange: (t: string) => void; label: string; numeric?: boolean; line?: boolean; secret?: boolean; max?: number; placeholder?: string;
 }) {
   const [focus, setFocus] = useState(false);
   return (
     <View>
       <Text style={s.label}>{label}</Text>
-      <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} multiline={!numeric && !line} keyboardType={numeric ? 'number-pad' : 'default'}
-        maxLength={numeric ? 9 : 1000} placeholder={placeholder} placeholderTextColor={color.soft} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
+      <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} multiline={!numeric && !line} secureTextEntry={secret} keyboardType={numeric ? 'number-pad' : 'default'}
+        maxLength={max ?? (numeric ? 9 : 1000)} placeholder={placeholder} placeholderTextColor={color.soft} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
         style={[s.input, !numeric && !line && s.inputTall, focus && s.inputOn]} textAlignVertical={numeric || line ? 'center' : 'top'} />
     </View>
   );
@@ -167,7 +167,7 @@ const s = StyleSheet.create({
   scroll: { padding: space.l, gap: space.m, flexGrow: 1 },
   footer: { paddingHorizontal: space.l, paddingTop: space.s, gap: space.s, backgroundColor: color.ground },
   flex: { flex: 1 },
-  heading: { fontSize: 25, lineHeight: 32, fontWeight: '800', color: color.ink },
+  heading: { fontSize: 25, lineHeight: 32, fontWeight: '900', color: color.ink },
   body: { fontSize: 17, lineHeight: 25, color: color.ink },
   young: { fontSize: 21, lineHeight: 29, fontWeight: '600' },
   big: { fontSize: 21, lineHeight: 30, fontWeight: '700' },
@@ -175,39 +175,39 @@ const s = StyleSheet.create({
   sayRow: { flexDirection: 'row', gap: space.m, alignItems: 'center' },
   speaker: { width: TOUCH, height: TOUCH, borderRadius: TOUCH / 2, backgroundColor: color.sun, alignItems: 'center', justifyContent: 'center' },
   speakerIcon: { fontSize: 24 },
-  button: { minHeight: TOUCH, borderRadius: radius.m, backgroundColor: color.water, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s },
+  button: { minHeight: TOUCH, borderRadius: radius.m, backgroundColor: color.brand, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s },
   // A solid lower edge makes buttons look like something to press.
-  chunky: { borderBottomWidth: 5, borderBottomColor: color.waterDark },
+  chunky: { borderBottomWidth: 5, borderBottomColor: color.brandDark },
   chunkyDanger: { borderBottomWidth: 5, borderBottomColor: color.clayDark },
   sink: { transform: [{ translateY: 2 }] },
-  buttonText: { color: color.white, fontSize: 18, fontWeight: '700', textAlign: 'center' },
-  plain: { backgroundColor: color.card, borderWidth: 2, borderColor: color.water },
-  plainText: { color: color.water },
+  buttonText: { color: color.white, fontSize: 18, fontWeight: '800', textAlign: 'center' },
+  plain: { backgroundColor: color.card, borderWidth: 2, borderColor: color.brand },
+  plainText: { color: color.brand },
   danger: { backgroundColor: color.clay },
   off: { opacity: 0.4 },
   pressed: { opacity: 0.7 },
   row: { flexDirection: 'row', gap: space.s, alignItems: 'center' },
   card: { backgroundColor: color.card, borderRadius: radius.m, padding: space.l, gap: space.s, borderWidth: 1, borderColor: color.line },
   choice: { minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.m, padding: space.m, borderRadius: radius.m, backgroundColor: color.card, borderWidth: 2, borderColor: color.line },
-  choiceOn: { borderColor: color.water, backgroundColor: color.waterLight },
+  choiceOn: { borderColor: color.brand, backgroundColor: color.brandLight },
   choiceText: { fontWeight: '600' },
   dot: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: color.soft },
-  dotOn: { backgroundColor: color.water, borderColor: color.water },
+  dotOn: { backgroundColor: color.brand, borderColor: color.brand },
   box: { width: 26, height: 26, borderRadius: 6, borderWidth: 2, borderColor: color.soft, alignItems: 'center', justifyContent: 'center' },
   tick: { color: color.white, fontWeight: '900', fontSize: 16, lineHeight: 20 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: space.s, backgroundColor: color.card, borderRadius: radius.m, padding: space.s, paddingLeft: space.m, borderWidth: 1, borderColor: color.line },
-  step: { width: TOUCH, height: TOUCH, borderRadius: radius.s, backgroundColor: color.water, alignItems: 'center', justifyContent: 'center' },
+  step: { width: TOUCH, height: TOUCH, borderRadius: radius.s, backgroundColor: color.brand, alignItems: 'center', justifyContent: 'center' },
   stepText: { color: color.white, fontSize: 28, fontWeight: '700', lineHeight: 32 },
   stepValue: { minWidth: 40, textAlign: 'center', fontSize: 26, fontWeight: '800', color: color.ink },
   label: { fontSize: 16, fontWeight: '700', color: color.ink, marginBottom: space.xs },
   input: { minHeight: TOUCH, borderWidth: 2, borderColor: color.soft, borderRadius: radius.s, backgroundColor: color.card, paddingHorizontal: space.m, paddingVertical: space.s, fontSize: 18, color: color.ink },
   inputTall: { minHeight: 120 },
-  inputOn: { borderColor: color.water },
+  inputOn: { borderColor: color.brand },
   top: { minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.s, gap: space.s, borderBottomWidth: 1, borderBottomColor: color.line },
   topTitle: { flex: 1, fontSize: 16, fontWeight: '700', color: color.soft, textAlign: 'center' },
   topBtn: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: space.s },
   // On narrow screens or with large text this wraps, so the page title stays readable.
   topLink: { flexShrink: 1, maxWidth: '40%' },
   topLinkText: { textAlign: 'right' },
-  topBtnText: { fontSize: 16, fontWeight: '700', color: color.water },
+  topBtnText: { fontSize: 16, fontWeight: '700', color: color.brand },
 });

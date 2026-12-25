@@ -8,15 +8,15 @@ import { Button, Choice, Heading, Row, Say, Screen, TopBar } from '../ui/kit';
 import { Avatar } from '../ui/Pictures';
 import { space } from '../ui/theme';
 import { Village } from '../ui/Village';
-import { LEVELS } from './Players';
+import { LEVELS } from './levels';
 
 /** Only the first day is shown, before anything goes wrong. */
 const FIRST_DAY = framesFor('leaders', 'builder', { tank: 150000 })[0];
 
-export function PlayerHome({ onPlay, onLearned, onQuick }: { onPlay: () => void; onLearned: () => void; onQuick: () => void }) {
+export function PlayerHome({ onBack, onPlay, onLearned, onQuick }: { onBack: () => void; onPlay: () => void; onLearned: () => void; onQuick: () => void }) {
   const app = useApp();
   const [levels, setLevels] = useState(false);
-  const back = () => { if (levels) setLevels(false); else app.choosePlayer(null); return true; };
+  const back = () => { if (levels) setLevels(false); else onBack(); return true; };
   useBack(back);
   const p = app.player!;
   const def = ninetyDryDays[p.level];
@@ -41,7 +41,7 @@ export function PlayerHome({ onPlay, onLearned, onQuick }: { onPlay: () => void;
       </Screen>
     );
   return (
-    <Screen top={<TopBar title={LEVELS.find((l) => l.id === p.level)!.name} onBack={back} backLabel="Players" />}
+    <Screen top={<TopBar title={LEVELS.find((l) => l.id === p.level)!.name} onBack={back} backLabel="Home" />}
       footer={<>
         {game ? <Button label={game.stage === 'report' ? 'See my report' : 'Carry on'} onPress={onPlay} /> : null}
         {quick && game ? (

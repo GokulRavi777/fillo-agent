@@ -1,8 +1,10 @@
 // Everything the app saves, in one place. It runs on any SQLite database, so the tests use a real one.
-// Players have a picture, not a name.
+// Players have a nickname and a picture. The PIN is stored only in a scrambled form.
 import type { Game } from '../core/engine';
+import { isLessonState, type LessonState } from '../core/lesson';
 import type { Level } from '../core/mission';
 import { newModel, type PersonalModel } from '../core/model/personal';
+import { lockPin, pinMatches } from '../core/pin';
 import { isQuickState, type QuickState } from '../core/quick';
 
 export interface Db {
@@ -12,8 +14,11 @@ export interface Db {
 }
 export interface Player {
   id: number;
+  /** Empty for players made before nicknames existed. */
+  name: string;
   avatar: string;
   level: Level;
+  hasPin: boolean;
 }
 /** What is on screen but not yet submitted, so closing the app loses nothing. */
 export type Draft = Record<string, unknown>;
@@ -26,7 +31,7 @@ export interface Progress {
   quick: QuickState | null;
 }
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /** Safe to run on every start. Later versions add steps here and never drop a table. */
 export function migrate(db: Db): void {
@@ -46,14 +51,46 @@ export function migrate(db: Db): void {
     `);
   }
   if (version < 2) db.exec('ALTER TABLE progress ADD COLUMN quick TEXT; PRAGMA user_version = 2;');
+  if (version < 3)
+    db.exec(`
+      ALTER TABLE players ADD COLUMN name TEXT NOT NULL DEFAULT '';
+      ALTER TABLE players ADD COLUMN pin TEXT;
+      CREATE TABLE lessons (
+        player INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+        lesson TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY (player, lesson)
+      );
+      PRAGMA user_version = 3;
+    `);
 }
 
-export const listPlayers = (db: Db): Player[] => db.all<Player>('SELECT id, avatar, level FROM players ORDER BY id', []);
+export const listPlayers = (db: Db): Player[] =>
+  db.all<Omit<Player, 'hasPin'> & { pin: string | null }>('SELECT id, name, avatar, level, pin FROM players ORDER BY id', [])
+    .map(({ pin, ...p }) => ({ ...p, hasPin: pin !== null }));
 
-export function addPlayer(db: Db, avatar: string, level: Level): Player {
-  db.run('INSERT INTO players (avatar, level) VALUES (?, ?)', [avatar, level]);
-  return db.all<Player>('SELECT id, avatar, level FROM players ORDER BY id DESC LIMIT 1', [])[0];
+export function addPlayer(db: Db, avatar: string, level: Level, name = '', pin: string | null = null): Player {
+  db.run('INSERT INTO players (avatar, level, name) VALUES (?, ?, ?)', [avatar, level, name]);
+  const p = listPlayers(db).at(-1)!;
+  setPin(db, p.id, pin);
+  return { ...p, hasPin: pin !== null };
 }
+/** The salt only has to differ between players, so equal PINs do not look equal. */
+export const setPin = (db: Db, player: number, pin: string | null): void =>
+  db.run('UPDATE players SET pin = ? WHERE id = ?', [pin === null ? null : lockPin(pin, `${player}-${Math.random().toString(36).slice(2, 10)}`), player]);
+export function checkPin(db: Db, player: number, pin: string): boolean {
+  const saved = db.all<{ pin: string | null }>('SELECT pin FROM players WHERE id = ?', [player])[0]?.pin;
+  return saved === null || (saved !== undefined && pinMatches(pin, saved));
+}
+
+export function loadLessons(db: Db, player: number): Record<string, LessonState> {
+  const out: Record<string, LessonState> = {};
+  for (const r of db.all<{ lesson: string; state: string }>('SELECT lesson, state FROM lessons WHERE player = ?', [player])) {
+    const s: unknown = JSON.parse(r.state);
+    if (isLessonState(s)) out[r.lesson] = s;
+  }
+  return out;
+}
+export const saveLesson = (db: Db, player: number, lesson: string, s: LessonState): void =>
+  db.run('INSERT INTO lessons (player, lesson, state) VALUES (?, ?, ?) ON CONFLICT (player, lesson) DO UPDATE SET state = excluded.state', [player, lesson, JSON.stringify(s)]);
 export const setLevel = (db: Db, player: number, level: Level): void =>
   db.run('UPDATE players SET level = ? WHERE id = ?', [level, player]);
 
@@ -81,10 +118,11 @@ export function saveProgress(db: Db, player: number, p: Progress): void {
 }
 export function deletePlayer(db: Db, player: number): void {
   db.run('DELETE FROM progress WHERE player = ?', [player]);
+  db.run('DELETE FROM lessons WHERE player = ?', [player]);
   db.run('DELETE FROM players WHERE id = ?', [player]);
   db.exec('VACUUM');
 }
 export function deleteEverything(db: Db): void {
-  db.exec('DELETE FROM progress; DELETE FROM players;');
+  db.exec('DELETE FROM progress; DELETE FROM lessons; DELETE FROM players;');
   db.exec('VACUUM');
 }
