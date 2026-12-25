@@ -30,6 +30,8 @@ The offline release has no internet permission, so the dotted line cannot be use
 ## Main parts
 | Part | File | Job |
 |---|---|---|
+| Lessons | `src/core/lesson.ts`, `src/lessons/` | The lesson steps, and 36 lessons as plain data |
+| Learning path | `src/core/pathway.ts` | Chooses the next lesson and sums up progress |
 | Simulation | `src/core/simulation.ts` | Works out what happens each day. The only source of facts |
 | Board | `src/core/board.ts` | A log that is only added to. Agents and screens read from it |
 | Engine | `src/core/engine.ts` | `step(session, action, deps)`: decides what may happen next |
@@ -43,7 +45,15 @@ The offline release has no internet permission, so the dotted line cannot be use
 
 `src/core` and `src/missions` contain no React Native, Expo or device code. `tsconfig.core.json` checks this.
 
-## One mission
+## One lesson
+```mermaid
+flowchart LR
+  Learn[Learn: 3 cards] --> Spot[Find the AI's mistake] --> Fix[Fix it] --> Practise[5 questions] --> Teach[Teach the AI] --> Done[Finished]
+  Practise -. wrong .-> Hint[Hint, checked by the Guard] -.-> Practise
+  Teach -. idea missing .-> Ask[One question] -.-> Teach
+```
+
+## The extra team mission
 ```mermaid
 stateDiagram-v2
   [*] --> Opening: first puzzle

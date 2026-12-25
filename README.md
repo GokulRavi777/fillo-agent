@@ -1,26 +1,32 @@
 # Fillo Agent
 
-**The crew cannot finish without you.** A mobile app where a crew of AI agents cannot finish a mission until a student aged 6 to 18 fills the empty seat. Android first. It works offline, with no account and no API key.
+**Learn by teaching an AI.** A mobile app for students aged 6 to 18 with short lessons in maths, science, humanities and social sciences. In every lesson an AI buddy makes a mistake, and it cannot get better until the student finds the mistake and explains the idea. Android first. It works offline, with no online account and no API key.
 
-![Four Leaders screens: choosing a picture, the empty seat, the evidence, and a crew that disagrees](docs/images/leaders.png)
+![Four Leaders screens: subjects, the learning path, finding the AI's mistake, and teaching the AI](docs/images/leaders.png)
 
-AI tutors usually help the student, so the student can stay passive. Here a small model on the phone chooses which skill to **remove** from the crew, so the plan fails until the student does that thinking. Tested code decides what is true, and the village is run twice, with and without the student, to show what they added.
+AI tutors usually give help, so the student can stay passive. Here the student corrects the AI and teaches it.
+
+## One lesson
+1. **Learn** the idea in three short cards.
+2. **Find the AI's mistake** in a worked problem, and fix it.
+3. **Practise** with five questions. Hints ask a question and never give the answer.
+4. **Teach the AI** in your own words. It asks about an idea you missed.
 
 ## What is in it
-- **Three levels:** Explorers (6 to 9, tap and listen), Builders (10 to 13) and Leaders (14 to 18)
-- **A personal model** that trains on the phone and picks a job that should be hard but possible
-- **A Guard** that checks every agent message and blocks answers
-- **Quick jobs:** two-minute tasks with new numbers each time
-- **A thinking report** that sets the first and last explanations side by side
-- **Optional, ages 14 and over:** a live crew built with LangGraph and Claude
-- **For teachers:** an MCP server that runs "what if" plans and makes worksheets
+- **36 lessons:** three in each subject for Explorers (6 to 9), Builders (10 to 13) and Leaders (14 to 18)
+- **A learning path** that suggests the next lesson and says why
+- **A progress page** in words and pictures, with no marks, ranks or streaks
+- **Student login on the phone:** nickname, picture and optional PIN. Progress is saved for each student
+- **A Guard** that checks every buddy hint and blocks answers
+- **Extra team mission** for ages 10 and up, *Ninety Dry Days*, with a small personal model that trains on the phone
+- **Optional:** a live crew for ages 14 and over, built with LangGraph and Claude, and MCP servers for teachers
 
-![Four Explorers screens: a picture puzzle, the empty seat, a plan that ran short, and a quick job](docs/images/explorers.png)
+![Four Explorers screens: welcome, finding the mistake, a picture question, and progress](docs/images/explorers.png)
 
 *Screens from a browser preview of the app.*
 
 ## Status
-Version 1.1.0 builds as a signed Android app without internet permission. It has **not yet been tested on a real phone**, and the live crew has not been tried with the real Claude service. All testing so far used software and simulated students. **It has not been shown to improve learning.** See [progress and decisions](PROGRESS.md).
+Version 1.2.0 has **not yet been tested on a real phone**, and the live crew has not been tried with the real Claude service. The buddies follow written rules and do not use an online AI. They look for key words in explanations, so they can miss a good point. A teacher has not checked the lessons yet. All testing so far used software and simulated students. **It has not been shown to improve learning.** See [progress and decisions](PROGRESS.md).
 
 ## Run it
 You need Node.js 22.13 or later, or 24.3 or later.

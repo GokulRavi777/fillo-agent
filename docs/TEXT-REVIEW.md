@@ -327,6 +327,774 @@ File: `src/missions/quick-jobs.ts`. The numbers are new every time, so these are
 - *Hint:* Count the families in each place.
 - *Example:* One nest has two birds. One nest has one bird. Two worms go to the first nest, and one to the other.
 
+# Lessons: Leaders
+File: `src/lessons/leaders.ts`
+
+## Maths: Linear equations
+Turn a real situation into an equation and solve it.
+
+- *An equation is a balance:* Both sides are equal. Whatever you do to one side, you must do to the other side as well.
+- *Undo in reverse:* In 2x + 3 = 11, x was multiplied by 2 and then 3 was added. Undo the 3 first: 2x = 8. Then undo the 2: x = 4.
+- *From words to symbols:* An auto charges ₹30 plus ₹15 per km. For d km the fare is 30 + 15d. If you paid ₹105, then 30 + 15d = 105, so d = 5.
+- **Find the mistake.** Arun solves 3(x − 2) = 15.
+  1. Multiply out the bracket: 3x − 2 = 15. **(wrong)**
+  2. Add 2 to both sides: 3x = 17.
+  3. Divide both sides by 3: x = 17/3.
+  - Hint: Check each line by asking how it follows from the line before. Which one breaks the balance first?
+  - Fix: **3x − 6 = 15** / 3x + 2 = 15 / x − 6 = 15
+  - Hint: The 3 multiplies the whole bracket. What happens to each term inside it?
+  - Why: 3(x − 2) = 3x − 6. Then 3x = 21 and x = 7. Check: 3(7 − 2) = 15.
+- Solve 4x + 5 = 29. **6** . *Hint:* Which operation happened last to x, so that you can undo it first? *Why:* 4x = 24, so x = 6.
+- Solve 5x − 7 = 2x + 8. **5** . *Hint:* Can you collect the x terms on one side first? *Why:* 3x = 15, so x = 5.
+- A gym costs ₹500 to join and ₹300 a month. Which equation gives the total cost C after m months? **C = 500 + 300m** / C = 800m / C = 300 + 500m. *Hint:* Which cost is paid once, and which is paid again and again? *Why:* The joining fee is fixed and the monthly fee is multiplied by m.
+- Using that gym, after how many months is the total ₹2,900? **8** months. *Hint:* Take away the part that is paid only once. What is left to share out? *Why:* 2900 − 500 = 2400, and 2400 ÷ 300 = 8.
+- Three consecutive whole numbers add up to 72. What is the smallest? **23** . *Hint:* If the smallest is x, how would you write the other two? *Why:* x + (x + 1) + (x + 2) = 3x + 3 = 72, so x = 23.
+- **Teach it.** Arun says 2(x + 5) = 18 becomes 2x + 5 = 18. Explain his mistake and how to solve it correctly. The buddy may ask: What should the 2 do to the terms in the bracket? After the bracket is right, how do I get x alone? What do you get for x, and how could I check it?
+
+## Maths: When averages mislead
+Choose between mean and median, and defend the choice.
+
+- *Mean:* Add all the values and divide by how many there are. One extreme value can pull the mean a long way.
+- *Median:* Put the values in order and take the middle one. With an even number of values, take the mean of the two in the middle.
+- *Which one is honest?:* For incomes or house prices, the median often describes a typical person better, because a few very large values do not move it much.
+- **Find the mistake.** Five workers earn ₹12, ₹13, ₹14, ₹15 and ₹96 thousand a month. The company says typical pay is high. Arun checks.
+  1. The total is 150, so the mean is 150 ÷ 5 = 30 thousand.
+  2. The middle value in order is 14 thousand, so that is the median.
+  3. The mean is higher, so a typical worker earns 30 thousand. **(wrong)**
+  - Hint: The sums may be fine. Which step says something about the workers that the list does not support?
+  - Fix: **Most workers earn close to the median** / Most workers earn more than the mean / The median must be a mistake
+  - Hint: Count how many of the five earn at least the mean. What does that tell you?
+  - Why: Only one worker earns more than 30 thousand. The one large salary pulls the mean up, so the median describes the group better.
+- Find the mean of 6, 8, 10 and 16. **10** . *Hint:* What is the total, and how many values share it? *Why:* 40 ÷ 4 = 10.
+- Find the median of 9, 3, 7, 21, 5. **7** . *Hint:* Did you put them in order first? *Why:* In order: 3, 5, 7, 9, 21. The middle value is 7.
+- A cricketer scores 5, 8, 10, 12 and 115. Which number best describes a usual innings? **The median, 10** / The mean, 30 / The highest, 115. *Hint:* How many innings were near each of these numbers? *Why:* Four of the five scores are far below 30. One huge score pulls the mean up.
+- The mean of 5 tests is 72. After a sixth test, the mean is 74. What was the sixth mark? **84** . *Hint:* What was the total after five tests, and what is it after six? *Why:* 74 × 6 = 444 and 72 × 5 = 360. The difference is 84.
+- A factory needs the total weight of 1,000 parcels. Which average is more useful? **The mean** / The median / Neither can help. *Hint:* Which average is built from a total? *Why:* Mean × number of parcels gives the total. The median cannot do that.
+- **Teach it.** A news report says "the average family in this town earns ₹2 lakh a month". Explain to Arun why you would ask which average they used. The buddy may ask: Which kind of average might they have used? What could push that number up? What would describe a typical family better?
+
+## Maths: Percentage change
+Work with percentage increase, decrease and reversing.
+
+- *Compare with the start:* Percentage change = change ÷ original × 100. From 80 to 100 is a rise of 20 on 80, which is 25%.
+- *Use a multiplier:* A 12% rise means multiply by 1.12. A 12% fall means multiply by 0.88. Several changes in a row multiply together.
+- *Going backwards:* If the price after a 25% rise is ₹500, the original is 500 ÷ 1.25 = ₹400. Taking 25% off ₹500 gives ₹375, which is not right.
+- **Find the mistake.** A phone costs ₹20,000. The price rises by 10%, then falls by 10%. Arun works out the final price.
+  1. After the rise it costs 20,000 × 1.10 = ₹22,000.
+  2. The fall is 10% of ₹22,000, which is ₹2,200.
+  3. +10% and −10% cancel out, so it costs ₹20,000 again. **(wrong)**
+  - Hint: Compare the numbers in all the steps. Which step does not agree with the others?
+  - Fix: **It costs ₹19,800** / It costs ₹20,200 / It costs ₹24,200
+  - Hint: Use the size of the fall that was found already. What is left of the raised price?
+  - Why: 22,000 − 2,200 = ₹19,800. The fall is taken from a bigger amount, so the two do not cancel.
+- A population grows from 400 to 500. What is the percentage increase? **25** %. *Hint:* What was the change, and which amount do you compare it with? *Why:* 100 ÷ 400 = 0.25, which is 25%.
+- A ₹1,500 jacket is reduced by 40%. What is the new price? **900** ₹. *Hint:* If 40% goes, what percentage stays? *Why:* 60% of 1,500 = 900.
+- After a 20% rise, a bus pass costs ₹360. What did it cost before? **300** ₹. *Hint:* The new price is what percentage of the old one? *Why:* 360 ÷ 1.20 = 300. Check: 300 + 60 = 360.
+- A share falls by 50%. What rise brings it back to where it was? **100%** / 50% / 75%. *Hint:* Pick a price and halve it. How far must it climb, compared with where it is now? *Why:* ₹200 falls to ₹100. It must rise by ₹100, which is 100% of ₹100.
+- ₹10,000 earns 10% interest a year, added each year. How much is there after 2 years? **12100** ₹. *Hint:* In the second year, is the interest worked out on the same amount? *Why:* 10,000 × 1.1 × 1.1 = 12,100.
+- **Teach it.** A shop raises prices by 20%, then offers "20% off everything". Explain to Arun whether customers pay the old price. The buddy may ask: So is the final price the same as the old one? What amount is the second 20% taken from? Can you show me with an example price?
+
+## Science: Force and motion
+Use Newton's laws to explain and calculate motion.
+
+- *No net force, no change:* An object stays still, or keeps moving at a steady speed in a straight line, unless a net force acts on it.
+- *F = ma:* A net force causes acceleration. Force (N) = mass (kg) × acceleration (m/s²). The same force gives a heavier object a smaller acceleration.
+- *Use the net force:* If you push with 50 N and friction is 20 N the other way, the net force is 30 N. That is the force to use in F = ma.
+- **Find the mistake.** A 10 kg box is pushed with 60 N. Friction is 20 N. Zoya finds the acceleration.
+  1. The push and friction act in opposite directions.
+  2. F = ma, so a = F ÷ m.
+  3. a = 60 ÷ 10 = 6 m/s². **(wrong)**
+  - Hint: Think about every force on the box. Which step leaves something out?
+  - Fix: **a = 40 ÷ 10 = 4 m/s²** / a = 80 ÷ 10 = 8 m/s² / a = 10 ÷ 60 m/s²
+  - Hint: What is the net force when friction acts against the push?
+  - Why: The net force is 60 − 20 = 40 N, so a = 40 ÷ 10 = 4 m/s².
+- What net force gives a 5 kg trolley an acceleration of 3 m/s²? **15** N. *Hint:* Which two quantities do you multiply? *Why:* F = ma = 5 × 3 = 15 N.
+- A net force of 24 N acts on 8 kg. What is the acceleration? **3** m/s². *Hint:* How can you rearrange F = ma? *Why:* a = F ÷ m = 24 ÷ 8 = 3 m/s².
+- A car moves at a steady 60 km/h on a straight road. What is the net force on it? **Zero** / Forwards / Backwards. *Hint:* Is its velocity changing? *Why:* No acceleration means the forces are balanced. The engine's push equals drag and friction.
+- Why do passengers lean forward when a bus brakes? **Their bodies tend to keep moving** / A forward force pushes them / The brakes pull them. *Hint:* What were their bodies doing before the bus slowed down? *Why:* This is inertia. The bus slows, but the bodies tend to keep their motion.
+- A book rests on a table. What is the Newton's third law partner of the table's push on the book? **The book's push on the table** / The book's weight / Friction on the table. *Hint:* Third law pairs act on two different objects. Which two are involved here? *Why:* If A pushes B, then B pushes A. The weight is Earth's pull, so it belongs to another pair.
+- **Teach it.** Zoya says: "A moving object always needs a force to keep it moving." Explain why this is wrong. The buddy may ask: Then why does a rolling ball on the ground stop? What would happen if no force acted on it at all? So what does a net force really do?
+
+## Science: Balancing equations
+Balance a chemical equation and explain why it must balance.
+
+- *Atoms are not lost:* In a chemical reaction atoms are rearranged. None are created or destroyed, so the mass stays the same.
+- *Count each element:* In H₂ + O₂ → H₂O, there are 2 oxygen atoms on the left but only 1 on the right. It is not balanced yet.
+- *Change the big numbers only:* Put numbers in front: 2H₂ + O₂ → 2H₂O. Never change the small numbers, because that would make a different substance.
+- **Find the mistake.** Zoya balances N₂ + H₂ → NH₃.
+  1. Left has 2 nitrogen atoms and right has 1.
+  2. I write 2NH₃ to balance the nitrogen.
+  3. Right now has 6 hydrogen atoms, so I change H₂ to H₆. **(wrong)**
+  - Hint: Remember which numbers may be changed. Which step makes a different substance?
+  - Fix: **Write 3H₂** / Write 6H₂ / Write H₂ + H₄
+  - Hint: Each molecule of hydrogen brings two atoms. How many molecules bring six?
+  - Why: N₂ + 3H₂ → 2NH₃. There are 2 nitrogen and 6 hydrogen atoms on each side.
+- How many oxygen atoms are in 3CO₂? **6** atoms. *Hint:* How many are in one molecule, and how many molecules are there? *Why:* 3 molecules × 2 atoms = 6.
+- Which equation is balanced? **2Mg + O₂ → 2MgO** / Mg + O₂ → MgO / Mg + O₂ → 2MgO. *Hint:* Count magnesium and then oxygen on both sides. Which one matches? *Why:* There are 2 Mg and 2 O on each side.
+- CH₄ + ?O₂ → CO₂ + 2H₂O. What is the missing number? **2** . *Hint:* Count all the oxygen atoms on the right. How many oxygen molecules bring that many? *Why:* The right side has 2 + 2 = 4 oxygen atoms, which is 2 molecules of O₂.
+- 12 g of carbon reacts completely with 32 g of oxygen to make carbon dioxide only. What mass is made? **44** g. *Hint:* Does any matter disappear in a reaction? *Why:* Mass is conserved: 12 + 32 = 44 g.
+- Wood burns and leaves a little ash. Where did the rest of the mass go? **Into gases such as carbon dioxide** / It was destroyed / It turned into heat. *Hint:* What leaves a fire that you cannot easily weigh? *Why:* The gases carry the atoms away. If you trapped them, the mass would match.
+- **Teach it.** Zoya wants to balance H₂ + O₂ → H₂O by writing H₂O₂. Explain why she cannot, and what to do. The buddy may ask: What happens to the substance if I change a small number? Which numbers am I allowed to change? What must match on the two sides, and why?
+
+## Science: Inheritance
+Predict traits using dominant and recessive alleles.
+
+- *Two copies:* You get one copy of most genes from each parent. Different versions of a gene are called alleles.
+- *Dominant and recessive:* In Mendel's peas, tall (T) is dominant and short (t) is recessive. TT and Tt are tall. Only tt is short.
+- *Punnett square:* Cross Tt with Tt. The four equally likely results are TT, Tt, Tt and tt. So 3 in 4 are expected to be tall.
+- **Find the mistake.** Two tall pea plants, both Tt, are crossed. Zoya predicts the results.
+  1. Each parent can pass on T or t.
+  2. The combinations are TT, Tt, Tt and tt.
+  3. Both parents are tall, so every new plant will be tall. **(wrong)**
+  - Hint: Compare each step with the list of combinations. Which one does not agree with it?
+  - Fix: **About 1 in 4 is expected to be short** / All of them will be short / Exactly half will be short
+  - Hint: Which of the four combinations gives a short plant?
+  - Why: tt plants are short, and tt is one of the four combinations. Two tall parents can have a short offspring.
+- Which plant is short? **tt** / Tt / TT. *Hint:* When does a recessive trait show? *Why:* A recessive trait shows only when both alleles are recessive.
+- Tt is crossed with tt. What percentage are expected to be tall? **50** %. *Hint:* Draw the square. How many of the four boxes contain a T? *Why:* Two of the four boxes are Tt, so half are expected to be tall.
+- Two brown-eyed parents have a blue-eyed child. In a simple one-gene model, what does this suggest? **Both parents carry a recessive allele** / The child is not theirs / Eye colour is random. *Hint:* Where did the child's two recessive alleles come from? *Why:* Each parent passed on a hidden recessive allele. Real eye colour involves several genes, so this model is a simplification.
+- A Tt × Tt cross gives only 4 plants, and all are tall. Is the 3 in 4 prediction wrong? **No, small samples vary by chance** / Yes, it must be wrong / Yes, there should be exactly 1 short. *Hint:* If you toss a coin four times, do you always get two heads? *Why:* The square gives probabilities. With hundreds of plants, the share gets close to 3 in 4.
+- Which one is mostly learned, not inherited? **Speaking Tamil** / Blood group / Natural hair colour. *Hint:* Which one would change if a baby grew up somewhere else? *Why:* The ability to learn language is inherited, but the language itself is learned.
+- **Teach it.** Explain to Zoya how two tall pea plants can have a short offspring. The buddy may ask: What could each tall parent be hiding? How does the offspring get its two copies? How often would you expect it to happen?
+
+## Humanities: Building an argument
+Write an argument with a claim, evidence and reasoning.
+
+- *Claim:* A claim is a clear position someone could disagree with. "Our school should start later" is a claim. "Schools exist" is not.
+- *Evidence and reasoning:* Evidence is what you can point to. Reasoning explains how it supports the claim. Without reasoning, evidence is just a list.
+- *The other side:* A strong argument states the best objection fairly and then answers it. Ignoring it makes the argument weaker.
+- **Find the mistake.** Meera argues that the town should build a library.
+  1. Claim: our town should build a public library.
+  2. Evidence: in our survey, 7 in 10 students had no quiet place to study.
+  3. Reasoning: libraries are good because they are good for people. **(wrong)**
+  4. Objection: it costs money, but a shared building serves many families.
+  - Hint: Ask what each step adds. Which one only repeats itself?
+  - Fix: **A library gives those students the quiet place they lack** / Everyone knows that libraries are great / Libraries are good, and that is a fact
+  - Hint: How could you connect the survey result to the thing Meera wants?
+  - Why: Reasoning must link the evidence to the claim. "Good because good" is circular.
+- Which one is a claim you could argue for? **Homework should be limited to one hour** / Homework is given on Mondays / Homework is a word. *Hint:* Which one could a reasonable person disagree with? *Why:* It takes a position. The others are only statements of fact.
+- "Everybody I know agrees, so it is true." What is the problem? **A few people agreeing does not prove it** / It is too long / It has no title. *Hint:* Could everyone you know be mistaken, or be alike? *Why:* Popularity among friends is weak evidence.
+- "We cannot trust her view on traffic. She failed maths." What is wrong here? **It attacks the person, not the argument** / It uses too much evidence / It is a strong objection. *Hint:* Does it say anything about traffic? *Why:* This is an ad hominem. It avoids the argument itself.
+- What is the best way to treat a strong objection? **State it fairly and answer it** / Leave it out / Make fun of it. *Hint:* What would a careful reader think if you hid it? *Why:* Answering the best objection makes your case more convincing.
+- Which evidence best supports "The new crossing made the road safer"? **Accidents there fell from 14 to 5 in similar periods** / The crossing is painted white / The mayor likes it. *Hint:* Which one measures safety before and after? *Why:* It compares the same thing over similar times. Other causes should still be checked.
+- **Teach it.** Meera wrote: "Phones should be banned in class because phones are bad." Help her to make this a strong argument. The buddy may ask: What could I point to that supports it? How do I show that my support leads to my claim? What might someone who disagrees say, and how would I reply?
+
+## Humanities: Judging a source
+Decide how far to trust a source, and say why.
+
+- *Who, why, when, how:* Who made it? Why? When? How do they know? These four questions work for a website, a speech or an AI answer.
+- *Loaded words:* "Protesters gathered" and "a mob swarmed" can describe the same event. Word choice shows a point of view.
+- *Read sideways:* Do not stay on one page. Open other sources and see what they say about the claim and about who made it.
+- **Find the mistake.** Meera checks this online claim: "Our memory drink doubles your marks! 100% proven."
+  1. The company that sells it wrote the page, so it gains from the claim.
+  2. It says "proven" but does not link to any study.
+  3. The page looks professional, so the claim is reliable. **(wrong)**
+  - Hint: Which step uses something that anyone could buy or copy?
+  - Fix: **Design tells us little, so look for independent evidence** / The page needs more pictures / It must be true if many people shared it
+  - Hint: If looks do not prove anything, what kind of support would?
+  - Why: A neat design is cheap. Independent studies would be real evidence.
+- Which phrase is the most loaded? **The reckless scheme** / The new plan / The proposal. *Hint:* Which one tells you how to feel? *Why:* "Reckless" and "scheme" both judge the plan.
+- An AI chatbot gives you a quotation with no source. What should you do? **Search for the original source** / Use it, because AI is accurate / Change a few words and use it. *Hint:* Can an AI produce something that sounds right but is not? *Why:* AI systems can invent convincing quotations. Always trace them.
+- A biased source is... **still useful, if you allow for the bias** / always useless / always lying. *Hint:* Could a one-sided speech still tell you something about the speaker? *Why:* Bias tells you about a viewpoint. You just need to weigh it.
+- A study of sugar is paid for by a sweets company. What is fair to say? **Look at it more carefully and compare others** / It must be false / It must be true. *Hint:* Does the funding prove the result, disprove it, or raise a question? *Why:* Funding is a reason to check the methods and look for independent studies.
+- Two reports share the same mistake in the same words. What does that suggest? **One may have copied the other** / The mistake must be true / They are independent. *Hint:* How likely is it that two people make the same slip separately? *Why:* Copied reports count as one source, not two.
+- **Teach it.** A friend sends you a shocking message: "Schools will close for 2 months! Forward to all!" Explain to Meera how to decide whether to believe it. The buddy may ask: What should I find out about where it came from? How could I confirm it somewhere else? Why might someone write it in such a shocking way?
+
+## Humanities: Causes in history: 1857
+Separate long-term causes from triggers.
+
+- *Events have many causes:* The Revolt of 1857 began among sepoys at Meerut in May 1857 and spread across much of northern and central India.
+- *Long-term causes:* Heavy land revenue, the takeover of kingdoms such as Awadh, unequal treatment of sepoys and fears about religion built up over years.
+- *The trigger:* Rumours that new rifle cartridges were greased with cow and pig fat offended Hindu and Muslim soldiers. It was a spark on dry wood.
+- **Find the mistake.** Meera explains why the Revolt of 1857 happened.
+  1. Many rulers and landholders had lost power and land.
+  2. Sepoys were angry about pay, promotion and treatment.
+  3. The cartridges were the only cause. Without them nobody was unhappy. **(wrong)**
+  - Hint: Compare the steps with each other. Which one ignores the rest?
+  - Fix: **The cartridges set off anger that had built up for years** / The cartridges had nothing to do with it / The revolt had no causes
+  - Hint: Think of a spark and dry wood. What part did each one play?
+  - Why: The cartridges were a trigger. The long-term causes explain why the revolt spread so far.
+- Which one is a long-term cause? **Years of heavy land revenue** / A rumour in early 1857 / The march from Meerut to Delhi. *Hint:* Which one built up slowly? *Why:* Land revenue caused hardship over many years.
+- Why did the rebels turn to Bahadur Shah Zafar? **His name could unite many groups** / He had the largest army / He was the British governor. *Hint:* He had little real power. So what did he stand for? *Why:* As the Mughal emperor, he was a symbol that many people recognised.
+- What changed in 1858? **The Crown took over from the Company** / India became independent / The Mughal Empire grew. *Hint:* Who was ruling before, and who lost that role? *Why:* The Government of India Act 1858 ended East India Company rule.
+- Some call it a "mutiny" and others the "First War of Independence". Why does the name matter? **Each name carries a point of view** / Names never matter / Only one name is legal. *Hint:* What does each name say about who was right? *Why:* "Mutiny" suggests disobedient soldiers. "War of Independence" suggests a national struggle.
+- Which question best tests whether something was a real cause? **Would it have happened the same way without it?** / Did it happen first? / Is it easy to remember?. *Hint:* Does coming before something always mean causing it? *Why:* Asking "what if not?" helps, although historians still debate the answers.
+- **Teach it.** Meera says: "The cartridges caused the revolt. That is all." Help her to give a better explanation. The buddy may ask: Then what part did the cartridges play? What else had been making people angry? How do the different causes fit together?
+
+## Social Sciences: Supply and demand
+Predict how a market reacts to a change or a policy.
+
+- *Two curves:* When the price rises, buyers usually want less and sellers offer more. Where the two match is the equilibrium price.
+- *Move or shift:* A change in the price itself moves us along a curve. A change in something else, such as income or weather, shifts the whole curve.
+- *Limits on prices:* A maximum price set below equilibrium makes goods cheaper for some, but can cause a shortage because sellers offer less.
+- **Find the mistake.** A frost destroys part of the coffee crop. Dev predicts the effect.
+  1. Less coffee can be offered at every price, so supply shifts left.
+  2. With less supply and the same demand, the price rises.
+  3. Because the price rises, the whole demand curve shifts left. **(wrong)**
+  - Hint: Remember the difference between moving and shifting. Which step mixes them up?
+  - Fix: **Buyers move along the same demand curve and buy less** / The demand curve shifts right / Buyers do not react to the price
+  - Hint: Did buyers' tastes or incomes change, or only the price?
+  - Why: A price change alone moves buyers along the demand curve. The curve itself stays where it is.
+- Bus fares rise sharply. What happens to demand for cycles? **It shifts right** / It shifts left / It stays the same. *Hint:* If one way of travelling costs more, what do people turn to? *Why:* Cycles are a substitute for the bus, so more people want them at every price.
+- A maximum rent is set below the equilibrium. What is likely? **A shortage of homes to rent** / Too many homes to rent / No effect. *Hint:* At a lower rent, who wants more and who offers less? *Why:* More people want homes while fewer are offered.
+- At ₹50, buyers want 80 kg and sellers offer 110 kg. How large is the surplus? **30** kg. *Hint:* How much of what is offered finds no buyer? *Why:* 110 − 80 = 30 kg is unsold, which pushes the price down.
+- Which one shifts the supply of rice to the right? **A better seed that raises yields** / A higher price of rice / A drought. *Hint:* Which one lets farmers offer more at every price? *Why:* Better technology shifts supply. A higher price only moves along the curve.
+- Salt becomes 10% dearer and people buy almost the same amount. Demand for salt is... **price inelastic** / price elastic / zero. *Hint:* Did buyers react a lot or only a little? *Why:* A small reaction to a price change means that demand is inelastic.
+- **Teach it.** The state fixes a very low maximum price for onions to help poor families. Explain to Dev what might go wrong, and who still gains. The buddy may ask: What could happen to the amount of onions in the shops? How would sellers and farmers react? Who would still be better off?
+
+## Social Sciences: Rights and limits
+Apply Fundamental Rights to a real case.
+
+- *Fundamental Rights:* Part III of India's Constitution protects rights such as equality, freedom of speech and freedom of religion.
+- *Rights have limits:* Freedom of speech can be limited by law on stated grounds, such as public order or defamation. The limits must be reasonable.
+- *Going to court:* If the State violates a Fundamental Right, people can go to a High Court or directly to the Supreme Court under Article 32.
+- **Find the mistake.** A town council bans every public meeting for ever, to "avoid noise". Dev thinks it through.
+  1. People have a right to assemble peacefully without arms.
+  2. The State can place reasonable restrictions on that right.
+  3. So any restriction is fine, even a total ban for ever. **(wrong)**
+  - Hint: One word in the limits matters a lot. Which step forgets it?
+  - Fix: **The limit must be reasonable, and this ban goes too far** / The council can never make any rule / Rights apply only in the capital
+  - Hint: Think of a much smaller rule that would solve the noise. What does that say about the ban?
+  - Why: Restrictions must be reasonable. A rule on timing or loudness may be. A total, permanent ban is very hard to justify.
+- Which Article lets people go directly to the Supreme Court to enforce Fundamental Rights? **Article 32** / Article 370 / Article 1. *Hint:* Dr Ambedkar called it the heart and soul of the Constitution. Which one is it? *Why:* Article 32 is the right to constitutional remedies.
+- Education is a Fundamental Right for which age group? **6 to 14 years** / 3 to 10 years / 18 to 25 years. *Hint:* Think of the primary and middle school years. Who are they for? *Why:* Article 21A covers children from 6 to 14.
+- Someone spreads a harmful lie about a neighbour and claims "free speech". What is right? **Speech can be limited by defamation law** / Free speech has no limits / Neighbours have no rights. *Hint:* Do other people's rights matter too? *Why:* Defamation is one of the grounds on which speech can be reasonably restricted.
+- A public well is closed to people of one caste. Which right is broken? **Equality and the ban on untouchability** / The right to property / The right to vote. *Hint:* Are people being treated the same? *Why:* Articles 15 and 17 forbid this.
+- What are Directive Principles? **Goals that guide the State, not enforceable in court** / Rules for traffic police / Rights that only judges have. *Hint:* Part IV tells governments what to aim for. Can you sue over them directly? *Why:* They guide law-making, but courts cannot enforce them directly.
+- **Teach it.** A school stops students from starting any newspaper. Explain to Dev how to think about whether this is fair. The buddy may ask: Which right is involved here? When can a right be limited? Is there a smaller step the school could take?
+
+## Social Sciences: Measuring development
+Judge what a development measure shows and what it hides.
+
+- *Income per person:* Total income divided by population gives per capita income. It is useful for comparing places, but it says nothing about how income is shared.
+- *More than money:* The Human Development Index combines income, health (life expectancy) and education.
+- *Will it last?:* Growth that uses up groundwater or forests may not last. Sustainable development meets today's needs without harming the future.
+- **Find the mistake.** State A: income ₹2,00,000 a person, 70% of adults can read. State B: income ₹1,60,000 a person, 94% can read. Dev compares them.
+  1. State A has the higher income per person.
+  2. State B has the higher literacy rate.
+  3. So State A is more developed in every way. **(wrong)**
+  - Hint: Use both kinds of data. Which step ignores one of them?
+  - Fix: **It depends on which measures we use** / State B has no income / Literacy does not matter
+  - Hint: One state leads on money and the other on reading. Can one word describe both?
+  - Why: Each state leads on a different measure. That is why indices such as the HDI combine several.
+- A town of 2,000 people has a total income of ₹30 crore. What is the income per person in rupees? (1 crore = 1,00,00,000) **150000** ₹. *Hint:* Write the crores out in full first. Then who do you share it between? *Why:* 30,00,00,000 ÷ 2,000 = 1,50,000.
+- Two towns have the same income per person. In one, a few families own nearly everything. What does the average hide? **Inequality** / Population / The weather. *Hint:* Would most people in the two towns live equally well? *Why:* An average does not show how income is shared.
+- Which one is not part of the HDI? **Number of cars** / Life expectancy / Years of schooling. *Hint:* The HDI looks at income, health and education. Which one does not fit? *Why:* Cars are not one of its measures.
+- Wheat output rises for 10 years, but the groundwater drops every year. This growth is... **not sustainable** / sustainable / impossible. *Hint:* What happens to the wheat when the wells run dry? *Why:* It depends on a resource that is being used up faster than it refills.
+- A dam gives power to a city but floods ten villages. What is the fairest way to judge it? **Look at who gains and who loses** / Look only at the city / Look only at the cost of cement. *Hint:* Do both groups see it as development? *Why:* The same project can be development for some people and a loss for others.
+- **Teach it.** Dev says: "The richest country must be the best place to live." Help him to think about it more carefully. The buddy may ask: Does a high average income tell me about everyone? What else matters to people, besides money? So how should I compare countries fairly?
+
+# Lessons: Builders
+File: `src/lessons/builders.ts`
+
+## Maths: Adding fractions
+Add fractions with different denominators.
+
+- *The bottom number is the size:* In 3/4, the 4 tells you the size of each piece (quarters). The 3 tells you how many pieces you have.
+- *Sizes must match:* You cannot add halves and quarters directly, because the pieces are different sizes. Change 1/2 into 2/4 first.
+- *Then add the tops:* 2/4 + 1/4 = 3/4. The size of the pieces stays the same, so the bottom number does not change.
+- **Find the mistake.** Arun is working out 1/2 + 1/3.
+  1. The pieces are different sizes, so I need the same size.
+  2. 6 works for both, because 2 and 3 both go into 6.
+  3. 1/2 is 3/6 and 1/3 is 2/6.
+  4. So 3/6 + 2/6 = 5/12. **(wrong)**
+  - Hint: Go through the steps slowly. In which one does the size of the pieces change when it should not?
+  - Fix: **5/6** / 5/36 / 1/6
+  - Hint: When you add pieces of the same size, does the size of a piece change?
+  - Why: Sixths plus sixths are still sixths. 3/6 + 2/6 = 5/6.
+- What is 1/4 + 2/4? **3/4** / 3/8 / 2/16. *Hint:* The pieces are already the same size. What changes and what stays? *Why:* One quarter and two quarters make three quarters.
+- Which fraction is equal to 1/2? **4/8** / 2/8 / 1/4. *Hint:* In which fraction is the top exactly half of the bottom? *Why:* 4 is half of 8, so 4/8 is the same amount as 1/2.
+- 1/3 = ?/12. What is the missing number? **4** . *Hint:* The bottom number was multiplied to get to 12. What must you do to the top? *Why:* 3 × 4 = 12, so the top is 1 × 4 = 4.
+- What is 1/2 + 1/4? **3/4** / 2/6 / 2/4. *Hint:* Can you change the half into quarters first? *Why:* 1/2 = 2/4, and 2/4 + 1/4 = 3/4.
+- Priya drinks 2/5 of a bottle, then 3/10. How much has she drunk? **7/10** / 5/15 / 5/10. *Hint:* What piece size works for both fifths and tenths? *Why:* 2/5 = 4/10, and 4/10 + 3/10 = 7/10.
+- **Teach it.** Arun wrote 1/2 + 1/3 = 2/5. Explain to him what went wrong and how to do it. The buddy may ask: What must be true about the pieces before I can add them? How do I turn my fractions into ones that match? Once they match, which part do I add and which part stays?
+
+## Maths: Percentages
+Find a percentage of an amount.
+
+- *Out of a hundred:* Percent means "out of 100". 25% is 25 out of every 100, which is one quarter.
+- *Start with 10%:* To find 10%, divide by 10. 10% of ₹300 is ₹30. From there you can build others: 20% is twice as much.
+- *Discounts:* A 20% discount means you take 20% away. A ₹300 bag costs ₹300 − ₹60 = ₹240.
+- **Find the mistake.** A ₹400 shirt has 30% off. Arun works out the price.
+  1. 10% of ₹400 is ₹40.
+  2. 30% is three times as much, so it is ₹120.
+  3. So I pay ₹120. **(wrong)**
+  - Hint: Think of what "30% off" means in a shop. Which step does not fit?
+  - Fix: **I pay ₹280** / I pay ₹520 / I pay ₹370
+  - Hint: The ₹120 is what the shop takes off. What is still left to pay?
+  - Why: ₹120 is the discount. You pay ₹400 − ₹120 = ₹280.
+- What is 10% of 250? **25** . *Hint:* How would you split it into ten equal parts? *Why:* 250 ÷ 10 = 25.
+- What is 50% of 84? **42** . *Hint:* What simple fraction is the same as 50%? *Why:* 50% is one half, and half of 84 is 42.
+- A class has 40 students. 25% walk to school. How many walk? **10** students. *Hint:* Which fraction is 25% the same as? *Why:* 25% is one quarter, and 40 ÷ 4 = 10.
+- A ₹500 game has 20% off. What do you pay? **400** ₹. *Hint:* First find the discount. Is that what you pay, or what you save? *Why:* 20% of 500 is 100, and 500 − 100 = 400.
+- Shop A: 50% off, then 50% off again. Is the item free? **No, you pay a quarter** / Yes, it is free / No, you pay half. *Hint:* Pick a price and try it. What is the second 50% taken from? *Why:* ₹100 becomes ₹50, then ₹25. The second cut is taken from the smaller price.
+- **Teach it.** Teach Arun how to find the price of a ₹600 bag with 20% off. The buddy may ask: How do I start finding the percentage of the price? I have 10% now. How do I get the full discount from it? Now I know the discount. What do I do with it to get the price?
+
+## Maths: Area and perimeter
+Know when to use area and when to use perimeter.
+
+- *Perimeter goes around:* Perimeter is the distance around the edge. Think of a fence. Add all the sides.
+- *Area covers:* Area is the space inside. Think of tiles on a floor. For a rectangle, multiply length by width.
+- *Units tell you which:* A 5 m by 3 m room has a perimeter of 16 m and an area of 15 square metres. Fences are in metres. Floors are in square metres.
+- **Find the mistake.** A garden is 8 m long and 5 m wide. Arun needs to buy a fence to go around it.
+  1. A fence goes around the edge.
+  2. So I need the perimeter.
+  3. 8 × 5 = 40, so I need 40 m of fence. **(wrong)**
+  - Hint: Say what each step is measuring. Which one does not measure the edge?
+  - Fix: **8 + 5 + 8 + 5 = 26 m** / 8 + 5 = 13 m / 8 × 5 × 2 = 80 m
+  - Hint: Walk around the garden in your head. How many sides do you pass?
+  - Why: Multiplying gives the area. Going around passes four sides: 8 + 5 + 8 + 5 = 26 m.
+- A square tile has sides of 6 cm. What is its perimeter? **24** cm. *Hint:* How many sides does a square have, and what do you do with them? *Why:* 6 + 6 + 6 + 6 = 24 cm.
+- A room is 7 m by 4 m. What is its area? **28** square metres. *Hint:* Imagine rows of tiles. How many in a row, and how many rows? *Why:* 7 × 4 = 28 square metres.
+- You want to paint a wall. What do you need to know? **Its area** / Its perimeter / Its age. *Hint:* Does paint go around the edge or over the surface? *Why:* Paint covers the surface, so you need the area.
+- A rectangle has an area of 36 square cm. It is 9 cm long. How wide is it? **4** cm. *Hint:* Length times width gives the area. Which part is missing? *Why:* 9 × 4 = 36, so it is 4 cm wide.
+- A 6 by 2 garden and a 4 by 4 garden have the same perimeter. Which has more space? **The 4 by 4 garden** / The 6 by 2 garden / They have the same space. *Hint:* The edges match. What do you get if you work out the space inside each? *Why:* 4 × 4 = 16 and 6 × 2 = 12. The same fence can hold different areas.
+- **Teach it.** Arun mixes up area and perimeter. Explain the difference, with an example of when to use each. The buddy may ask: What does perimeter measure? What does area measure? How do I work each one out?
+
+## Science: Food chains
+Predict what happens when a food chain changes.
+
+- *Energy moves along:* Grass uses sunlight to make food. A grasshopper eats the grass. A frog eats the grasshopper. Energy moves along the chain.
+- *Who is who:* Plants are producers. Animals are consumers. An animal that hunts is a predator, and what it hunts is its prey.
+- *One change spreads:* If one living thing disappears, others change too. Fewer frogs can mean more grasshoppers, and then less grass.
+- **Find the mistake.** Rice plants → insects → frogs → snakes. All the frogs are taken away. Zoya predicts what happens.
+  1. Snakes lose their food, so there may be fewer snakes.
+  2. Nothing eats the insects now, so there may be fewer insects. **(wrong)**
+  3. What happens to the insects will change the rice too.
+  - Hint: For each animal, ask who eats it and what it eats. Which step does not follow?
+  - Fix: **There may be more insects** / There may be no insects at all / The insects will become frogs
+  - Hint: If the hunter is gone, what happens to the animals it used to eat?
+  - Why: Frogs kept the insects down. Without them there may be more insects, and more rice gets eaten.
+- Which one is a producer? **A neem tree** / A goat / A tiger. *Hint:* Which one makes its own food? *Why:* Plants make food using sunlight.
+- Grass → deer → tiger. What does the arrow mean? **Energy goes to** / Runs away from / Is bigger than. *Hint:* What does the deer get when it eats the grass? *Why:* The arrow points to the one that gets the energy.
+- Where does nearly all the energy in this chain start? **The Sun** / The soil / The tiger. *Hint:* What do plants need to make their food? *Why:* Plants capture energy from sunlight.
+- Many deer die of a disease. What is likely to happen first? **Tigers have less food** / The grass disappears / Tigers start eating grass. *Hint:* Who depends on the deer? *Why:* Tigers eat deer, so they go hungry. The grass may even grow more.
+- Why are there usually fewer tigers than deer? **Energy is lost at every step** / Tigers are bigger, so they hide / Deer are faster. *Hint:* A deer uses energy to run and keep warm. How much is left for the tiger? *Why:* Most energy is used up at each step, so less is left for animals at the top.
+- **Teach it.** A farmer wants to remove all the frogs from the rice field. Explain to Zoya what might happen, and why. The buddy may ask: Who did the frogs eat, and what happens to them? Would there be more of them, or fewer? Who else in the chain would feel the change?
+
+## Science: Fair tests
+Plan an experiment that gives an answer you can trust.
+
+- *Change one thing:* To test whether warm water dissolves sugar faster, change only the temperature.
+- *Keep the rest the same:* Use the same amount of water and sugar, and stir in the same way. Otherwise you cannot tell what made the difference.
+- *Measure and repeat:* Measure the time. Then do it again. If you get similar results each time, you can trust them more.
+- **Find the mistake.** Zoya tests which paper towel soaks up more water.
+  1. I test Brand A and Brand B.
+  2. I use a big sheet of A and a small sheet of B. **(wrong)**
+  3. I dip each sheet for the same time.
+  4. I measure how much water each one soaked up.
+  - Hint: Only the brand should be different. Which step breaks that?
+  - Fix: **Use sheets of the same size** / Use only Brand A / Use a different bucket each time
+  - Hint: If the big one soaks up more, can you be sure it is the brand?
+  - Why: With different sizes, you cannot tell if the brand or the size mattered. Keep the size the same.
+- You test if light helps seeds to grow. What should you change? **Only the amount of light** / The light and the water / Everything. *Hint:* If you change two things, how will you know which one mattered? *Why:* Change just the thing you are testing.
+- In that test, what should you measure? **The height of the plants** / The colour of the pot / The name of the seed. *Hint:* What would show you that a plant grew more? *Why:* Height is a result you can measure and compare.
+- Why repeat a test? **To see if the result happens again** / To use up time / To change the answer. *Hint:* What if something odd happened the first time? *Why:* If you get the same result again, it is less likely to be luck.
+- A ball bounces 42 cm, 44 cm and 46 cm. What is the average bounce? **44** cm. *Hint:* Add the bounces. Then how many tests do you share them between? *Why:* 42 + 44 + 46 = 132, and 132 ÷ 3 = 44.
+- Your result does not match your guess. What should you do? **Report it and look into why** / Change the numbers / Hide the result. *Hint:* Is a surprising result a failure, or something to learn from? *Why:* Honest results matter, even surprising ones.
+- **Teach it.** Zoya wants to find out if a heavier ball rolls down a ramp faster. Tell her how to make it a fair test. The buddy may ask: What is the one thing I should change? What must stay the same each time? How will I know which is faster, and how can I be sure?
+
+## Science: Solid, liquid, gas
+Explain changes of state using particles.
+
+- *Everything is made of particles:* In a solid, particles are packed together and only shake. In a liquid, they slide past each other. In a gas, they fly apart.
+- *Heat gives them energy:* Heat makes particles move faster. Ice melts at 0 °C. Water boils at about 100 °C at sea level.
+- *Going back again:* When water vapour in the air touches something cold, it turns back into drops. This is condensation.
+- **Find the mistake.** A cold steel glass of water has drops on the outside. Zoya explains why.
+  1. The air has water vapour in it.
+  2. The vapour touches the cold glass and cools.
+  3. The drops leaked out through the steel. **(wrong)**
+  - Hint: Imagine an empty glass that is just as cold. Which step would not fit?
+  - Fix: **The vapour turned into liquid drops** / The steel melted a little / The glass is sweating salt
+  - Hint: What happens to particles of a gas when they lose energy?
+  - Why: The drops come from the air. Water vapour cools on the glass and condenses.
+- Which state keeps its own shape? **Solid** / Liquid / Gas. *Hint:* In which one are the particles packed tightly? *Why:* Particles in a solid stay in place, so it keeps its shape.
+- At what temperature does pure ice melt, in °C? **0** °C. *Hint:* Think about a cold winter day. When does water turn to ice? *Why:* Pure ice melts at 0 °C, the same temperature at which water freezes.
+- Wet clothes dry on a line. What happened to the water? **It evaporated into the air** / It went into the thread for ever / It disappeared completely. *Hint:* Water does not vanish. Where could the particles go? *Why:* The water became vapour and mixed with the air.
+- Why do clothes dry faster on a hot, windy day? **Particles get more energy, and wind carries vapour away** / Wind makes clothes lighter / Heat makes water heavier. *Hint:* Think about heat, then about moving air. What does each one do to the water? *Why:* Heat helps particles escape, and the wind takes the damp air away.
+- You weigh ice in a closed jar. It melts. What is the weight now? **The same** / Less / More. *Hint:* Did any particles get in or out of the jar? *Why:* The particles moved, but none were added or lost.
+- **Teach it.** Your bathroom mirror goes foggy after a hot bath. Explain to Zoya why it happens. The buddy may ask: What did the hot water put into the air? What is it about the mirror that matters? What happens to it when it touches the mirror?
+
+## Humanities: Finding the main idea
+Find the main idea of a text and the details that support it.
+
+- *What is it mostly about?:* The main idea is the most important point. Ask: what does the writer want me to know?
+- *Details hold it up:* Details are facts and examples that support the main idea. They are like the legs of a table.
+- *Test your idea:* Check each sentence. If most of them fit your main idea, you have probably found it. If only one fits, it is a detail.
+- **Find the mistake.** Read: "Mangroves protect the coast. Their roots slow down storm waves. They hold the soil in place. Young fish hide among them." Meera finds the main idea.
+  1. The roots slow down waves. That is a detail.
+  2. Young fish hide there. That is a detail.
+  3. So the main idea is that fish like to hide. **(wrong)**
+  - Hint: Test each step against all the sentences. Which one fits only a small part of the text?
+  - Fix: **Mangroves are useful to the coast and its life** / Storm waves are very strong / Soil is brown
+  - Hint: Which idea covers the waves, the soil and the fish together?
+  - Why: The main idea must cover every sentence. Waves, soil and fish all show how useful mangroves are.
+- "Bees visit flowers for nectar. They carry pollen. This helps plants make seeds." What is the main idea? **Bees help plants to reproduce** / Nectar is sweet / Flowers are colourful. *Hint:* Which idea covers all three sentences? *Why:* Each sentence is a step in how bees help plants.
+- Which one is a detail, not a main idea? **The market opens at 6 am** / Markets bring the village together / Markets are important to farmers. *Hint:* Which one is a small fact that supports something bigger? *Why:* An opening time is one small fact.
+- Where is the main idea of a paragraph? **Often near the start, but not always** / Always in the last word / Only in the title. *Hint:* Can a writer put it in different places? *Why:* Many paragraphs start with it, but you still need to check.
+- Which title fits: "Cycling saves fuel. It keeps you fit. It makes no smoke."? **Why cycling is a good choice** / How to repair a tyre / The history of fuel. *Hint:* What do all three facts have in common? *Why:* All three are benefits of cycling.
+- A summary should be... **short, and in your own words** / longer than the text / copied from the first line. *Hint:* What would help a friend who has two minutes? *Why:* A summary gives the main idea and key details in your own words.
+- **Teach it.** Meera picks a fun fact and calls it the main idea. Teach her how to find the real main idea. The buddy may ask: How much of the text should the main idea cover? Then what do we call the smaller facts? How can I check that I found the right one?
+
+## Humanities: Clues from the past
+Tell primary sources from secondary sources, and question both.
+
+- *Primary sources:* These come from the time itself: a letter, a coin, a diary, a photograph or a building.
+- *Secondary sources:* These were made later by people who studied the past: a textbook, a documentary or a website.
+- *Ask questions of both:* Who made it? When? Why? A king's own inscription may praise the king and leave out his failures.
+- **Find the mistake.** Meera studies a king who ruled about 900 years ago.
+  1. I found a stone inscription from his time. It is a primary source.
+  2. My history textbook is a secondary source.
+  3. The king ordered the inscription, so everything in it must be true. **(wrong)**
+  - Hint: Ask who made each source and why. Which step trusts too quickly?
+  - Fix: **It may praise him, so I should check other sources** / It must all be false / It is a secondary source
+  - Hint: A king would not pay for a list of his mistakes. So what should you do?
+  - Why: A primary source can still be one-sided. Compare it with other evidence.
+- Which one is a primary source about 1947? **A diary written in 1947** / A film made in 2010 / A textbook printed this year. *Hint:* Which one was made at the time? *Why:* The diary was written while events were happening.
+- What is a secondary source? **Something made later by someone who studied it** / The second thing you find / A source that is always wrong. *Hint:* Was the writer there, or did they learn about it later? *Why:* Secondary sources explain the past using other evidence.
+- Two newspapers from the same day tell different stories. What should you do? **Compare them and look for more evidence** / Pick the longer one / Ignore both. *Hint:* Why might two writers see one event differently? *Why:* Comparing sources helps you find what is agreed and what is argued.
+- An old photo shows smiling workers. A factory owner paid for it. What should you ask? **Why was this photo taken?** / What camera was it? / Is the frame nice?. *Hint:* Who paid, and what might they want people to believe? *Why:* The purpose can change what a source shows.
+- Can a primary source be wrong? **Yes, people make mistakes or take sides** / No, never. *Hint:* Have two people ever told you different versions of one event? *Why:* Being there does not make someone fair or accurate.
+- **Teach it.** Explain to Meera how to decide whether to trust an old letter about a battle. The buddy may ask: What should I find out about the person who wrote it? Does it matter when and why they wrote it? Is one letter enough, or should I do something else as well?
+
+## Humanities: Cities of the Indus
+Use evidence to work out how people lived.
+
+- *Planned cities:* Over 4,000 years ago, cities such as Harappa and Mohenjo-daro had streets laid out in a grid and houses of baked brick.
+- *Clever water systems:* Many houses had wells and bathrooms. Covered drains ran along the streets and carried dirty water away.
+- *What we do not know:* They left seals with writing on them, but nobody has been able to read it with certainty. So we learn mostly from objects and buildings.
+- **Find the mistake.** Meera uses evidence from an Indus city.
+  1. Bricks were of matching sizes, so people shared standards.
+  2. Covered drains suggest they cared about cleanliness.
+  3. We have read their books, so we know their kings' names. **(wrong)**
+  - Hint: Which step claims something the evidence cannot show?
+  - Fix: **Their writing has not been read with certainty** / Their kings had no names / Their books were burnt last year
+  - Hint: Think about the seals. How sure can anyone be about what they say?
+  - Why: The script is still not deciphered. We must not claim more than the evidence shows.
+- Streets in a grid suggest that... **the city was planned** / the city grew by accident / nobody lived there. *Hint:* Does a neat pattern usually happen by chance? *Why:* A regular grid needs planning and cooperation.
+- Seals from the Indus were found in Mesopotamia (Iraq). What does this suggest? **The two places traded** / The seals could swim / They were the same city. *Hint:* How could an object travel so far? *Why:* Traders probably carried them, along with goods.
+- Why did many ancient cities grow near rivers? **Water for farming, drinking and travel** / Rivers are pretty / Fish asked them to. *Hint:* What does a big city need every day? *Why:* Rivers gave water, good soil and a way to move goods.
+- Archaeologists find many toys in one room. What is the most careful conclusion? **Children may have lived or played there** / It was certainly a toy shop / Adults did not exist. *Hint:* Which answer says only what the evidence can support? *Why:* Careful historians say "may" when they are not certain.
+- Which evidence would best show what people ate? **Burnt grains and animal bones** / A street plan / A brick. *Hint:* Which one is left over from a meal? *Why:* Food remains tell us directly about diet.
+- **Teach it.** Explain to Meera what we can learn about Indus people without reading their writing. The buddy may ask: What can the buildings and streets tell us? What other things did they leave behind? How sure can we be about these ideas?
+
+## Social Sciences: Map scale
+Use a scale to find real distances.
+
+- *Maps shrink the world:* A scale tells you how much smaller the map is. "1 cm = 5 km" means that 1 cm on the map is 5 km on the ground.
+- *Measure, then multiply:* Two towns are 4 cm apart on the map. So they are 4 × 5 = 20 km apart.
+- *Straight line or road?:* A ruler measures a straight line. Real roads bend, so a journey is usually longer.
+- **Find the mistake.** On a map, 1 cm = 10 km. Dev measures 6 cm between two cities.
+  1. Each centimetre stands for 10 km.
+  2. 6 × 10 = 60, so they are 60 km apart in a straight line.
+  3. The road must also be exactly 60 km. **(wrong)**
+  - Hint: Think about what a ruler can measure. Which step goes too far?
+  - Fix: **The road is probably longer than 60 km** / The road is 6 km / The road is always shorter
+  - Hint: Think of a hill road. Does it go straight like a ruler?
+  - Why: The scale gives the straight-line distance. Roads bend, so they are usually longer.
+- Scale: 1 cm = 5 km. A river is 7 cm long on the map. How long is it? **35** km. *Hint:* What does each centimetre stand for? *Why:* 7 × 5 = 35 km.
+- Scale: 1 cm = 20 km. Two towns are 100 km apart. How far apart are they on the map? **5** cm. *Hint:* How many lots of 20 fit into 100? *Why:* 100 ÷ 20 = 5 cm.
+- Which map shows more detail of one street? **1 cm = 100 m** / 1 cm = 100 km / 1 cm = 10 km. *Hint:* Which map shrinks the place the least? *Why:* When 1 cm covers a small distance, you see more detail.
+- You walk from a school in the south to a hill in the north. Which way do you walk? **North** / South / West. *Hint:* Are you going towards the hill or away from it? *Why:* The hill is in the north, so you walk that way.
+- Contour lines that are close together show... **a steep slope** / flat land / deep water only. *Hint:* Each line is a change in height. What if you cross many in a short walk? *Why:* Height changes quickly over a short distance, so the slope is steep.
+- **Teach it.** Explain to Dev how to use the scale to plan a trip, and what to be careful about. The buddy may ask: What do I do first on the map? How do I change that into a real distance? Is the real journey exactly that long?
+
+## Social Sciences: Local government
+Know who solves which problem, and how people take part.
+
+- *Three levels:* India has a central government, state governments and local governments. Each looks after different things.
+- *Close to home:* In villages, the Gram Panchayat looks after things such as local roads, drains and water. In cities, the municipal body does this.
+- *Everyone has a voice:* All registered voters of the village belong to the Gram Sabha. They can ask questions about plans and spending.
+- **Find the mistake.** The street drain in Dev's village is broken. He plans what to do.
+  1. A local drain is a local problem.
+  2. I should write to the Prime Minister to fix it. **(wrong)**
+  3. Adults in my family can raise it at the Gram Sabha.
+  - Hint: Match each step to the level of government. Which one does not fit the problem?
+  - Fix: **Tell the Gram Panchayat** / Tell the army / Tell another country
+  - Hint: Who looks after drains and roads inside the village?
+  - Why: Local problems go first to the local government. That is the Gram Panchayat in a village.
+- Who defends the whole country? **The central government** / The Gram Panchayat / A school. *Hint:* Is this a job for one village or for all of India? *Why:* Defence is a job for the central government.
+- Who looks after waste collection in a city? **The municipal body** / The Supreme Court / The Navy. *Hint:* Which one is closest to your street? *Why:* City services are run by the municipal corporation or council.
+- What is the voting age in India? **18** years. *Hint:* You need to be an adult. When does that happen by law? *Why:* Citizens can vote from the age of 18.
+- Who can take part in the Gram Sabha? **All registered voters of the village** / Only the richest people / Only the head of the village. *Hint:* Is it a meeting for a few or for everyone? *Why:* The Gram Sabha includes every registered voter of the village.
+- Why is it useful to have a local government? **People nearby know local problems best** / It costs nothing / It makes all the laws of India. *Hint:* Who would notice a broken tap first? *Why:* Local people see problems early, and can reach their members easily.
+- **Teach it.** The village tap has been dry for a week. Explain to Dev who should be told, and how people can get it fixed. The buddy may ask: Which level of government should hear about this? How can people bring it up? Why is it their job and not someone else's?
+
+## Social Sciences: Why prices change
+Explain why a price goes up or down.
+
+- *Supply:* Supply is how much sellers have to sell. Heavy rain ruins tomato crops, so the supply falls.
+- *Demand:* Demand is how much people want to buy. Before a festival, many people want sweets, so demand rises.
+- *Price reacts:* Less supply or more demand usually pushes the price up. More supply or less demand usually pushes it down.
+- **Find the mistake.** There is a great mango harvest this year. Dev predicts the price.
+  1. There are many more mangoes to sell.
+  2. So the supply goes up.
+  3. So the price will probably go up too. **(wrong)**
+  - Hint: Imagine you are a seller with too many mangoes. Which step would surprise you?
+  - Fix: **The price will probably go down** / The price can never change / People will stop growing mangoes today
+  - Hint: Every seller has lots of fruit that will spoil. What would they do to sell it?
+  - Why: Sellers compete to sell all those mangoes, so the price usually falls.
+- A storm stops fishing boats for a week. What probably happens to fish prices? **They rise** / They fall / Nothing. *Hint:* Is there more fish in the market, or less? *Why:* Supply falls while people still want fish.
+- Summer starts. What happens to demand for cold drinks? **It rises** / It falls / It disappears. *Hint:* What do people want when it is hot? *Why:* More people want to buy cold drinks.
+- Tomatoes cost ₹40 a kg. The price doubles. What do 2 kg cost now? **160** ₹. *Hint:* Find the new price for one kilo first. Then how many kilos? *Why:* The new price is ₹80 a kg, and 2 × 80 = ₹160.
+- Onions become very expensive. What might families do? **Buy fewer, or use something else** / Buy many more / Stop eating completely. *Hint:* What would you do if your money did not go as far? *Why:* When prices rise, people often buy less or switch.
+- Who can be hurt when crop prices fall very low? **Farmers** / Nobody / Only shoppers. *Hint:* Whose income comes from selling the crop? *Why:* A low price helps buyers, but farmers may not cover their costs.
+- **Teach it.** Flower prices jump before Diwali and fall afterwards. Explain why to Dev. The buddy may ask: What changes about the people who buy flowers? What about the number of flowers for sale? And why does it change when the festival is over?
+
+# Lessons: Explorers
+File: `src/lessons/explorers.ts`
+
+## Maths: Make a ten
+Add numbers by making a ten first.
+
+- *Ten is a friendly number:* It is easy to add to 10. 10 and 3 more is 13.
+- *Break a number:* For 9 + 4, take 1 from the 4. Give it to the 9. Now you have 10 and 3.
+- *Now add:* 10 + 3 is 13. So 9 + 4 is 13 too.
+- **Find the mistake.** Arun is adding 8 + 5. One step is wrong.
+  1. 8 needs 2 more to make 10.
+  2. I take 2 from the 5. Now 4 are left. **(wrong)**
+  3. I add 10 and what is left.
+  - Hint: Try each step with your fingers. Which one does not match?
+  - Fix: **3 are left** / 5 are left / 2 are left
+  - Hint: Hold up 5 fingers. Fold down 2. What do you see?
+  - Why: 5 take away 2 is 3. So 8 + 5 is 10 + 3. That is 13.
+- What is 7 + 5? **12** . *Hint:* How many more does 7 need to make a ten? *Why:* 7 + 3 is 10. Then 2 more is 12.
+- Which number makes 10 with 6? **4** / 3 / 5. *Hint:* Start at 6. Count on to 10. How many jumps? *Why:* 6 + 4 is 10.
+- What is 9 + 6? **15** . *Hint:* Can the 9 borrow a little from the 6? *Why:* 9 + 1 is 10. Then 5 more is 15.
+- Which is the same as 8 + 4? **10 + 2** / 10 + 4 / 10 + 3. *Hint:* Give some of the 4 to the 8. What is left? *Why:* 8 takes 2 from the 4. Then 2 are left.
+- Ria has 8 shells. She finds 7 more. How many shells now? **15** shells. *Hint:* Can you make a ten first? *Why:* 8 + 2 is 10. Then 5 more is 15.
+- **Teach it.** Arun asks: how do I add 9 + 5 quickly? **Take 1 from the 5 to make 10, then add the rest.** / Just guess a big number. / Take 5 away from 9.. *Hint:* Which way uses a friendly ten?
+
+## Maths: Equal groups
+Use times to count equal groups.
+
+- *Same in each group:* Here are 3 bags. Each bag has 2 mangoes. The groups are equal.
+- *Add them up:* 2 + 2 + 2 is 6. There are 6 mangoes.
+- *Say it with times:* 3 groups of 2 is 3 × 2. That is 6. Times is a quick way to add equal groups.
+- **Find the mistake.** There are 4 autos. Each auto has 3 wheels. Arun counts the wheels.
+  1. There are 4 groups.
+  2. Each group has 3 wheels.
+  3. So I add 4 + 3 to get 7 wheels. **(wrong)**
+  - Hint: Draw the autos and all their wheels. Which step does not match your picture?
+  - Fix: **4 × 3 is 12 wheels** / 4 − 3 is 1 wheel / 4 + 4 is 8 wheels
+  - Hint: Count 3 wheels for each auto. How do you count equal groups?
+  - Why: 4 groups of 3 is 3 + 3 + 3 + 3. That is 12 wheels.
+- 5 hands. Each hand has 5 fingers. How many fingers? **25** fingers. *Hint:* Can you count in fives, one hand at a time? *Why:* 5 × 5 is 25.
+- Which picture shows equal groups? **🍬🍬  🍬🍬  🍬🍬** / 🍬  🍬🍬  🍬🍬🍬 / 🍬🍬🍬  🍬. *Hint:* Count each group. Are they all the same? *Why:* Every group has 2 sweets.
+- 4 plates. 2 dosas on each plate. How many dosas? **8** dosas. *Hint:* What do you get if you add 2 for every plate? *Why:* 4 × 2 is 8.
+- What is the same as 3 + 3 + 3 + 3? **4 × 3** / 3 × 3 / 4 + 3. *Hint:* How many threes can you see? *Why:* There are four threes. That is 4 × 3.
+- 6 bikes. Each has 2 wheels. How many wheels? **12** wheels. *Hint:* Can you count in twos for each bike? *Why:* 6 × 2 is 12.
+- **Teach it.** Arun asks: when can I use times? **When every group has the same number.** / When every group is different. / Only when I take things away.. *Hint:* Think of the bags of mangoes. What was the same?
+
+## Maths: Halves and quarters
+Share one thing into fair, equal parts.
+
+- *One half:* Cut a roti into 2 equal parts. Each part is one half.
+- *One quarter:* Cut it into 4 equal parts. Each part is one quarter.
+- *Parts must be equal:* If one part is bigger, they are not halves. Fair parts are the same size.
+- **Find the mistake.** Arun shares 1 pizza with 4 friends.
+  1. I cut the pizza into 4 parts.
+  2. One part is big and three are small. **(wrong)**
+  3. Every friend gets one quarter.
+  - Hint: Think of every friend. Which step makes it unfair?
+  - Fix: **All the parts must be the same size** / There must be a big part for me / There must be more cheese
+  - Hint: What makes a share fair for everyone?
+  - Why: Quarters are 4 equal parts. If the sizes are different, they are not quarters.
+- A chapati is cut into 2 equal parts. What is each part? **One half** / One quarter / One whole. *Hint:* Look at the parts. How many are there? *Why:* 2 equal parts are halves.
+- How many quarters make one whole? **4** quarters. *Hint:* Draw a square. Cut it down, then across. What can you count? *Why:* 4 quarters make 1 whole.
+- What is half of 10 marbles? **5** marbles. *Hint:* Share them between two friends. What does each one get? *Why:* 5 and 5 make 10.
+- Which is bigger? **Half of a cake** / One quarter of the same cake. *Hint:* Which cake is cut into fewer parts? *Why:* Fewer parts means each part is bigger.
+- What is one quarter of 8 laddoos? **2** laddoos. *Hint:* Share them between four friends. What does each one get? *Why:* 2 + 2 + 2 + 2 is 8.
+- **Teach it.** Arun asks: what is a half? **One of 2 equal parts.** / The biggest part. / Any small piece.. *Hint:* Think of the fair roti. How many parts did it have?
+
+## Science: Is it alive?
+Tell living things from things that are not living.
+
+- *Living things grow:* A puppy grows into a dog. A seed grows into a tree. They are alive.
+- *They need food and water:* Animals eat. Plants make food with sunlight. All living things need water.
+- *They make more:* Cats have kittens. Plants make seeds. A stone never makes a baby stone.
+- **Find the mistake.** Zoya looks at a toy car.
+  1. The car moves when I push it.
+  2. The car does not eat or grow.
+  3. It moves, so the car is alive. **(wrong)**
+  - Hint: Think of what living things do. Which step forgets that?
+  - Fix: **The car is not alive** / The car is a baby car / The car is asleep
+  - Hint: Does it eat, grow or make more?
+  - Why: Moving is not enough. The car does not grow, eat or make more, so it is not alive.
+- Which one is alive? **A mango tree** / A rock / A chair. *Hint:* Which one can grow? *Why:* A tree grows, needs water and makes seeds.
+- Which one is not alive? **A cloud** / A fish / A mushroom. *Hint:* Which one does not eat or have babies? *Why:* A cloud moves and changes, but it does not eat or make baby clouds.
+- What do all living things need? **Water** / Shoes / Toys. *Hint:* What would a plant and a dog both need? *Why:* Every living thing needs water.
+- A plant does not walk. Is it alive? **Yes, it grows** / No, it stays still. *Hint:* What happens to a seed after some weeks? *Why:* Living things do not have to walk. Plants grow and make seeds.
+- A robot talks and walks. Why is it not alive? **It does not grow or have babies** / It is too loud / It is made last year. *Hint:* Think of what living things do. What is missing? *Why:* A robot needs power, but it does not grow or make baby robots.
+- **Teach it.** Zoya asks: how can I tell if something is alive? **See if it grows, needs food and water, and makes more.** / See if it is big. / See if it makes a noise.. *Hint:* Think of the puppy and the stone. What was different?
+
+## Science: What plants need
+Say what helps a plant to grow well.
+
+- *Sunlight:* Green leaves catch sunlight. They use it to make food.
+- *Water and air:* Roots drink water from the soil. Leaves take in air.
+- *All together:* A plant needs light, water and air. If one is missing, it gets weak.
+- **Find the mistake.** Zoya keeps a green plant in a dark cupboard.
+  1. I water the plant.
+  2. Air can get into the cupboard.
+  3. It has everything it needs to grow well. **(wrong)**
+  - Hint: Think of what plants need. Which step is not true?
+  - Fix: **It still needs sunlight** / It still needs a blanket / It still needs milk
+  - Hint: It is dark in there. What can the leaves not catch?
+  - Why: Without light the leaves cannot make enough food. The plant turns pale and weak.
+- Which part drinks water from the soil? **Roots** / Flowers / Fruit. *Hint:* Which part is under the ground? *Why:* Roots take in water from the soil.
+- Where do leaves get energy to make food? **The sun** / The moon / The wind. *Hint:* What shines on the leaves in the day? *Why:* Leaves use sunlight to make food.
+- A plant has dry soil and droopy leaves. What does it need first? **Water** / More soil on top / A bigger pot. *Hint:* Touch the soil. What is missing? *Why:* Dry soil means the roots have nothing to drink.
+- Two plants are the same. One is by a window and one is in a box. Which grows better? **The one by the window** / The one in the box. *Hint:* Which plant can catch light? *Why:* It gets sunlight, so it can make food.
+- Why test two plants and change only one thing? **So we know what made the difference** / So we use more pots / So it takes longer. *Hint:* If you change many things, can you tell which one mattered? *Why:* That is a fair test. Only one thing is different.
+- **Teach it.** Zoya asks: what should I give my plant? **Light, water and air.** / Only water. / Sweets and juice.. *Hint:* We found more than one thing. Can you remember them all?
+
+## Science: Day and night
+Explain why we have day and night.
+
+- *Earth is a ball:* We live on Earth. It is round, like a big ball.
+- *Earth spins:* Earth turns slowly, like a top. One full turn takes one day, 24 hours.
+- *Light on one side:* The Sun lights one side of Earth. That side has day. The other side has night.
+- **Find the mistake.** Zoya tells why it gets dark.
+  1. The Sun shines on one side of Earth.
+  2. At night the Sun switches off. **(wrong)**
+  3. In the morning we see the Sun again.
+  - Hint: Think of the children on the other side of Earth. Which step cannot be true for them?
+  - Fix: **Our side of Earth turns away from the Sun** / The Sun goes to sleep / The Moon eats the Sun
+  - Hint: The Sun keeps shining. So what is moving?
+  - Why: The Sun always shines. Earth spins, so our side turns away and it gets dark.
+- What makes day and night? **Earth spinning** / Clouds moving / The Sun switching off. *Hint:* Think of a top. What turns? *Why:* Earth spins, so we face the Sun and then turn away.
+- How many hours are in one full day and night? **24** hours. *Hint:* A clock goes round two times. What do you get? *Why:* One full spin takes about 24 hours.
+- It is day in India. What is it on the other side of Earth? **Night** / Day / Always evening. *Hint:* Can the Sun light both sides at one time? *Why:* The far side faces away from the Sun.
+- You shine a torch on a ball. How much of the ball is lit? **One side** / All of it / None of it. *Hint:* Try it! Look at the back of the ball. What do you see? *Why:* Light hits only the side that faces the torch.
+- Why does the Sun seem to move across the sky? **Because we are turning** / Because it flies around us / Because the wind pushes it. *Hint:* In a moving bus, trees seem to move. What is really moving? *Why:* We are on a spinning Earth, so the Sun only seems to move.
+- **Teach it.** Zoya asks: where does the Sun go at night? **Nowhere. Our side of Earth turns away from it.** / It hides in the sea. / It switches off.. *Hint:* The torch stayed on. What did the ball do?
+
+## Humanities: Story order
+Put a story in order: beginning, middle, end.
+
+- *Beginning:* A story starts by telling who and where. A thirsty crow sits near a pot.
+- *Middle:* Then there is a problem. The water is too low. The crow drops in stones.
+- *End:* At the end the problem is solved. The water rises and the crow drinks.
+- **Find the mistake.** Meera tells the story of the thirsty crow in order.
+  1. First, a thirsty crow found a pot.
+  2. Next, the crow drank and flew away. **(wrong)**
+  3. Last, the crow dropped stones in the pot.
+  - Hint: Act out the story. Which part comes too soon?
+  - Fix: **Next, the crow dropped stones in the pot** / Next, the crow went to school / Next, the pot flew away
+  - Hint: The water was too low. What did the crow need to do before it could drink?
+  - Why: The stones come in the middle. They make the water rise. Then the crow can drink.
+- Which part tells us who is in the story? **The beginning** / The end / The last page. *Hint:* When do you first meet the crow? *Why:* The beginning tells us who and where.
+- What was the crow's problem? **The water was too low** / The pot was red / It was raining. *Hint:* Why could the crow not drink? *Why:* Its beak could not reach the water.
+- Which word tells you something happens last? **Finally** / First / Once. *Hint:* Which word would you say at the end? *Why:* Finally tells us it is the last part.
+- Put these in order: eat the mango, pick the mango, wash the mango. What comes first? **Pick the mango** / Eat the mango / Wash the mango. *Hint:* What must you do before you have a mango? *Why:* Pick it, wash it, then eat it.
+- How did the crow solve the problem? **By thinking and trying** / By crying / By breaking the pot. *Hint:* What did it do with the stones? *Why:* It used an idea, and it kept trying.
+- **Teach it.** Meera asks: how do I tell a story well? **Say the beginning, then the middle, then the end.** / Start with the end. / Say the parts in any order.. *Hint:* What helps your friend follow the story?
+
+## Humanities: Long ago and now
+Compare life long ago with life now.
+
+- *Life changes:* Long ago, people used oil lamps at night. Now many homes have electric lights.
+- *Some things stay:* Families told stories long ago. They still tell stories now.
+- *How do we know?:* Old things, old pictures and grandparents give us clues about the past.
+- **Find the mistake.** Meera looks at a very old village picture. It was made before phones.
+  1. I see a bullock cart, so people used carts.
+  2. I see a well, so people took water from it.
+  3. I see no phone, so someone hid the phone. **(wrong)**
+  - Hint: The picture is very old. Which step forgets that?
+  - Fix: **Phones were not made yet** / The phone was too big / The phone was asleep
+  - Hint: Think about when the picture was made. What was new and what was not?
+  - Why: The picture is older than phones. We should not expect to see today's things in it.
+- Which one is from long ago? **An oil lamp for the whole house** / A tablet / A metro train. *Hint:* Which one works with no electricity? *Why:* People used oil lamps before electric lights.
+- Who can tell you about life 50 years ago? **A grandparent** / A baby / A puppy. *Hint:* Who was already here at that time? *Why:* Older people remember the past.
+- What stayed the same? **Families eat together** / Everyone uses a phone / Every home has a fridge. *Hint:* Which one could people do without machines? *Why:* People ate with their families long ago too.
+- How did people send news far away long ago? **With letters** / With video calls / With text messages. *Hint:* Which way needs no phone? *Why:* People wrote letters. They took days to arrive.
+- You find an old coin. What is it? **A clue about the past** / A new toy / A sweet. *Hint:* Who might have used it, and when? *Why:* Old things help us learn how people lived.
+- **Teach it.** Meera asks: how can I learn about long ago? **Look at old things and ask older people.** / Just make it up. / Look only at new things.. *Hint:* Think of the clues we used. Where did they come from?
+
+## Humanities: Kind and fair
+Think about how others feel before you choose.
+
+- *Look at faces:* A sad face or a quiet voice can tell you how someone feels.
+- *Swap places:* Ask yourself: how would I feel if it happened to me?
+- *Fair is not always the same:* A small child may need a stool to see. A tall child does not. Each gets what they need.
+- **Find the mistake.** A new girl sits alone at lunch. Meera thinks about it.
+  1. She is new, so she may not know anyone.
+  2. She is quiet, so she must be rude. **(wrong)**
+  3. I can ask if she wants to sit with us.
+  - Hint: Swap places with the girl. Which step is not fair to her?
+  - Fix: **She may be shy or sad** / She must be angry with me / She does not like food
+  - Hint: How might you feel on your first day?
+  - Why: Being quiet does not mean being rude. She may feel shy. We can ask kindly.
+- Your friend drops his ice cream. What is kind? **Help him and share** / Laugh / Walk away. *Hint:* What would you want if it was yours? *Why:* Helping shows that you care.
+- Two children want one swing. What is fair? **Take turns** / The bigger child gets it / No one plays ever. *Hint:* How can both of them play? *Why:* Taking turns lets both children play.
+- Ravi cannot see the board. Who should sit in front? **Ravi, so he can see** / The fastest runner / The loudest child. *Hint:* Who needs the seat the most? *Why:* Fair means people get what they need.
+- You broke a toy by mistake. What do you do? **Tell the truth and say sorry** / Hide it / Blame the cat. *Hint:* What would help the other child trust you? *Why:* Being honest helps to fix things.
+- How can you learn how someone feels? **Ask and listen** / Guess and run / Shout. *Hint:* What is the best way to find out? *Why:* Asking kindly is better than guessing.
+- **Teach it.** Meera asks: what should I do before I choose? **Think how the other person would feel.** / Think only about me. / Choose as fast as I can.. *Hint:* We swapped places with the new girl. What did that help us see?
+
+## Social Sciences: People who help us
+Know who helps in a community, and how.
+
+- *We live together:* A community is a place where people live, work and help each other.
+- *Many jobs:* Farmers grow food. Doctors help sick people. Sanitation workers keep streets clean.
+- *We need each other:* A doctor needs food from the farmer. The farmer may need the doctor. Every job matters.
+- **Find the mistake.** Dev thinks about helpers in his town.
+  1. Farmers grow our food.
+  2. Sanitation workers clean the streets.
+  3. We could stop cleaning and nothing would change. **(wrong)**
+  - Hint: Think of your street after one week. Which step cannot be right?
+  - Fix: **Waste would pile up and make people sick** / The streets would shine / The food would grow faster
+  - Hint: What happens if no one takes the rubbish away?
+  - Why: Every job matters. Clean streets keep us healthy.
+- There is a fire. Who do you need? **Firefighters** / A baker / A tailor. *Hint:* Who has a big red truck with water? *Why:* Firefighters put out fires. In India, call 112 or 101.
+- Who brings letters and parcels? **The postal worker** / The dentist / The pilot. *Hint:* Who comes to your door with a bag of letters? *Why:* Postal workers bring the post.
+- Where do you go to borrow books? **A library** / A bank / A petrol pump. *Hint:* Which place has shelves full of stories? *Why:* Libraries lend books to everyone.
+- How can children help their community? **Put litter in the bin** / Leave the tap running / Break the swings. *Hint:* Which one makes things better for others? *Why:* Small actions help everyone.
+- A teacher and a bus driver both work. Which job matters? **Both jobs matter** / Only the teacher / Only the driver. *Hint:* What would happen if one of them stopped? *Why:* Children need a way to get to school, and someone to teach them.
+- **Teach it.** Dev asks: why do we need so many jobs? **Each person does something the others need.** / So no one can rest. / Because one person can do it all.. *Hint:* What did the farmer and the doctor do for each other?
+
+## Social Sciences: Reading a map
+Use directions on a simple map.
+
+- *A map is a view from above:* A map shows a place as a bird would see it.
+- *Four directions:* On most maps, up is north and down is south. Right is east. Left is west.
+- *Little pictures:* Maps use small pictures. A tree can mean a park. A key tells you what each one means.
+- **Find the mistake.** North is up on this map. The school is right above the park. The shop is to the right of the park.
+  1. The school is north of the park.
+  2. The shop is west of the park. **(wrong)**
+  3. The key tells me the tree means a park.
+  - Hint: Point with your finger: up, down, left, right. Which step does not match?
+  - Fix: **The shop is east of the park** / The shop is south of the park / The shop is above the school
+  - Hint: Hold up your right hand. Which direction is on that side of the map?
+  - Why: Right is east on this map. So the shop is east of the park.
+- On most maps, which way is north? **Up** / Down / Left. *Hint:* Where does the N arrow point? *Why:* Most maps put north at the top.
+- What does a map key do? **Tells what the pictures mean** / Opens a door / Shows the time. *Hint:* You see a small tree on a map. How do you know what it means? *Why:* The key explains each little picture.
+- You walk north and then turn back the way you came. Which way are you going? **South** / East / North. *Hint:* What is the opposite of up on the map? *Why:* South is the opposite of north.
+- The Sun comes up in the morning. Which side is that? **East** / West / North. *Hint:* It goes down in the west. What is on the other side? *Why:* The Sun rises in the east.
+- Which one is like a map? **A drawing of your room from above** / A photo of your face / A song. *Hint:* Which one shows where things are? *Why:* A map shows places from above.
+- **Teach it.** Dev asks: how do I use a map? **Find north, then read the key.** / Close my eyes and point. / Look only at the colours.. *Hint:* What two things helped us find the shop?
+
+## Social Sciences: Needs and wants
+Tell needs from wants when you choose.
+
+- *Needs:* We need some things to live. Food, water, clothes and a safe home are needs.
+- *Wants:* Wants are nice to have. Toys and sweets are wants. We can live without them.
+- *Needs come first:* Money can run out. So we buy needs first. Then we see what is left.
+- **Find the mistake.** Dev has 50 rupees for the day. He has no food at home.
+  1. Food is a need.
+  2. A toy car is a want.
+  3. I will buy the toy first and then see. **(wrong)**
+  - Hint: Think of Dev at night. Which step is a problem?
+  - Fix: **Buy the food first** / Buy two toys / Throw the money away
+  - Hint: What can he not live without?
+  - Why: Needs come first. If some money is left, he can save it or buy a want.
+- Which one is a need? **Clean water** / A video game / A balloon. *Hint:* Which one can we not live without? *Why:* Everyone needs clean water to live.
+- Which one is a want? **Ice cream** / Medicine when you are sick / A warm coat in the snow. *Hint:* Which one is only for fun? *Why:* Ice cream is nice, but we can live without it.
+- You have 20 rupees. Bread costs 15. How much is left? **5** rupees. *Hint:* Start at 15. Count up to 20. How many jumps? *Why:* 20 take away 15 is 5.
+- You have a little money left. What is a smart idea? **Save it for later** / Lose it / Spend it fast. *Hint:* What if you need something next week? *Why:* Saving helps you when you need something later.
+- A coat is a want in the hot summer. When is it a need? **When it is very cold** / When it is pretty / When it is new. *Hint:* When would you be in danger without it? *Why:* A need can depend on where you are.
+- **Teach it.** Dev asks: what should I buy first? **Things I need to live.** / The shiniest thing. / Everything I see.. *Hint:* What did Dev have to buy before the toy?
+
 # Distress message
 File: `src/core/safety.ts`. An adult should check the wording and phone numbers.
 

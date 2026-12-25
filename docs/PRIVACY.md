@@ -3,7 +3,9 @@
 ## Stored on the phone, in one private database file (`fillo.db`)
 | What | Why |
 |---|---|
-| A picture and a level for each player. No name, age or email | To keep players apart |
+| A nickname, a picture and a level for each student. No email, and please do not use a full name | To keep students apart |
+| A scrambled form of the PIN, if the student makes one | To keep other children out. It is not strong security |
+| Lessons: the step reached, results, days used and the latest explanation | To carry on later and show progress |
 | The current mission: decisions, explanations and the log shown in "Behind the crew" | To carry on after closing the app |
 | The quick job in progress: which job, its number seed and the last answer | To carry on after closing the app |
 | Half-typed answers | So a phone call loses nothing |

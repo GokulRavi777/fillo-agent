@@ -1,5 +1,27 @@
 # Teacher guide: Fillo Agent
 
+## Subject lessons
+Each lesson takes roughly 10 to 15 minutes, which is an estimate and has not been timed with students. The student learns an idea, finds the AI buddy's mistake, answers five questions and teaches the idea back.
+
+| | Explorers (6 to 9) | Builders (10 to 13) | Leaders (14 to 18) |
+|---|---|---|---|
+| Maths | Make a ten, Equal groups, Halves and quarters | Adding fractions, Percentages, Area and perimeter | Linear equations, When averages mislead, Percentage change |
+| Science | Is it alive?, What plants need, Day and night | Food chains, Fair tests, Solid liquid gas | Force and motion, Balancing equations, Inheritance |
+| Humanities | Story order, Long ago and now, Kind and fair | Finding the main idea, Clues from the past, Cities of the Indus | Building an argument, Judging a source, Causes in history: 1857 |
+| Social Sciences | People who help us, Reading a map, Needs and wants | Map scale, Local government, Why prices change | Supply and demand, Rights and limits, Measuring development |
+
+**Please check the lessons for your class before using them.** They have not been matched to a particular syllabus. Every question and answer is in `TEXT-REVIEW.md`.
+
+**In class:** let pairs find the AI's mistake together, then ask them to explain it before they tap the fix. The "Teach the AI" step makes a good exit task.
+
+**Progress:** the page For grown-ups shows each student's lessons. "Strong" means nearly every practice question was right without a hint. It is not a mark.
+
+**Shared phones:** each student makes their own nickname, picture and PIN. You can remove a forgotten PIN on the page For grown-ups.
+
+# Extra: the team mission
+
+Open it from **Me**, for Builders and Leaders.
+
 A crew of computer characters plans water for a made-up village. One job is empty, and the plan fails until the student does the reasoning. The crew asks questions and never gives the answer.
 
 **The one idea:** plenty early does not help later unless you save it.
@@ -12,7 +34,7 @@ A crew of computer characters plans water for a made-up village. One job is empt
 
 ## Before the lesson
 - Install the app on the Android phones or tablets. It works with no internet and no accounts.
-- Give each student their own picture on a shared phone. Do not use real names.
+- Give each student their own login on a shared phone. Use nicknames, not full names.
 - Play the level once yourself. Paper or a calculator helps for Leaders.
 - Ask parents or guardians for permission if you want to collect or study students' answers.
 

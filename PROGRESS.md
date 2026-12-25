@@ -16,6 +16,13 @@ Updated 25 December 2026. On that day Vishali asked for the whole app to be buil
 | 8. Guides and write-up | Vishali approves | Drafts ready |
 | 9. Live crew | Works with a key, falls back without one, cannot be used by younger levels | Code and tests written with a stand-in for Claude. **Not tried with the real service.** Needs an account, a spending limit and a host |
 
+## Version 1.2.0: subject lessons
+Asked for by Vishali on 25 December: a focus on maths, science, humanities and social sciences, a learning path, progress analytics, student login, saved progress and a friendlier design. The water mission was hard to understand, so it is now an extra.
+
+Checked: all 36 lessons were finished by automatic tests, and again by a script in a browser preview at 360 x 740. One lesson each from Leaders and Explorers also passed at 277 x 570. The Guard test found one hint that gave away an answer and 24 that broke other rules. All were rewritten.
+
+Still to do: play it on a phone, have a teacher check the lessons, and try it with students.
+
 ## Checked in a browser preview, 25 December
 A throwaway browser copy, with saving replaced by a stand-in, was played by a script at 360 x 740. Leaders was also played at 277 x 570 to imitate large text. It checked for page errors, cut-off text, small touch targets and missing labels. It cannot show how the phone handles the keyboard, back button, saving, sharing, speech or TalkBack.
 
@@ -35,6 +42,9 @@ Found and fixed: the Explorers picture and Zoya disagreed when too many buckets 
 | "Strong Builders" means both plans held | The plan did not define it. The lead chapter can be skipped |
 | Built on this laptop, not Expo's cloud | Android Studio is already here, and nothing leaves the laptop |
 | Heading "The water was not safe yet" for unsafe water | `CONTENT.md` has one line for every failure, and "ran short" was not true here. Vishali to approve |
+| Login is on the phone, with a nickname and an optional PIN | Chosen by Vishali. It keeps the rules: no online accounts, and children's data stays on the phone |
+| Progress is shown as Started, Growing and Strong | `CLAUDE.md` says no scores, streaks or leaderboards |
+| The buddies use written rules, not a language model | It must work offline, and under-14s never reach an AI service |
 | LangGraph, LangChain tools and MCP servers, in a separate `server/` folder | Asked for by Vishali on 25 December. `BUILD.md` says "no agent framework", which still holds for the app itself |
 | Anthropic's own SDK makes the model calls, not LangChain's Claude class | `BUILD.md` asks for it, and frameworks can send settings that the newest models refuse |
 | The crew cannot use the teacher MCP server | It can show answers |
