@@ -16,7 +16,8 @@ export function QuickJobs({ onBack }: { onBack: () => void }) {
   useBack(() => { onBack(); return true; });
   useEffect(() => { if (!quick) app.newQuickJob(); }, [quick, app]);
   if (!quick) return <Screen top={<TopBar title="Quick jobs" onBack={onBack} />}>{null}</Screen>;
-  return <Job key={quick.seed} onBack={onBack} level={level} />;
+  // A new key after each try starts the page at the top, where the result is.
+  return <Job key={`${quick.seed}-${quick.attempts}`} onBack={onBack} level={level} />;
 }
 
 function Job({ onBack, level }: { onBack: () => void; level: Parameters<typeof makeJob>[0] }) {
