@@ -13,7 +13,7 @@ import { LEVELS } from './Players';
 /** Only the first day is shown, before anything goes wrong. */
 const FIRST_DAY = framesFor('leaders', 'builder', { tank: 150000 })[0];
 
-export function PlayerHome({ onPlay, onLearned }: { onPlay: () => void; onLearned: () => void }) {
+export function PlayerHome({ onPlay, onLearned, onQuick }: { onPlay: () => void; onLearned: () => void; onQuick: () => void }) {
   const app = useApp();
   const [levels, setLevels] = useState(false);
   const back = () => { if (levels) setLevels(false); else app.choosePlayer(null); return true; };
@@ -21,6 +21,8 @@ export function PlayerHome({ onPlay, onLearned }: { onPlay: () => void; onLearne
   const p = app.player!;
   const def = ninetyDryDays[p.level];
   const game = app.progress!.game;
+  // Quick jobs open after the first mission, or for anyone who has already made a few decisions.
+  const quick = game?.stage === 'report' || app.progress!.model.history.length >= 4;
   const begin = () => { app.startMission(); onPlay(); };
   const again = () => {
     if (!game) return begin();
@@ -43,6 +45,7 @@ export function PlayerHome({ onPlay, onLearned }: { onPlay: () => void; onLearne
       footer={<>
         {game ? <Button label={game.stage === 'report' ? 'See my report' : 'Carry on'} onPress={onPlay} /> : null}
         <Button kind={game ? 'plain' : 'main'} label={game ? 'Start again' : 'Start the mission'} onPress={again} />
+        {quick ? <Button kind="plain" label="Quick jobs" hint="Two-minute jobs with new numbers" onPress={onQuick} /> : null}
         <Row>
           <View style={{ flex: 1 }}><Button kind="plain" label="Change level" onPress={() => setLevels(true)} /></View>
           {p.level === 'explorers' ? null : <View style={{ flex: 1 }}><Button kind="plain" label="My crew" hint="What my crew has learned about me" onPress={onLearned} /></View>}

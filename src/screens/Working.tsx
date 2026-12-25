@@ -86,7 +86,7 @@ export function Working({ onHome }: { onHome: () => void }) {
   );
 }
 
-function Hint({ help, open, hint, example, onOpen }: { help: number; open: boolean; hint: string; example: string; onOpen: () => void }) {
+export function Hint({ help, open, hint, example, onOpen }: { help: number; open: boolean; hint: string; example: string; onOpen: () => void }) {
   if (help === 0) return null;
   if (!open) return <Button kind="plain" label="Where could I start?" onPress={onOpen} />;
   return (
@@ -97,7 +97,7 @@ function Hint({ help, open, hint, example, onOpen }: { help: number; open: boole
   );
 }
 
-const Group = ({ children }: { children: ReactNode }) => <View accessibilityRole="radiogroup" style={{ gap: space.m }}>{children}</View>;
+export const Group = ({ children }: { children: ReactNode }) => <View accessibilityRole="radiogroup" style={{ gap: space.m }}>{children}</View>;
 
 function Decide({ seat, young, builders, d, set }: { seat: string; young: boolean; builders: boolean; d: Decision; set: (d: Decision) => void }) {
   if (young) return <YoungDecide seat={seat} d={d} set={set} />;
@@ -142,7 +142,7 @@ function YoungDecide({ seat, d, set }: { seat: string; d: Decision; set: (d: Dec
   }
 }
 
-function Litres({ label, value, onChange }: { label: string; value: unknown; onChange: (n: number | null) => void }) {
+export function Litres({ label, value, onChange }: { label: string; value: unknown; onChange: (n: number | null) => void }) {
   const n = typeof value === 'number' ? value : null;
   return (
     <>

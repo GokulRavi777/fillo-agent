@@ -102,7 +102,7 @@ export function importPlayer(db: Db, text: string): Player | null {
   const file = parseSaveFile(text);
   if (!file) return null;
   const player = addPlayer(db, file.avatar, file.level);
-  // Drafts are only half-typed text, so they are not carried over.
-  for (const p of file.progress) saveProgress(db, player.id, { ...p, draft: {} });
+  // Drafts and a half-finished quick job are not worth carrying over.
+  for (const p of file.progress) saveProgress(db, player.id, { ...p, draft: {}, quick: null });
   return player;
 }

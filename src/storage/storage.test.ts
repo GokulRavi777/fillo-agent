@@ -43,11 +43,11 @@ test('closing the app mid-mission loses nothing, including half-typed text', asy
   const s = await midMission();
   const db = openDb('a.db');
   const p = addPlayer(db, 'owl', 'leaders');
-  saveProgress(db, p.id, { level: 'leaders', ...s, draft: { explanation: 'I was in the middle of' } });
+  saveProgress(db, p.id, { level: 'leaders', ...s, draft: { explanation: 'I was in the middle of' }, quick: null });
   open.pop()!.close();
   const again = openDb('a.db');
   expect(listPlayers(again)).toEqual([p]);
-  expect(loadProgress(again, p.id, 'leaders')).toEqual({ level: 'leaders', ...s, draft: { explanation: 'I was in the middle of' } });
+  expect(loadProgress(again, p.id, 'leaders')).toEqual({ level: 'leaders', ...s, draft: { explanation: 'I was in the middle of' }, quick: null });
 });
 
 test('players and levels are kept apart', async () => {
@@ -55,7 +55,7 @@ test('players and levels are kept apart', async () => {
   const db = openDb('a.db');
   const a = addPlayer(db, 'owl', 'leaders');
   const b = addPlayer(db, 'fox', 'leaders');
-  saveProgress(db, a.id, { level: 'leaders', ...s, draft: {} });
+  saveProgress(db, a.id, { level: 'leaders', ...s, draft: {}, quick: null });
   expect(loadProgress(db, b.id, 'leaders').game).toBeNull();
   expect(loadProgress(db, a.id, 'builders').game).toBeNull();
   deletePlayer(db, a.id);
@@ -69,7 +69,7 @@ test('delete removes everything, even from the raw file', async () => {
   const bytes = () => readdirSync(dir).map((f) => readFileSync(join(dir, f)).toString('latin1')).join();
   for (const avatar of ['owl', 'fox', 'elephant-cub']) {
     const p = addPlayer(db, avatar, 'leaders');
-    saveProgress(db, p.id, { level: 'leaders', ...s, draft: { explanation: SECRET } });
+    saveProgress(db, p.id, { level: 'leaders', ...s, draft: { explanation: SECRET }, quick: null });
   }
   expect(bytes()).toContain(SECRET);
   deleteEverything(db);
@@ -83,20 +83,20 @@ test('a save file restores the player on another phone', async () => {
   const s = await midMission();
   const one = openDb('one.db');
   const p = addPlayer(one, 'owl', 'leaders');
-  saveProgress(one, p.id, { level: 'leaders', ...s, draft: {} });
+  saveProgress(one, p.id, { level: 'leaders', ...s, draft: {}, quick: null });
   const two = openDb('two.db');
   addPlayer(two, 'fox', 'explorers');
   const moved = importPlayer(two, exportPlayer(one, p))!;
   expect(listPlayers(two)).toHaveLength(2);
   expect(moved).toMatchObject({ avatar: 'owl', level: 'leaders' });
-  expect(loadProgress(two, moved.id, 'leaders')).toEqual({ level: 'leaders', ...s, draft: {} });
+  expect(loadProgress(two, moved.id, 'leaders')).toEqual({ level: 'leaders', ...s, draft: {}, quick: null });
 });
 
 test('damaged or strange save files are refused', async () => {
   const s = await midMission();
   const db = openDb('a.db');
   const p = addPlayer(db, 'owl', 'leaders');
-  saveProgress(db, p.id, { level: 'leaders', ...s, draft: {} });
+  saveProgress(db, p.id, { level: 'leaders', ...s, draft: {}, quick: null });
   const good = exportPlayer(db, p);
   expect(parseSaveFile(good)).not.toBeNull();
   const change = (f: (v: any) => void) => { const v = JSON.parse(good); f(v); return JSON.stringify(v); };
@@ -109,4 +109,28 @@ test('damaged or strange save files are refused', async () => {
   ];
   for (const b of bad) expect(importPlayer(db, b)).toBeNull();
   expect(listPlayers(db)).toHaveLength(1);
+});
+
+test('an update keeps the work saved by version 1 of the app', async () => {
+  const s = await midMission();
+  const raw = new DatabaseSync(join(dir, 'old.db'));
+  // Exactly what version 1 created. Never edit this: it stands for phones already in use.
+  raw.exec(`
+    CREATE TABLE players (id INTEGER PRIMARY KEY, avatar TEXT NOT NULL, level TEXT NOT NULL);
+    CREATE TABLE progress (
+      player INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+      level TEXT NOT NULL, model TEXT NOT NULL, game TEXT, draft TEXT NOT NULL,
+      PRIMARY KEY (player, level)
+    );
+    PRAGMA user_version = 1;
+    INSERT INTO players VALUES (1, 'owl', 'leaders');
+  `);
+  raw.prepare('INSERT INTO progress VALUES (1, ?, ?, ?, ?)').run('leaders', JSON.stringify(s.model), JSON.stringify(s.game), '{"why":"half"}');
+  raw.close();
+  for (let start = 0; start < 2; start++) {
+    const db = openDb('old.db');
+    expect(listPlayers(db)).toEqual([{ id: 1, avatar: 'owl', level: 'leaders' }]);
+    expect(loadProgress(db, 1, 'leaders')).toEqual({ level: 'leaders', ...s, draft: { why: 'half' }, quick: null });
+    open.pop()!.close();
+  }
 });

@@ -9,11 +9,31 @@ import { ninetyDryDays } from '../missions/ninety-dry-days';
 import { allProgress } from '../storage/repo';
 import { useApp } from '../ui/app-state';
 import { useBack } from '../ui/back';
-import { Button, Card, Heading, Row, Say, Screen, Small, TopBar } from '../ui/kit';
+import { Button, Card, Heading, Row, Say, Screen, Small, TextBox, TopBar } from '../ui/kit';
 import { Avatar, avatarName } from '../ui/Pictures';
 import { LEVELS } from './Players';
 
+/** A quick sum keeps young children away from deleting and sharing. It is not a security lock. */
+function Check({ onPass, onBack }: { onPass: () => void; onBack: () => void }) {
+  const [sum] = useState(() => [12 + Math.floor(Math.random() * 7), 6 + Math.floor(Math.random() * 3)]);
+  const [text, setText] = useState('');
+  const right = Number(text) === sum[0] * sum[1];
+  useBack(() => { onBack(); return true; });
+  return (
+    <Screen top={<TopBar title="For grown-ups" onBack={onBack} />} footer={<Button label="Continue" disabled={!right} onPress={onPass} />}>
+      <Heading>Please ask a grown-up</Heading>
+      <Say>This page can delete work and share files. To open it, answer this:</Say>
+      <TextBox numeric label={`What is ${sum[0]} × ${sum[1]}?`} value={text} onChange={setText} />
+    </Screen>
+  );
+}
+
 export function GrownUp({ onBack }: { onBack: () => void }) {
+  const [passed, setPassed] = useState(false);
+  return passed ? <GrownUpPage onBack={onBack} /> : <Check onPass={() => setPassed(true)} onBack={onBack} />;
+}
+
+function GrownUpPage({ onBack }: { onBack: () => void }) {
   const app = useApp();
   const [message, setMessage] = useState<string | null>(null);
   useBack(() => { onBack(); return true; });

@@ -3,10 +3,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from 'react-native';
 import { brainFor } from '../core/brains';
 import { NotAllowed, newGame, step, type Action, type Deps, type Game } from '../core/engine';
-import type { Level, LevelDef } from '../core/mission';
+import type { Decision, Level, LevelDef } from '../core/mission';
 import type { PersonalModel } from '../core/model/personal';
+import { answerQuick, nextQuick } from '../core/quick';
 import { STARTERS } from '../core/model/starters';
 import { ninetyDryDays } from '../missions/ninety-dry-days';
+import { makeJob } from '../missions/quick-jobs';
 import { clearCopies, openDevice } from '../storage/device';
 import {
   addPlayer, deleteEverything, deletePlayer, listPlayers, loadProgress, saveProgress, setLevel,
@@ -31,6 +33,9 @@ export interface AppData {
   leaveMission(): void;
   act(action: Action): Promise<boolean>;
   setDraft(change: Draft): void;
+  /** Opens a fresh quick job, chosen by the Director. */
+  newQuickJob(): void;
+  answerQuickJob(answer: Decision): void;
   setModel(change: (m: PersonalModel) => PersonalModel): void;
   removePlayer(p: Player): void;
   removeAll(): void;
@@ -118,7 +123,7 @@ export function useAppData(): AppData {
           // Asking a question or opening a hint keeps half-typed work. Every other step starts clean, so
           // words that stopped the game are not kept, not even as a draft.
           const keep = action.type === 'talk' || action.type === 'open_hint';
-          put({ level: g.level, model: next.model, game: next.game, draft: keep ? (live.current.progress?.draft ?? {}) : {} });
+          put({ ...g, model: next.model, game: next.game, draft: keep ? (live.current.progress?.draft ?? {}) : {} });
           setError(null);
           return true;
         } catch (e) {
@@ -133,6 +138,17 @@ export function useAppData(): AppData {
         const g = live.current.progress;
         if (g) put({ ...g, draft: { ...g.draft, ...change } }, false);
         setError(null);
+      },
+      newQuickJob: () => {
+        const g = live.current.progress;
+        hush();
+        if (g) put({ ...g, quick: nextQuick(STARTERS[g.level], g.model, g.level, g.quick?.recent ?? [], Math.floor(Math.random() * 2 ** 31)) });
+      },
+      answerQuickJob: (answer) => {
+        const g = live.current.progress;
+        hush();
+        const r = g?.quick ? answerQuick(STARTERS[g.level], g.model, g.level, g.quick, answer, makeJob) : null;
+        if (g && r) put({ ...g, model: r.model, quick: r.state });
       },
       setModel: (change) => {
         const g = live.current.progress;

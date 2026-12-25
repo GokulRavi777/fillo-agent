@@ -1,0 +1,25 @@
+# Runs on every change, so an update cannot quietly break a mission.
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: The app bundles
+        run: npx expo export --platform android --output-dir /tmp/export
+      - name: The offline release has no internet permission or backup
+        run: RELEASE_PROFILE=offline npx expo prebuild --platform android --no-install && node scripts/check-manifest.mjs

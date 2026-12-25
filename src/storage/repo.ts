@@ -3,6 +3,7 @@
 import type { Game } from '../core/engine';
 import type { Level } from '../core/mission';
 import { newModel, type PersonalModel } from '../core/model/personal';
+import { isQuickState, type QuickState } from '../core/quick';
 
 export interface Db {
   exec(sql: string): void;
@@ -21,9 +22,11 @@ export interface Progress {
   model: PersonalModel;
   game: Game | null;
   draft: Draft;
+  /** The quick job in progress, if any. */
+  quick: QuickState | null;
 }
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 /** Safe to run on every start. Later versions add steps here and never drop a table. */
 export function migrate(db: Db): void {
@@ -39,9 +42,10 @@ export function migrate(db: Db): void {
         level TEXT NOT NULL, model TEXT NOT NULL, game TEXT, draft TEXT NOT NULL,
         PRIMARY KEY (player, level)
       );
-      PRAGMA user_version = ${SCHEMA_VERSION};
+      PRAGMA user_version = 1;
     `);
   }
+  if (version < 2) db.exec('ALTER TABLE progress ADD COLUMN quick TEXT; PRAGMA user_version = 2;');
 }
 
 export const listPlayers = (db: Db): Player[] => db.all<Player>('SELECT id, avatar, level FROM players ORDER BY id', []);
@@ -53,22 +57,26 @@ export function addPlayer(db: Db, avatar: string, level: Level): Player {
 export const setLevel = (db: Db, player: number, level: Level): void =>
   db.run('UPDATE players SET level = ? WHERE id = ?', [level, player]);
 
-type Row = { level: Level; model: string; game: string | null; draft: string };
+type Row = { level: Level; model: string; game: string | null; draft: string; quick: string | null };
+const readQuick = (text: string | null): QuickState | null => {
+  const q: unknown = text ? JSON.parse(text) : null;
+  return isQuickState(q) ? q : null;
+};
 const read = (r: Row): Progress => ({
-  level: r.level, model: JSON.parse(r.model), game: r.game ? JSON.parse(r.game) : null, draft: JSON.parse(r.draft),
+  level: r.level, model: JSON.parse(r.model), game: r.game ? JSON.parse(r.game) : null, draft: JSON.parse(r.draft), quick: readQuick(r.quick),
 });
 export function loadProgress(db: Db, player: number, level: Level): Progress {
-  const row = db.all<Row>('SELECT level, model, game, draft FROM progress WHERE player = ? AND level = ?', [player, level])[0];
-  return row ? read(row) : { level, model: newModel(), game: null, draft: {} };
+  const row = db.all<Row>('SELECT level, model, game, draft, quick FROM progress WHERE player = ? AND level = ?', [player, level])[0];
+  return row ? read(row) : { level, model: newModel(), game: null, draft: {}, quick: null };
 }
 export const allProgress = (db: Db, player: number): Progress[] =>
-  db.all<Row>('SELECT level, model, game, draft FROM progress WHERE player = ? ORDER BY level', [player]).map(read);
+  db.all<Row>('SELECT level, model, game, draft, quick FROM progress WHERE player = ? ORDER BY level', [player]).map(read);
 
 export function saveProgress(db: Db, player: number, p: Progress): void {
   db.run(
-    'INSERT INTO progress (player, level, model, game, draft) VALUES (?, ?, ?, ?, ?) ' +
-      'ON CONFLICT (player, level) DO UPDATE SET model = excluded.model, game = excluded.game, draft = excluded.draft',
-    [player, p.level, JSON.stringify(p.model), p.game ? JSON.stringify(p.game) : null, JSON.stringify(p.draft)],
+    'INSERT INTO progress (player, level, model, game, draft, quick) VALUES (?, ?, ?, ?, ?, ?) ' +
+      'ON CONFLICT (player, level) DO UPDATE SET model = excluded.model, game = excluded.game, draft = excluded.draft, quick = excluded.quick',
+    [player, p.level, JSON.stringify(p.model), p.game ? JSON.stringify(p.game) : null, JSON.stringify(p.draft), p.quick ? JSON.stringify(p.quick) : null],
   );
 }
 export function deletePlayer(db: Db, player: number): void {

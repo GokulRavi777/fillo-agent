@@ -10,6 +10,7 @@ import { BehindContext } from './src/screens/parts';
 import { PlayerHome } from './src/screens/PlayerHome';
 import { Players } from './src/screens/Players';
 import { BigQuestion, Warmup } from './src/screens/Questions';
+import { QuickJobs } from './src/screens/QuickJobs';
 import { Report } from './src/screens/Report';
 import { Result } from './src/screens/Result';
 import { SeatOffer } from './src/screens/SeatOffer';
@@ -18,7 +19,7 @@ import { Working } from './src/screens/Working';
 import { AppContext, useApp, useAppData } from './src/ui/app-state';
 import { YoungContext } from './src/ui/kit';
 
-type Page = 'home' | 'game' | 'behind' | 'learned' | 'grown-up';
+type Page = 'home' | 'game' | 'behind' | 'learned' | 'quick' | 'grown-up';
 
 export default function App() {
   const app = useAppData();
@@ -39,7 +40,8 @@ function Pages() {
   if (page === 'grown-up') return <GrownUp onBack={home} />;
   if (!app.player) return <Players onGrownUp={() => setPage('grown-up')} />;
   if (page === 'learned') return <Learned onBack={home} />;
-  if (page === 'home' || !app.progress?.game) return <PlayerHome onPlay={() => setPage('game')} onLearned={() => setPage('learned')} />;
+  if (page === 'quick') return <QuickJobs onBack={home} />;
+  if (page === 'home' || !app.progress?.game) return <PlayerHome onPlay={() => setPage('game')} onLearned={() => setPage('learned')} onQuick={() => setPage('quick')} />;
   if (page === 'behind') return <Behind onBack={() => setPage('game')} />;
   return <BehindContext.Provider value={() => setPage('behind')}><Mission onHome={home} /></BehindContext.Provider>;
 }
