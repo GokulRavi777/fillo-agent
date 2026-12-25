@@ -1,0 +1,171 @@
+// Joins the engine, the saved data and the screens. Every step is saved before the next one is shown.
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
+import { brainFor } from '../core/brains';
+import { NotAllowed, newGame, step, type Action, type Deps, type Game } from '../core/engine';
+import type { Level, LevelDef } from '../core/mission';
+import type { PersonalModel } from '../core/model/personal';
+import { STARTERS } from '../core/model/starters';
+import { ninetyDryDays } from '../missions/ninety-dry-days';
+import { clearCopies, openDevice } from '../storage/device';
+import {
+  addPlayer, deleteEverything, deletePlayer, listPlayers, loadProgress, saveProgress, setLevel,
+  type Db, type Draft, type Player, type Progress,
+} from '../storage/repo';
+import { hush } from './voice';
+
+let db: Db | null = null;
+const store = (): Db => (db ??= openDevice());
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+export interface AppData {
+  db: Db;
+  players: Player[];
+  player: Player | null;
+  progress: Progress | null;
+  error: string | null;
+  choosePlayer(p: Player | null): void;
+  createPlayer(avatar: string, level: Level): void;
+  changeLevel(level: Level): void;
+  startMission(): void;
+  leaveMission(): void;
+  act(action: Action): Promise<boolean>;
+  setDraft(change: Draft): void;
+  setModel(change: (m: PersonalModel) => PersonalModel): void;
+  removePlayer(p: Player): void;
+  removeAll(): void;
+  refresh(): void;
+}
+
+export function useAppData(): AppData {
+  const [players, setPlayers] = useState<Player[]>(() => listPlayers(store()));
+  const [player, setPlayer] = useState<Player | null>(null);
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const live = useRef<{ player: Player | null; progress: Progress | null }>({ player: null, progress: null });
+  const busy = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const flush = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    const { player: p, progress: g } = live.current;
+    if (p && g) saveProgress(store(), p.id, g);
+  }, []);
+  const put = useCallback((g: Progress | null, now = true) => {
+    live.current.progress = g;
+    setProgress(g);
+    if (now) flush();
+    else timer.current ??= setTimeout(flush, 400);
+  }, [flush]);
+
+  // A call or the home button can close the app at any moment.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => { if (s !== 'active') { flush(); hush(); } });
+    return () => sub.remove();
+  }, [flush]);
+
+  return useMemo<AppData>(() => {
+    const open = (p: Player | null) => {
+      flush();
+      live.current = { player: p, progress: p ? loadProgress(store(), p.id, p.level) : null };
+      setPlayer(p);
+      setProgress(live.current.progress);
+      setError(null);
+    };
+    const forget = () => {
+      // Nothing waiting to be saved may be written after a delete.
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = null;
+      live.current = { player: null, progress: null };
+      setPlayer(null);
+      setProgress(null);
+    };
+    return {
+      db: store(), players, player, progress, error,
+      choosePlayer: open,
+      createPlayer: (avatar, level) => {
+        const p = addPlayer(store(), avatar, level);
+        setPlayers(listPlayers(store()));
+        open(p);
+      },
+      changeLevel: (level) => {
+        const p = live.current.player;
+        if (!p) return;
+        flush();
+        setLevel(store(), p.id, level);
+        setPlayers(listPlayers(store()));
+        open({ ...p, level });
+      },
+      startMission: () => {
+        const g = live.current.progress;
+        if (g) put({ ...g, game: newGame(ninetyDryDays[g.level]), draft: {} });
+      },
+      leaveMission: () => {
+        const g = live.current.progress;
+        if (g) put({ ...g, game: null, draft: {} });
+      },
+      act: async (action) => {
+        const g = live.current.progress;
+        // A second tap while the first is still being handled does nothing.
+        if (busy.current || !g?.game) return false;
+        busy.current = true;
+        hush();
+        try {
+          const level = ninetyDryDays[g.level];
+          const deps: Deps = { level, net: STARTERS[g.level], brain: brainFor(g.level, null, wait), now: Date.now };
+          const next = await step({ game: g.game, model: g.model }, action, deps);
+          // The words that stopped the game are not kept, not even as a draft.
+          put({ level: g.level, model: next.model, game: next.game, draft: {} });
+          setError(null);
+          return true;
+        } catch (e) {
+          if (!(e instanceof NotAllowed)) throw e;
+          setError(e.message);
+          return false;
+        } finally {
+          busy.current = false;
+        }
+      },
+      setDraft: (change) => {
+        const g = live.current.progress;
+        if (g) put({ ...g, draft: { ...g.draft, ...change } }, false);
+        setError(null);
+      },
+      setModel: (change) => {
+        const g = live.current.progress;
+        if (g) put({ ...g, model: change(g.model) });
+      },
+      removePlayer: (p) => {
+        forget();
+        deletePlayer(store(), p.id);
+        clearCopies();
+        setPlayers(listPlayers(store()));
+      },
+      removeAll: () => {
+        forget();
+        deleteEverything(store());
+        clearCopies();
+        setPlayers([]);
+      },
+      refresh: () => setPlayers(listPlayers(store())),
+    };
+  }, [players, player, progress, error, flush, put]);
+}
+
+export const AppContext = createContext<AppData | null>(null);
+export function useApp(): AppData {
+  const a = useContext(AppContext);
+  if (!a) throw new Error('useApp needs AppContext');
+  return a;
+}
+/** For screens shown only during a mission. */
+export function useGame(): { app: AppData; game: Game; level: LevelDef; draft: Draft; set: (d: Draft) => void; act: AppData['act'] } {
+  const app = useApp();
+  const g = app.progress;
+  if (!g?.game) throw new Error('No mission is open');
+  return { app, game: g.game, level: ninetyDryDays[g.level], draft: g.draft, set: app.setDraft, act: app.act };
+}
+/** Reads saved half-typed text safely. */
+export const textOf = (d: Draft, key: string): string => (typeof d[key] === 'string' ? (d[key] as string) : '');
+export const numberOf = (d: Draft, key: string): number => (typeof d[key] === 'number' ? (d[key] as number) : 0);

@@ -3,8 +3,9 @@
   "compilerOptions": {
     "strict": true,
     "noUnusedLocals": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": ["node"]
   },
-  "include": ["App.tsx", "index.ts", "src", "scripts"],
+  "include": ["App.tsx", "app.config.ts", "index.ts", "src", "scripts"],
   "exclude": ["node_modules", "src/core/simulation.test.ts"]
 }

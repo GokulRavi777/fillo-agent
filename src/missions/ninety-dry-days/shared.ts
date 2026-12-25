@@ -16,6 +16,9 @@ const PROBLEM_NAMES: Record<WaterProblem, string> = {
 /** 36000 → "36,000", the same on every phone. */
 export const num = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
+/** 20.16 → "20.16", 16 → "16". Rounding to whole lakh would hide a plan just over budget. */
+export const lakh = (n: number): string => String(Math.round(n * 100) / 100);
+
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isTaps = (v: unknown): v is PerArea =>
   typeof v === 'object' && v !== null && AREAS.every((a) => isNum((v as PerArea)[a]) && (v as PerArea)[a] >= 0);
@@ -95,7 +98,7 @@ export function evaluate(seat: Seat, d: Decision): Evaluation {
   const daysAdded = r.overBudget ? 0 : Math.max(0, c.daysAdded);
 
   const facts: string[] = [];
-  if (r.overBudget) facts.push(`This plan costs ₹${num(r.cost)} lakh. The village has ₹${VILLAGE.budgetLakh} lakh.`);
+  if (r.overBudget) facts.push(`This plan costs ₹${lakh(r.cost)} lakh. The village has ₹${VILLAGE.budgetLakh} lakh.`);
   if (r.problems.length) facts.push(`Still over the safe limit: ${r.problems.map((p) => PROBLEM_NAMES[p]).join(' and ')}.`);
   if (r.log[0].short >= 0.5) facts.push(`From day 1, the taps give ${num(r.log[0].short)} litres a day less than people and animals need.`);
   if (r.firstDry !== null && !r.overBudget) facts.push(`The water ran out on day ${r.firstDry}.`);

@@ -22,7 +22,7 @@ const MISTAKES: Record<'big' | 'small', Record<Seat, [Decision, string, RegExp][
       [{ source: 'spring', treatment: ['chlorine'] }, 'part-treated', /cloudiness/], [{ source: 'spring', treatment: [] }, 'part-treated', /germs/],
       [{ source: 'borewell', treatment: [] }, 'part-treated', /fluoride/],
     ],
-    builder: [[{ tank: 0 }, 'none', /day 58/], [{ tank: 36000 }, 'small', /day 74/], [{ tank: 210000 }, 'over-budget', /costs ₹21 lakh/]],
+    builder: [[{ tank: 0 }, 'none', /day 58/], [{ tank: 36000 }, 'small', /day 74/], [{ tank: 210000 }, 'over-budget', /costs ₹20.8 lakh/], [{ tank: 200500 }, 'over-budget', /costs ₹20.04 lakh. The village has ₹20 lakh/]],
     advocate: [[{ taps: taps(2, 2, 2) }, 'equal', /Middle needs 12.4 hours/], [{ taps: taps(3, 2, 1) }, 'uneven', /Lake needs 11.0 hours/], [{ taps: taps(0, 4, 2) }, 'uneven', /Hill has no tap/]],
   },
   small: {

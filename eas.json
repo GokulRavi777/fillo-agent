@@ -1,0 +1,10 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "offline-release": {
+      "distribution": "internal",
+      "env": { "RELEASE_PROFILE": "offline" },
+      "android": { "buildType": "apk" }
+    }
+  }
+}
