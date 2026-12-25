@@ -48,3 +48,12 @@ test('the lead chapter quotes the numbers in the plan', () => {
   expect(Math.round(LEAD_NUMBERS.averageNeed / 100) * 100).toBe(38800);
   expect(LEAD_NUMBERS.noChange).toBe(75);
 });
+
+test('the picture, the heading and the crew tell the same story', () => {
+  const words = framesFor('explorers', 'estimator', { buckets: 9 }).map((f) => dayWords(f, 'explorers'));
+  expect(words.join(' ')).not.toContain('Some families have no water');
+  expect(words.at(-1)).toContain('We used too much');
+  expect(ninetyDryDays.explorers.seats.investigator.evaluate({ pond: 'clear', clean: true }).contribution).toContain('not safe');
+  expect(ninetyDryDays.leaders.seats.investigator.evaluate({ source: 'well', treatment: [] }).contribution).toContain('not safe');
+  expect(ninetyDryDays.leaders.seats.builder.evaluate({ tank: 0 }).contribution).toContain('ran short');
+});

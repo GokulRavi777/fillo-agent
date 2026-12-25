@@ -1,4 +1,5 @@
 // Explorers (6 to 9): Ten Dry Days. Short sentences that work when read aloud. No typing.
+import { NOT_SAFE } from './shared';
 import type { AnswerKey, Decision, Evaluation, LevelDef, SeatDef } from '../../core/mission';
 import { AREAS, BUCKETS, runTen, type PerArea, type Seat } from '../../core/simulation';
 
@@ -18,7 +19,7 @@ function result(held: boolean, cause: string, facts: string[], days: number, wit
     cause: held ? null : cause,
     facts,
     daysAdded,
-    contribution: held ? 'You helped! Everyone has water today.' : 'The village still ran short. Your crew has a question for you.',
+    contribution: held ? 'You helped! Everyone has water today.' : cause === 'clear' || cause === 'dirty' ? NOT_SAFE : 'The village still ran short. Your crew has a question for you.',
   };
 }
 

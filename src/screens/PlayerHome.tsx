@@ -44,8 +44,12 @@ export function PlayerHome({ onPlay, onLearned, onQuick }: { onPlay: () => void;
     <Screen top={<TopBar title={LEVELS.find((l) => l.id === p.level)!.name} onBack={back} backLabel="Players" />}
       footer={<>
         {game ? <Button label={game.stage === 'report' ? 'See my report' : 'Carry on'} onPress={onPlay} /> : null}
-        <Button kind={game ? 'plain' : 'main'} label={game ? 'Start again' : 'Start the mission'} onPress={again} />
-        {quick ? <Button kind="plain" label="Quick jobs" hint="Two-minute jobs with new numbers" onPress={onQuick} /> : null}
+        {quick && game ? (
+          <Row>
+            <View style={{ flex: 1 }}><Button kind="plain" label="Quick jobs" hint="Two-minute jobs with new numbers" onPress={onQuick} /></View>
+            <View style={{ flex: 1 }}><Button kind="plain" label="Start again" onPress={again} /></View>
+          </Row>
+        ) : <Button kind={game ? 'plain' : 'main'} label={game ? 'Start again' : 'Start the mission'} onPress={again} />}
         <Row>
           <View style={{ flex: 1 }}><Button kind="plain" label="Change level" onPress={() => setLevels(true)} /></View>
           {p.level === 'explorers' ? null : <View style={{ flex: 1 }}><Button kind="plain" label="My crew" hint="What my crew has learned about me" onPress={onLearned} /></View>}

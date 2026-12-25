@@ -114,9 +114,12 @@ export function evaluate(seat: Seat, d: Decision): Evaluation {
 
   const contributionLine = daysAdded > 0
     ? `With your ${THING[seat]}, Neerur had enough safe water for ${daysAdded} more days.`
-    : 'The village still ran short. Your crew has a question for you.';
+    : r.problems.length ? NOT_SAFE : 'The village still ran short. Your crew has a question for you.';
   return { held, cause: held ? null : causeOf(seat, d), facts, daysAdded, contribution: contributionLine };
 }
+
+/** Water that makes people sick is not the same as too little water. */
+export const NOT_SAFE = 'The water was not safe yet. Your crew has a question for you.';
 
 /** Prepared crew questions from CONTENT.md. The Guard must pass all of them. */
 export const QUESTIONS: Record<Seat, Record<string, Line>> = {

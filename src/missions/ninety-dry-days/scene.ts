@@ -19,6 +19,8 @@ export interface Frame {
   queue: Area[];
   sick: boolean;
   newFamilies: boolean;
+  /** Explorers only: more buckets go out than there are families. */
+  tooMany?: boolean;
   good: boolean;
 }
 
@@ -43,7 +45,7 @@ function tenFrames(seat: Seat, d: Decision): Frame[] {
     if (day.dry) thirsty = [...AREAS];
     else if (buckets < NEED) thirsty = buckets === NEED - 1 ? ['middle'] : [...AREAS];
     else if (share) thirsty = AREAS.filter((a) => share[a] < FAMILIES[a]);
-    return { day: day.day, supply: day.buckets / BUCKETS[0], tank: jar ? day.jar / jar : null, thirsty, queue: [], sick, newFamilies: false, good: !thirsty.length && !sick };
+    return { day: day.day, supply: day.buckets / BUCKETS[0], tank: jar ? day.jar / jar : null, thirsty, queue: [], sick, newFamilies: false, tooMany: buckets > NEED, good: !thirsty.length && !sick };
   });
 }
 
@@ -73,6 +75,7 @@ export function leadFrames(id: string): Frame[] {
 export function dayWords(f: Frame, level: Level): string {
   const names = { hill: 'Hill', middle: 'Middle', lake: 'Lake' };
   if (f.sick) return `Day ${f.day}. People feel sick from the water.`;
+  if (f.tooMany) return `Day ${f.day}. ${f.thirsty.length ? 'We used too much, and the jar is empty.' : 'Some buckets are left over.'}`;
   if (f.thirsty.length === 3) return `Day ${f.day}. ${level === 'explorers' ? 'Some families have no water.' : 'There is not enough water.'}`;
   if (f.thirsty.length) return `Day ${f.day}. ${f.thirsty.map((a) => names[a]).join(' and ')} is short of water.`;
   if (f.queue.length) return `Day ${f.day}. The queue at ${f.queue.map((a) => names[a]).join(' and ')} is still there at closing time.`;

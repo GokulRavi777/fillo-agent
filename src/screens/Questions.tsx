@@ -41,7 +41,7 @@ export function Warmup({ onHome }: { onHome: () => void }) {
   const choice = SEATS.includes(draft.choice as Seat) ? (draft.choice as Seat) : null;
   useBack(() => { onHome(); return true; });
   return (
-    <Screen top={<GameBar title={`Meet the Scout: ${n + 1} of ${level.warmup.length}`} onHome={onHome} />}
+    <Screen top={<GameBar title={`Scout: ${n + 1} of ${level.warmup.length}`} onHome={onHome} />}
       footer={<><Err /><Button label="Next" disabled={!choice} onPress={() => choice && act({ type: 'answer_warmup', choice, why: textOf(draft, 'why') })} /></>}>
       <Say big>{item.situation}</Say>
       {level.writes ? <Heading style={{ fontSize: 19 }}>What would you look at first, and why?</Heading> : null}
