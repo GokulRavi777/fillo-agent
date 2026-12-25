@@ -130,15 +130,15 @@ export function TopBar({ title, onBack, backLabel = 'Back', right }: { title: st
           <Text style={s.topBtnText} numberOfLines={1}>‹ {backLabel}</Text>
         </Pressable>
       ) : null}
-      <Text style={s.topTitle} numberOfLines={1}>{title}</Text>
+      <Text style={s.topTitle} numberOfLines={2}>{title}</Text>
       {right}
     </View>
   );
 }
 export function TopLink({ label, onPress }: { label: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.topBtn, pressed && s.pressed]}>
-      <Text style={s.topBtnText}>{label}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.topBtn, s.topLink, pressed && s.pressed]}>
+      <Text style={[s.topBtnText, s.topLinkText]}>{label}</Text>
     </Pressable>
   );
 }
@@ -202,5 +202,8 @@ const s = StyleSheet.create({
   top: { minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.s, gap: space.s, borderBottomWidth: 1, borderBottomColor: color.line },
   topTitle: { flex: 1, fontSize: 16, fontWeight: '700', color: color.soft, textAlign: 'center' },
   topBtn: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: space.s },
+  // On narrow screens or with large text this wraps, so the page title stays readable.
+  topLink: { flexShrink: 1, maxWidth: '40%' },
+  topLinkText: { textAlign: 'right' },
   topBtnText: { fontSize: 16, fontWeight: '700', color: color.water },
 });

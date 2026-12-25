@@ -18,7 +18,7 @@ export function Learned({ onBack }: { onBack: () => void }) {
     ]);
   const said = (n: number) => (n > 0 ? 'You told us this feels easier.' : n < 0 ? 'You told us this feels harder.' : null);
   return (
-    <Screen top={<TopBar title="My crew" onBack={onBack} />} footer={<Button kind="danger" label="Reset" onPress={reset} />}>
+    <Screen top={<TopBar title="My crew" onBack={onBack} />} footer={<Button kind="danger" label="Reset what it has learned" onPress={reset} />}>
       <Heading>What my crew has learned about me</Heading>
       <Say>A small model on this phone guesses which job will be hard but possible for you. It is only a guess, and you can correct it.</Say>
       {model.history.length < ENOUGH_DECISIONS ? <Say>{`It has seen ${model.history.length} of your decisions so far, so it is still getting to know you.`}</Say> : null}
