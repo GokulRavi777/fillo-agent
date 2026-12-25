@@ -1,0 +1,26 @@
+{
+  "name": "fillo-agent-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "tsx src/http.ts",
+    "mcp:teacher": "tsx src/mcp/teacher.ts",
+    "mcp:practice": "tsx src/mcp/practice.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@langchain/core": "1.5.7",
+    "@langchain/langgraph": "1.8.2",
+    "@langchain/mcp-adapters": "2.0.3",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  }
+}
