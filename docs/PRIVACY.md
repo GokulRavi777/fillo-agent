@@ -22,6 +22,11 @@ Copies made for sharing are removed the next time the app starts, and when a pla
 
 Reading aloud uses the phone's own speech app. Fillo Agent only picks voices that are not marked as needing a network.
 
+## The optional live version
+This is a separate build for ages 14 and over. It is not the normal release, and it has not been given to anyone. It has internet permission, and its AI crew stays off until a grown-up turns it on for that visit.
+
+When it is on, some crew moments in Leaders send three things to our server, which passes them to an AI provider (Anthropic): the results on the board, a prepared crew line and the student's current words. The personal model, past answers and player are never sent. Our server does not store or log the text. The provider may keep it for a limited time. Explorers and Builders never use it.
+
 ## Deleting
 The grown-up page opens after a multiplication question. This stops young children from deleting work by accident. It is not a password.
 

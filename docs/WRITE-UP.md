@@ -30,7 +30,10 @@ There are three levels: Explorers (6 to 9) tap and listen, Builders (10 to 13) c
 - **Code decides facts.** Agents cannot invent a result.
 - **A Guard checks every message** and blocks answers, however the number is written, and wording that gives away the missing step.
 - **Private by design.** No account, name, advert or tracking. The Android release has no internet permission, and the personal model stays on the phone.
-- **The crew in this version is built in.** It follows written rules and prepared questions, so it cannot understand free writing the way a large language model can. A live version for ages 14 and up is designed but not built.
+- **The crew in this version is built in.** It follows written rules and prepared questions, so it cannot understand free writing the way a large language model can. An optional live crew for ages 14 and up is built with LangGraph and Claude, but has not been tried with the real service yet.
+
+## Tools for teachers
+Two MCP servers let an AI app such as Claude Desktop use the same tested code. One gives students practice jobs and never returns an answer. The other helps teachers run "what if" plans, make worksheets with new numbers and plan a lesson.
 
 ## What I tested
 | Check | Result |

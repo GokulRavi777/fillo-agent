@@ -15,8 +15,10 @@ Use your own words. Everything here describes what was really built. Update it a
 | Guard | Code | Every draft | |
 | Simulation | Code | The plan | |
 
-- The order of turns is fixed, so the engine is a state machine with a shared log and no agent library.
-- In this version the agents are **built in**: written rules and prepared questions. Say so. The `Brain` interface lets a language model write the words later, for ages 14 and up only.
+- On the phone, the order of turns is fixed, so the engine is a state machine with a shared log and no agent library.
+- In the offline app the agents are **built in**: written rules and prepared questions. Say so.
+- An optional server adds a **live crew for ages 14 and up**. It is a LangGraph graph: screen for distress, choose a teaching move, let Claude write one line, check it with the Guard, then retry once or use the prepared line.
+- Two **MCP servers** share the same tested code. The practice server never returns an answer. The teacher server runs "what if" plans and makes worksheets. The crew is never connected to it, because it could look up the answer.
 - A test records everything sent to the crew and checks that no evidence or answer is in it.
 
 ## The personal model
@@ -48,6 +50,7 @@ These students were simulated with rules that suit the method. The numbers show 
 - **One mission gives too few decisions** for a personal model to learn much. Quick jobs were added for that reason.
 
 ## Honest limits
+- The live crew has been tested with a stand-in, not with the real Claude service. Update this once it has.
 - No real student has used it yet.
 - The Mirror and the distress check match words. Both miss things.
 - Difficulty values and the simulated students are guesses.
@@ -55,7 +58,8 @@ These students were simulated with rules that suit the method. The numbers show 
 - Say "we have not found this elsewhere", never "we are the first".
 
 ## Likely questions
-**Where is the machine learning?** In the personal model that trains on the phone. This version has no large language model.
+**Where is the machine learning?** In the personal model that trains on the phone. The offline app has no large language model.
+**Why LangGraph?** The server needs branches, a retry and a fallback, and a graph shows them clearly. The app does not need it, so it stays small and offline.
 **Isn't this learning styles?** No. The Scout only picks a comfortable first seat. The second job moves to a weaker area.
 **How do you know students learn?** I don't yet. The first and last puzzles share a hidden idea, and a classroom study is planned.
 **How was AI used to build it?** Claude Code wrote most of the code and tests from my plan and rules. [Vishali: say what you decided, checked and changed.]

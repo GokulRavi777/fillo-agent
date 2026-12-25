@@ -26,6 +26,8 @@ npm start             then scan the code with Expo Go, on the same Wi-Fi
 | `src/missions/` | Text, evidence, answers and pictures for each level |
 | `src/screens/`, `src/ui/` | The app screens and drawings |
 | `src/storage/` | Saved data, save files, sharing |
+| `src/live/` | The app's side of the optional live crew. Not active in the offline release |
+| `server/` | Optional: LangGraph live crew and two MCP servers. See [server/README.md](server/README.md) |
 | `scripts/` | Pretraining, the text review file and the Android build |
 | `.github/workflows/` | Checks that will run on GitHub once the project is uploaded |
 | `reference/` | The original simulation and trials |

@@ -11,10 +11,10 @@ Updated 25 December 2026. On that day Vishali asked for the whole app to be buil
 | 3. Personal model, Director | Personal beats starter after 20 decisions; Director beats random | **Done**, on simulated students |
 | 4. Leaders screens | Vishali plays start to finish in airplane mode | Played start to finish by a script in a browser preview. Needs phone testing |
 | 5. Saving, report, delete | Nothing lost on closing; delete removes everything; save file restores | Tested on a real database here. Needs phone testing |
-| 6. Accessibility, icon, release | Installs, no internet permission, works in airplane mode, with TalkBack and large text | First build running |
+| 6. Accessibility, icon, release | Installs, no internet permission, works in airplane mode, with TalkBack and large text | App file builds, is signed, asks for no internet permission and has backup off. **Not yet installed or tested on a phone** |
 | 7. Builders and Explorers | Each plays start to finish; no typing in Explorers; update keeps data | Both played start to finish by a script in a browser preview. Needs phone testing |
 | 8. Guides and write-up | Vishali approves | Drafts ready |
-| 9. Live crew | Optional | Not started. Needs a decision on cost |
+| 9. Live crew | Works with a key, falls back without one, cannot be used by younger levels | Code and tests written with a stand-in for Claude. **Not tried with the real service.** Needs an account, a spending limit and a host |
 
 ## Checked in a browser preview, 25 December
 A throwaway browser copy, with saving replaced by a stand-in, was played by a script at 360 x 740. Leaders was also played at 277 x 570 to imitate large text. It checked for page errors, cut-off text, small touch targets and missing labels. It cannot show how the phone handles the keyboard, back button, saving, sharing, speech or TalkBack.
@@ -35,6 +35,10 @@ Found and fixed: the Explorers picture and Zoya disagreed when too many buckets 
 | "Strong Builders" means both plans held | The plan did not define it. The lead chapter can be skipped |
 | Built on this laptop, not Expo's cloud | Android Studio is already here, and nothing leaves the laptop |
 | Heading "The water was not safe yet" for unsafe water | `CONTENT.md` has one line for every failure, and "ran short" was not true here. Vishali to approve |
+| LangGraph, LangChain tools and MCP servers, in a separate `server/` folder | Asked for by Vishali on 25 December. `BUILD.md` says "no agent framework", which still holds for the app itself |
+| Anthropic's own SDK makes the model calls, not LangChain's Claude class | `BUILD.md` asks for it, and frameworks can send settings that the newest models refuse |
+| The crew cannot use the teacher MCP server | It can show answers |
+| The live crew needs a class code and turns off when the app closes | Off by default, and strangers cannot spend the money |
 | Quick jobs added early (planned for 1.1) | One mission gives the personal model too few decisions |
 | A multiplication question guards the grown-up page | Young children could delete everything |
 
@@ -43,7 +47,8 @@ Found and fixed: the Explorers picture and Zoya disagreed when too many buckets 
 - Play it on the OPPO A78 in airplane mode.
 - Check the wording in `docs/TEXT-REVIEW.md`. An adult should check the distress message and helpline numbers.
 - Fill in the [brackets] in `docs/WRITE-UP.md`, `docs/INTERVIEW.md` and `docs/FEEDBACK-FORM.md`.
-- Decide on a GitHub repository, sharing the app, and the live crew.
+- Decide on a GitHub repository and on sharing the app.
+- For the live crew: create the account, set a spending limit and choose where to host it. See `server/README.md` for the cost.
 
 ## Later
 - Tamil or Hindi text, a second mission, class mode.
