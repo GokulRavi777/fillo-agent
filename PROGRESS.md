@@ -1,29 +1,45 @@
 # Progress
 
-Status: **waiting at checkpoint A**. No app code written yet.
+Updated 25 December 2026. On that day Vishali asked for the whole app to be built without stopping at the checkpoints, and will review it afterwards. Pushing, publishing and spending still need approval.
 
 ## Phases
 
-| Phase | Build | Done when | Status |
-|---|---|---|---|
-| 1 | Expo project, simulation port | The app opens on a phone in Expo Go, and all 9 reference tests pass in Vitest | Not started |
-| 2 | Board, engine, built-in agents, Guard | A scripted student finishes all chapters with no screens; every leak test is blocked | Not started |
-| 3 | Starter model, personal layer, Director | On simulated students, the personal model beats the starter after 20 decisions, and the Director's good-fit rate beats random | Not started |
-| 4 | Leaders screens and village scene | Vishali plays start to finish on a phone in airplane mode, after it has loaded | Not started |
-| 5 | Saving, profiles, report, grown-up page, delete | Closing the app mid-mission loses nothing; delete removes everything; the save file restores on another phone | Not started |
-| 6 | Accessibility, app icon, first release | The app file installs on a real Android phone, has no internet permission, works in airplane mode and with TalkBack and large text | Not started |
-| 7 | Builders and Explorers | Each plays start to finish; Explorers needs no typing; the new version installs over the old one and keeps its data | Not started |
-| 8 | Teacher guide, README, new-mission guide, interview notes, write-up, demo script | Vishali approves them | Not started |
-| 9 | Optional live crew | Works with a key, falls back cleanly without one, and cannot be used by younger levels | Not started |
+| Phase | Done when | Status |
+|---|---|---|
+| 1. Expo project, simulation | Opens on a phone in Expo Go, and all 9 reference tests pass | Tests pass. **Not yet opened on a phone** |
+| 2. Board, engine, agents, Guard | A scripted student finishes with no screens; every leak test is blocked | **Done** |
+| 3. Personal model, Director | Personal beats starter after 20 decisions; Director beats random | **Done**, on simulated students |
+| 4. Leaders screens | Vishali plays start to finish in airplane mode | Written. Needs phone testing |
+| 5. Saving, report, delete | Nothing lost on closing; delete removes everything; save file restores | Tested on a real database here. Needs phone testing |
+| 6. Accessibility, icon, release | Installs, no internet permission, works in airplane mode, with TalkBack and large text | First build running |
+| 7. Builders and Explorers | Each plays start to finish; no typing in Explorers; update keeps data | Written. Scripted students finish both. Needs phone testing |
+| 8. Guides and write-up | Vishali approves | Drafts ready |
+| 9. Live crew | Optional | Not started. Needs a decision on cost |
 
 ## Decision log
 
-| Date | Decision | Why |
-|---|---|---|
-| 2026-12-25 | Switched from website to mobile app | Vishali's revised instructions |
+| Decision | Why |
+|---|---|
+| Name "Fillo Agent", package `org.filloagent.app` | Chosen by Vishali. The package name can still change until the first release is shared |
+| Estimator closes once Builder's evidence is seen | That evidence shows its answer |
+| Blocked drafts stay hidden until both jobs are done | They could give away an answer |
+| Over-budget plans add no days | The village cannot build them |
+| The simulation decides what works, not the listed answers | Correct reasoning must never fail |
+| Students can move on after two tries | Nobody gets stuck |
+| A repeated mistake brings the hint, not the same question | Asking again rarely helps |
+| "Strong Builders" means both plans held | The plan did not define it. The lead chapter can be skipped |
+| Built on this laptop, not Expo's cloud | Android Studio is already here, and nothing leaves the laptop |
+| Quick jobs added early (planned for 1.1) | One mission gives the personal model too few decisions |
+| A multiplication question guards the grown-up page | Young children could delete everything |
 
 ## Needs Vishali
-- Checkpoint A: stack, built-in crew first, app name and package name, test phone, and the proposed fixes to the plan.
+- Back up `C:\Users\gokul\.fillo-agent` (the signing key).
+- Play it on the OPPO A78 in airplane mode.
+- Check the wording in `docs/TEXT-REVIEW.md`. An adult should check the distress message and helpline numbers.
+- Fill in the [brackets] in `docs/WRITE-UP.md`, `docs/INTERVIEW.md` and `docs/FEEDBACK-FORM.md`.
+- Decide on a GitHub repository, sharing the app, and the live crew.
 
 ## Later
-- Quick jobs (1.1), Tamil or Hindi text (1.1), second mission (1.2), class mode (2.0).
+- Tamil or Hindi text, a second mission, class mode.
+- Add learning speed to the personal model.
+- A privacy policy web page, needed for Google Play.

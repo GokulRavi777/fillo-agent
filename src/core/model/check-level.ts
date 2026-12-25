@@ -8,7 +8,7 @@ import { normalFrom, randomFrom, simStudent } from './simulated-students';
 import { STARTERS } from './starters';
 
 // The phase 3 checks. Simulated students only: this shows that training works, not that students learn.
-export const checkLevel = (level: Level) => describe(`on simulated ${level}`, () => {
+export const checkPrediction = (level: Level) => describe(`on simulated ${level}`, () => {
   const starter = STARTERS[level];
   test('the personal model predicts better than the starter after 20 decisions', () => {
     const random = randomFrom(9001);
@@ -40,7 +40,10 @@ export const checkLevel = (level: Level) => describe(`on simulated ${level}`, ()
     expect(right.personal).toBeGreaterThan(right.starter);
     expect(loss.personal).toBeLessThan(loss.starter);
   }, 60_000);
+});
 
+export const checkDirector = (level: Level) => describe(`on simulated ${level}`, () => {
+  const starter = STARTERS[level];
   test('the Director finds a good fit more often than random choice', () => {
     const rate = (policy: 'random' | 'starter' | 'personal') => {
       const random = randomFrom(4242);
