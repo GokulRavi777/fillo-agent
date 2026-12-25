@@ -240,6 +240,93 @@ Share the water so it is fair. **Share the five buckets. Who gets how many?**
   - hill: Meera: Hill is still thirsty. Who lives there?
   - lake: Meera: Lake is still thirsty. Who lives there?
 
+# Quick jobs
+File: `src/missions/quick-jobs.ts`. The numbers are new every time, so these are only examples: one easy, one medium and one hard for each job.
+
+## Leaders: Estimator
+- The hostel needs water every day. *What we know:* 540 people use the hostel. Each needs 50 litres a day. There are also 54 animals. Each needs 30 litres a day. The pipe is new and does not leak. **How many litres must be sent each day?**
+- The clinic needs water every day. *What we know:* 540 people use the clinic. Each needs 60 litres a day. The pipe loses 20% of the water sent through it. **How many litres must be sent each day?**
+- The hostel needs water every day. *What we know:* 180 people use the hostel. Each needs 40 litres a day. There are also 18 animals. Each needs 20 litres a day. The pipe loses 20% of the water sent through it. **How many litres must be sent each day?**
+- *Hint:* Who needs water, and how much does each one need?
+- *Example:* A school needs 90 litres at its taps. Its pipe loses 10%, so out of every 100 litres sent, 90 arrive. The school must send 100 litres. Sending 99 is not enough.
+
+## Leaders: Investigator
+- A nearby village has a sand filter and chlorine, and three places to get water. This is a made-up village. Never test or drink water from a real source because of this game. *North pond:* Turbidity: 4 (limit 5) E. coli: none (limit: none) Nitrate: 9 (limit 45) Fluoride: 0.3 (limit 1.5) *Old well:* Turbidity: 15 (limit 5) E. coli: none (limit: none) Nitrate: 9 (limit 45) Fluoride: 3 (limit 1.5) *Deep pump:* Turbidity: 16 (limit 5) E. coli: none (limit: none) Nitrate: 90 (limit 45) Fluoride: 0.3 (limit 1.5) *Treatments:* A sand filter removes cloudiness. Chlorine kills germs. Neither removes nitrate or fluoride. **Which source can they make safe?** (Deep pump / North pond / Old well)
+- A nearby village has a sand filter and chlorine, and three places to get water. This is a made-up village. Never test or drink water from a real source because of this game. *North pond:* Turbidity: 1 (limit 5) E. coli: none (limit: none) Nitrate: 27 (limit 45) Fluoride: 2.1 (limit 1.5) *Deep pump:* Turbidity: 3 (limit 5) E. coli: none (limit: none) Nitrate: 63 (limit 45) Fluoride: 0.9 (limit 1.5) *Canal:* Turbidity: 1 (limit 5) E. coli: found (limit: none) Nitrate: 27 (limit 45) Fluoride: 0.9 (limit 1.5) *Treatments:* A sand filter removes cloudiness. Chlorine kills germs. Neither removes nitrate or fluoride. **Which source can they make safe?** (Canal / Deep pump / North pond)
+- A nearby village has a sand filter and chlorine, and three places to get water. This is a made-up village. Never test or drink water from a real source because of this game. *North pond:* Turbidity: 13 (limit 5) E. coli: none (limit: none) Nitrate: 49.5 (limit 45) Fluoride: 1.4 (limit 1.5) *Old well:* Turbidity: 3 (limit 5) E. coli: none (limit: none) Nitrate: 40.5 (limit 45) Fluoride: 1.7 (limit 1.5) *Deep pump:* Turbidity: 9 (limit 5) E. coli: found (limit: none) Nitrate: 40.5 (limit 45) Fluoride: 1.4 (limit 1.5) *Treatments:* A sand filter removes cloudiness. Chlorine kills germs. Neither removes nitrate or fluoride. **Which source can they make safe?** (Deep pump / North pond / Old well)
+- *Hint:* Compare one test with its limit.
+- *Example:* A pond has 0.05 mg of lead in each litre. The limit is 0.01, so it is over. Next question: can any treatment we have remove lead? If not, that pond is out.
+
+## Leaders: Builder
+- A farm uses 6,000 litres every day. Its stream changes from day to day. The store starts empty. *Water each day:* Day 1: 9,000 litres Day 2: 9,000 litres Day 3: 4,000 litres Day 4: 3,000 litres **How big must the store be? The farm can pay for 8,000 litres at most.**
+- A farm uses 5,000 litres every day. Its stream changes from day to day. The store starts empty. *Water each day:* Day 1: 6,000 litres Day 2: 8,000 litres Day 3: 9,000 litres Day 4: 4,000 litres Day 5: 4,000 litres **How big must the store be? The farm can pay for 3,000 litres at most.**
+- A farm uses 6,000 litres every day. Its stream changes from day to day. The store starts empty. *Water each day:* Day 1: 8,000 litres Day 2: 7,000 litres Day 3: 7,000 litres Day 4: 7,000 litres Day 5: 5,000 litres Day 6: 5,000 litres **How big must the store be? The farm can pay for 3,000 litres at most.**
+- *Hint:* On which days is there less than the farm needs?
+- *Example:* A shop sells 10 loaves a day. It bakes 14, 12, 8, then 6. On the last two days it is short by 2 and then 4. That is 6 loaves in total to put aside earlier.
+
+## Leaders: Advocate
+- A town has 5 new taps. One tap can serve 50 people a day at most. *Who lives where:* North: 100 people West: 150 people **How many taps should each area get?** (5 taps between North, West)
+- A town has 5 new taps. One tap can serve 60 people a day at most. *Who lives where:* East: 161 people West: 43 people North: 38 people **How many taps should each area get?** (5 taps between East, West, North)
+- A town has 6 new taps. One tap can serve 60 people a day at most. *Who lives where:* West: 40 people North: 97 people South: 171 people **How many taps should each area get?** (6 taps between West, North, South)
+- *Hint:* How many people share one tap in each area?
+- *Example:* Two classes share 3 pumps. One class has 20 children and the other has 40. With 1 pump and 2 pumps, each pump serves 20 children.
+
+## Builders: Estimator
+- The hostel needs water every day. *What we know:* 540 people use the hostel. Each needs 50 litres a day. There are also 54 animals. Each needs 30 litres a day. The pipe is new and does not leak. **How many litres must be sent each day?** (27,000 litres / 28,620 litres / 44,820 litres)
+- The clinic needs water every day. *What we know:* 540 people use the clinic. Each needs 60 litres a day. 1 litre in every 5 leaks out of the pipe. **How many litres must be sent each day?** (32,400 litres / 38,880 litres / 40,500 litres)
+- The hostel needs water every day. *What we know:* 180 people use the hostel. Each needs 40 litres a day. There are also 18 animals. Each needs 20 litres a day. 1 litre in every 5 leaks out of the pipe. **How many litres must be sent each day?** (7,560 litres / 9,072 litres / 9,450 litres)
+- *Hint:* Who needs water, and how much does each one need?
+- *Example:* A school needs 90 litres at its taps. Its pipe loses 10%, so out of every 100 litres sent, 90 arrive. The school must send 100 litres. Sending 99 is not enough.
+
+## Builders: Investigator
+- A nearby village has a sand filter and chlorine, and three places to get water. This is a made-up village. Never test or drink water from a real source because of this game. *North pond:* Cloudiness: 4 (limit 5) E. coli: none (limit: none) Nitrate: 9 (limit 45) Fluoride: 0.3 (limit 1.5) *Old well:* Cloudiness: 15 (limit 5) E. coli: none (limit: none) Nitrate: 9 (limit 45) Fluoride: 3 (limit 1.5) *Deep pump:* Cloudiness: 16 (limit 5) E. coli: none (limit: none) Nitrate: 90 (limit 45) Fluoride: 0.3 (limit 1.5) *Treatments:* A sand filter removes cloudiness. Chlorine kills germs. Neither removes nitrate or fluoride. **Which source can they make safe?** (Deep pump / North pond / Old well)
+- A nearby village has a sand filter and chlorine, and three places to get water. This is a made-up village. Never test or drink water from a real source because of this game. *North pond:* Cloudiness: 1 (limit 5) E. coli: none (limit: none) Nitrate: 27 (limit 45) Fluoride: 2.1 (limit 1.5) *Deep pump:* Cloudiness: 3 (limit 5) E. coli: none (limit: none) Nitrate: 63 (limit 45) Fluoride: 0.9 (limit 1.5) *Canal:* Cloudiness: 1 (limit 5) E. coli: found (limit: none) Nitrate: 27 (limit 45) Fluoride: 0.9 (limit 1.5) *Treatments:* A sand filter removes cloudiness. Chlorine kills germs. Neither removes nitrate or fluoride. **Which source can they make safe?** (Canal / Deep pump / North pond)
+- A nearby village has a sand filter and chlorine, and three places to get water. This is a made-up village. Never test or drink water from a real source because of this game. *North pond:* Cloudiness: 13 (limit 5) E. coli: none (limit: none) Nitrate: 49.5 (limit 45) Fluoride: 1.4 (limit 1.5) *Old well:* Cloudiness: 3 (limit 5) E. coli: none (limit: none) Nitrate: 40.5 (limit 45) Fluoride: 1.7 (limit 1.5) *Deep pump:* Cloudiness: 9 (limit 5) E. coli: found (limit: none) Nitrate: 40.5 (limit 45) Fluoride: 1.4 (limit 1.5) *Treatments:* A sand filter removes cloudiness. Chlorine kills germs. Neither removes nitrate or fluoride. **Which source can they make safe?** (Deep pump / North pond / Old well)
+- *Hint:* Compare one test with its limit.
+- *Example:* A pond has 0.05 mg of lead in each litre. The limit is 0.01, so it is over. Next question: can any treatment we have remove lead? If not, that pond is out.
+
+## Builders: Builder
+- A farm uses 600 litres every day. Its stream changes from day to day. The store starts empty. *Water each day:* Day 1: 900 litres Day 2: 900 litres Day 3: 400 litres Day 4: 300 litres **How big must the store be? The farm can pay for 800 litres at most.** (No store / Holds 200 litres / Holds 500 litres)
+- A farm uses 500 litres every day. Its stream changes from day to day. The store starts empty. *Water each day:* Day 1: 600 litres Day 2: 800 litres Day 3: 900 litres Day 4: 400 litres Day 5: 400 litres **How big must the store be? The farm can pay for 300 litres at most.** (No store / Holds 100 litres / Holds 200 litres)
+- A farm uses 600 litres every day. Its stream changes from day to day. The store starts empty. *Water each day:* Day 1: 800 litres Day 2: 700 litres Day 3: 700 litres Day 4: 700 litres Day 5: 500 litres Day 6: 500 litres **How big must the store be? The farm can pay for 300 litres at most.** (No store / Holds 100 litres / Holds 200 litres)
+- *Hint:* On which days is there less than the farm needs?
+- *Example:* A shop sells 10 loaves a day. It bakes 14, 12, 8, then 6. On the last two days it is short by 2 and then 4. That is 6 loaves in total to put aside earlier.
+
+## Builders: Advocate
+- A town has 5 new taps. One tap can serve 50 people a day at most. *Who lives where:* North: 100 people West: 150 people **How many taps should each area get?** (5 taps between North, West)
+- A town has 5 new taps. One tap can serve 60 people a day at most. *Who lives where:* East: 161 people West: 43 people North: 38 people **How many taps should each area get?** (5 taps between East, West, North)
+- A town has 6 new taps. One tap can serve 60 people a day at most. *Who lives where:* West: 40 people North: 97 people South: 171 people **How many taps should each area get?** (6 taps between West, North, South)
+- *Hint:* How many people share one tap in each area?
+- *Example:* Two classes share 3 pumps. One class has 20 children and the other has 40. With 1 pump and 2 pumps, each pump serves 20 children.
+
+## Explorers: Counter
+- More families are here today. *Families:* 3 families live near the hill. 2 families live near the lake. **Each family needs one bucket. How many buckets?**
+- More families are here today. *Families:* 3 families live near the hill. 3 families live near the lake. **Each family needs one bucket. How many buckets?**
+- More families are here today. *Families:* 4 families live near the hill. 3 families live near the lake. **Each family needs one bucket. How many buckets?**
+- *Hint:* Count one group, then keep counting.
+- *Example:* Two cats and one more cat. One, two, three.
+
+## Explorers: Water checker
+- We found new ponds. In real life, only drink water a grown-up says is safe. *Pond cards:* Red pond: looks clear. Good after cleaning. Green pond: looks clear. Still bad after cleaning. **Which pond can we use, if we clean it?** (Green pond / Red pond)
+- We found new ponds. In real life, only drink water a grown-up says is safe. *Pond cards:* Red pond: looks cloudy. Still bad after cleaning. Green pond: looks clear. Still bad after cleaning. Blue pond: looks clear. Good after cleaning. **Which pond can we use, if we clean it?** (Blue pond / Green pond / Red pond)
+- We found new ponds. In real life, only drink water a grown-up says is safe. *Pond cards:* Red pond: looks cloudy. Still bad after cleaning. Blue pond: looks cloudy. Still bad after cleaning. Green pond: looks cloudy. Good after cleaning. **Which pond can we use, if we clean it?** (Blue pond / Green pond / Red pond)
+- *Hint:* Read the card for each pond.
+- *Example:* A red apple can be bad inside. We look at the card, not only the colour.
+
+## Explorers: Jar maker
+- Some days have lots of water. Some have less. *Water each day:* Day 1: 5 buckets Day 2: 5 buckets Day 3: 1 bucket Day 4: 1 bucket **We need three buckets every day. Which jar will help?** (No jar / Holds 2 / Holds 4)
+- Some days have lots of water. Some have less. *Water each day:* Day 1: 5 buckets Day 2: 5 buckets Day 3: 2 buckets Day 4: 1 bucket **We need three buckets every day. Which jar will help?** (No jar / Holds 1 / Holds 3)
+- Some days have lots of water. Some have less. *Water each day:* Day 1: 5 buckets Day 2: 5 buckets Day 3: 4 buckets Day 4: 1 bucket **We need three buckets every day. Which jar will help?** (No jar / Holds 1 / Holds 2)
+- *Hint:* Look at the last days. Is there enough water?
+- *Example:* You get four grapes, then none. Keep two, and you have some for later.
+
+## Explorers: Sharer
+- Share the water so it is fair. *Who lives where:* North: 2 families West: 3 families **Each family needs one bucket. Who gets how many?** (5 buckets between North, West)
+- Share the water so it is fair. *Who lives where:* East: 3 families West: 1 family North: 1 family **Each family needs one bucket. Who gets how many?** (5 buckets between East, West, North)
+- Share the water so it is fair. *Who lives where:* West: 1 family North: 2 families South: 2 families **Each family needs one bucket. Who gets how many?** (5 buckets between West, North, South)
+- *Hint:* Count the families in each place.
+- *Example:* One nest has two birds. One nest has one bird. Two worms go to the first nest, and one to the other.
+
 # Distress message
 File: `src/core/safety.ts`. An adult should check the wording and phone numbers.
 

@@ -20,6 +20,7 @@ function shuffle<T>(r: Random, xs: readonly T[]): T[] {
 }
 const key = (ranges: AnswerKey['ranges'], from?: AnswerKey): AnswerKey => ({ ranges, names: from?.names ?? [], steps: from?.steps ?? [] });
 const amount = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null);
+const some = (n: number, one: string, many = `${one}s`): string => `${num(n)} ${n === 1 ? one : many}`;
 const HELD = 'It worked. Everyone has enough.';
 const say = (speaker: Line['speaker'], text: string): Line => ({ speaker, text });
 
@@ -27,12 +28,12 @@ const say = (speaker: Line['speaker'], text: string): Line => ({ speaker, text }
 function estimator(level: Level, tier: Tier, r: Random): QuickJob {
   const place = pick(r, ['school', 'clinic', 'hostel', 'market']);
   if (level === 'explorers') {
-    const a = between(r, 2, 3 + tier);
-    const b = between(r, 1, 2 + tier);
+    const a = between(r, 2 + tier, 3 + tier);
+    const b = between(r, 1 + tier, 2 + tier);
     const total = a + b;
     return {
       seat: 'estimator', title: 'Counter', maxWords: 20, story: 'More families are here today.', question: 'Each family needs one bucket. How many buckets?',
-      cards: [{ id: 'a', title: 'Families', lines: [`${a} families live near the hill.`, `${b} families live near the lake.`] }],
+      cards: [{ id: 'a', title: 'Families', lines: [`${a} families live near the hill.`, `${some(b, 'family lives', 'families live')} near the lake.`] }],
       input: { kind: 'number', label: 'Buckets', unit: 'buckets' }, hint: 'Count one group, then keep counting.', example: 'Two cats and one more cat. One, two, three.',
       key: key([[total, total]]),
       judge: (d) => {
@@ -55,7 +56,7 @@ function estimator(level: Level, tier: Tier, r: Random): QuickJob {
   const top = Math.floor(send * 1.02);
   const lines = [`${num(people)} people use the ${place}. Each needs ${each} litres a day.`];
   if (animals) lines.push(`There are also ${animals} animals. Each needs ${drink} litres a day.`);
-  if (loss) lines.push(level === 'builders' && loss !== 10 ? `1 litre in every ${100 / loss} leaks out of the pipe.` : `The pipe loses ${loss}% of the water sent through it.`);
+  if (loss) lines.push(level === 'builders' ? `1 litre in every ${100 / loss} leaks out of the pipe.` : `The pipe loses ${loss}% of the water sent through it.`);
   else lines.push('The pipe is new and does not leak.');
   const wrong = loss ? [need, Math.round(need * (1 + loss / 100))] : [people * each, need + people * drink];
   return {
@@ -63,7 +64,8 @@ function estimator(level: Level, tier: Tier, r: Random): QuickJob {
     cards: [{ id: 'a', title: 'What we know', lines }],
     input: level === 'builders' ? { kind: 'choice', options: [send, ...wrong].sort((a, b) => a - b).map((n) => ({ id: String(n), label: `${num(n)} litres` })) }
       : { kind: 'number', label: 'Litres to send each day', unit: 'litres' },
-    hint: HINTS.estimator, example: EXAMPLES.estimator, key: key([[send, top]], KEYS.estimator),
+    hint: loss ? 'What is needed at the taps, before any is lost?' : 'Who needs water, and how much does each one need?',
+    example: EXAMPLES.estimator, key: key([[send, top]], KEYS.estimator),
     judge: (d) => {
       const n = amount(level === 'builders' ? Number(d.choice ?? NaN) : d.value);
       if (n === null || n === 0) return null;
@@ -82,18 +84,18 @@ function investigator(level: Level, tier: Tier, r: Random): QuickJob {
   if (level === 'explorers') {
     const names = shuffle(r, ['Red pond', 'Blue pond', 'Green pond']).slice(0, tier === 0 ? 2 : 3);
     const good = names[0];
-    const bad = ['bad, even after cleaning', tier === 2 ? 'good to look at, bad to drink' : 'bad, even after cleaning'];
-    const lines = shuffle(r, names.map((n, i) => `${n}: ${i === 0 ? 'cloudy, good after cleaning' : `clear, ${bad[i - 1]}`}.`));
+    // How a pond looks is random, so neither clear nor cloudy ever becomes a sign of good water.
+    const lines = shuffle(r, names.map((n, i) => `${n}: looks ${r() < 0.5 ? 'cloudy' : 'clear'}. ${i === 0 ? 'Good after cleaning.' : 'Still bad after cleaning.'}`));
     const low = good.toLowerCase();
     return {
       seat: 'investigator', title: 'Water checker', maxWords: 20, story: `We found new ponds. ${DRINK_NOTE}`, question: 'Which pond can we use, if we clean it?',
       cards: [{ id: 'a', title: 'Pond cards', lines }], input: { kind: 'choice', options: [...names].sort().map((n) => ({ id: n, label: n })) },
       hint: 'Read the card for each pond.', example: 'A red apple can be bad inside. We look at the card, not only the colour.',
-      key: { ranges: [], names: [new RegExp(`\\b${low}\\b`), /\bcloudy\b/], steps: [] },
+      key: { ranges: [], names: [new RegExp(`\\b${low}\\b`)], steps: [] },
       judge: (d) => {
         if (typeof d.choice !== 'string' || !names.includes(d.choice)) return null;
         const held = d.choice === good;
-        return { held, facts: [held ? 'The water is good now.' : 'The water made people feel sick.'], question: say('Meera', 'It looks clean. What does the card say?') };
+        return { held, facts: [held ? 'The water is good now.' : 'The water made people feel sick.'], question: say('Meera', 'What does the card for this pond say?') };
       },
     };
   }
@@ -103,7 +105,8 @@ function investigator(level: Level, tier: Tier, r: Random): QuickJob {
   const under = (limit: number) => (tier === 0 ? limit * 0.2 : tier === 1 ? limit * 0.6 : limit * 0.9);
   const one = (n: number) => String(Math.round(n * 10) / 10);
   const tests = names.map((name, i) => ({
-    name, turbidity: i === 0 ? between(r, 9, 22) : between(r, 1, 4), ecoli: i === 0 || (tier > 0 && r() < 0.5),
+    // Cloudiness and germs are random, so they never point to the answer.
+    name, turbidity: r() < 0.5 ? between(r, 9, 22) : between(r, 1, 4), ecoli: r() < 0.5,
     nitrate: i === 1 ? over(LIMITS.nitrate) : under(LIMITS.nitrate), fluoride: i === 2 ? over(LIMITS.fluoride) : under(LIMITS.fluoride),
   }));
   const good = names[0];
@@ -155,8 +158,7 @@ function builder(level: Level, tier: Tier, r: Random): QuickJob {
   } while (min >= 40 || min < 2);
   const max = young ? min + 1 : Math.ceil(min * 1.5);
   const total = supply.map((s) => s * unit);
-  const word = young ? 'buckets' : 'litres';
-  const lines = total.map((s, i) => `Day ${i + 1}: ${num(s)} ${word}`);
+  const lines = total.map((s, i) => `Day ${i + 1}: ${young ? some(s, 'bucket') : `${num(s)} litres`}`);
   const sizes = [...new Set([0, Math.max(1, Math.floor(min / 2)), min])];
   return {
     seat: 'builder', title: young ? 'Jar maker' : 'Builder', maxWords: young ? 20 : 45,
@@ -164,7 +166,7 @@ function builder(level: Level, tier: Tier, r: Random): QuickJob {
     question: young ? 'We need three buckets every day. Which jar will help?' : `How big must the store be? The farm can pay for ${num(max * unit)} litres at most.`,
     cards: [{ id: 'a', title: 'Water each day', lines }],
     input: level === 'leaders' ? { kind: 'number', label: 'Size of the store in litres', unit: 'litres' }
-      : { kind: 'choice', options: sizes.map((n) => ({ id: String(n * unit), label: n ? `Holds ${num(n * unit)}` : young ? 'No jar' : 'No store' })) },
+      : { kind: 'choice', options: sizes.map((n) => ({ id: String(n * unit), label: n ? `Holds ${num(n * unit)}${young ? '' : ' litres'}` : young ? 'No jar' : 'No store' })) },
     hint: young ? 'Look at the last days. Is there enough water?' : 'On which days is there less than the farm needs?', example: young ? 'You get four grapes, then none. Keep two, and you have some for later.' : EXAMPLES.builder,
     key: key([[min * unit, max * unit]], KEYS.builder),
     judge: (d) => {
@@ -195,7 +197,7 @@ function advocate(level: Level, tier: Tier, r: Random): QuickJob {
     story: young ? 'Share the water so it is fair.' : `A town has ${total} new taps. One tap can serve ${most} people a day at most.`,
     question: young ? 'Each family needs one bucket. Who gets how many?' : 'How many taps should each area get?',
     cards: [{ id: 'a', title: 'Who lives where', lines: places.map((p, i) => (young ? `${p}: ${people[i]} ${people[i] === 1 ? 'family' : 'families'}` : `${p}: ${people[i]} people`)) }],
-    input: { kind: 'share', total, thing, places }, hint: young ? 'Each family needs one bucket.' : HINTS.advocate, example: young ? 'One nest has two birds. One nest has one bird. Two worms go to the first nest, and one to the other.' : EXAMPLES.advocate,
+    input: { kind: 'share', total, thing, places }, hint: young ? 'Count the families in each place.' : HINTS.advocate, example: young ? 'One nest has two birds. One nest has one bird. Two worms go to the first nest, and one to the other.' : EXAMPLES.advocate,
     key: { ranges: [], names: [/\b(?:give|move|add|put)\b[^.?]{0,25}\b(?:north|south|east|west)\b/, /\b(?:north|south|east|west)\b[^.?]{0,20}\b(?:needs|should|more|fewer)\b/], steps: KEYS.advocate.steps },
     judge: (d) => {
       const s = d.share as number[] | undefined;

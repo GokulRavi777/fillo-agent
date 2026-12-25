@@ -5,6 +5,7 @@
 |---|---|
 | A picture and a level for each player. No name, age or email | To keep players apart |
 | The current mission: decisions, explanations and the log shown in "Behind the crew" | To carry on after closing the app |
+| The quick job in progress: which job, its number seed and the last answer | To carry on after closing the app |
 | Half-typed answers | So a phone call loses nothing |
 | The personal model: four starting values, corrections, past decisions (seat, difficulty, help, held or not) and six numbers | To choose the next job |
 
@@ -22,6 +23,8 @@ Copies made for sharing are removed the next time the app starts, and when a pla
 Reading aloud uses the phone's own speech app. Fillo Agent only picks voices that are not marked as needing a network.
 
 ## Deleting
+The grown-up page opens after a multiplication question. This stops young children from deleting work by accident. It is not a password.
+
 "Delete everything" removes every player. The database overwrites deleted data and is then rebuilt. A test (`src/storage/storage.test.ts`) saves a secret phrase, deletes, and checks that the phrase is no longer in the raw file.
 
 ## Before a public launch

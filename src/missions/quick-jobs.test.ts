@@ -44,6 +44,24 @@ describe.each(LEVELS)('quick jobs for %s', (level) => {
   });
 });
 
+test('grammar is right for one of something, and hints say something new', () => {
+  for (const level of LEVELS) for (const seat of SEATS) for (const tier of TIERS) for (const seed of SEEDS) {
+    const job = makeJob(level, seat, tier, seed);
+    expect([job.story, job.question, ...job.cards.flatMap((c) => c.lines)].join(' ')).not.toMatch(/\b1 (?:buckets|families|people|taps|animals|litres)\b/);
+    expect(job.question).not.toContain(job.hint);
+  }
+});
+test('how water looks never gives away which source is good', () => {
+  const looks = { cloudy: 0, clear: 0, high: 0, low: 0 };
+  for (const seed of SEEDS) {
+    const pond = makeJob('explorers', 'investigator', 1, seed).cards[0].lines.find((l) => l.includes('Good after'))!;
+    looks[pond.includes('cloudy') ? 'cloudy' : 'clear']++;
+    const job = makeJob('leaders', 'investigator', 1, seed);
+    const good = job.cards.find((c) => job.judge({ choice: c.id })?.held)!;
+    looks[Number(/Turbidity: (\d+)/.exec(good.lines[0])![1]) > 5 ? 'high' : 'low']++;
+  }
+  for (const n of Object.values(looks)) expect(n).toBeGreaterThan(SEEDS.length * 0.3);
+});
 test('the same seed always gives the same job', () => {
   for (const level of LEVELS) for (const seat of SEATS) expect(JSON.stringify(makeJob(level, seat, 2, 99))).toBe(JSON.stringify(makeJob(level, seat, 2, 99)));
 });
