@@ -27,6 +27,7 @@ npm start             then scan the code with Expo Go, on the same Wi-Fi
 | `src/screens/`, `src/ui/` | The app screens and drawings |
 | `src/storage/` | Saved data, save files, sharing |
 | `scripts/` | Pretraining, the text review file and the Android build |
+| `.github/workflows/` | Checks that will run on GitHub once the project is uploaded |
 | `reference/` | The original simulation and trials |
 
 ## Change it

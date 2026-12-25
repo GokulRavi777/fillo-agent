@@ -9,12 +9,17 @@ Updated 25 December 2026. On that day Vishali asked for the whole app to be buil
 | 1. Expo project, simulation | Opens on a phone in Expo Go, and all 9 reference tests pass | Tests pass. **Not yet opened on a phone** |
 | 2. Board, engine, agents, Guard | A scripted student finishes with no screens; every leak test is blocked | **Done** |
 | 3. Personal model, Director | Personal beats starter after 20 decisions; Director beats random | **Done**, on simulated students |
-| 4. Leaders screens | Vishali plays start to finish in airplane mode | Written. Needs phone testing |
+| 4. Leaders screens | Vishali plays start to finish in airplane mode | Played start to finish by a script in a browser preview. Needs phone testing |
 | 5. Saving, report, delete | Nothing lost on closing; delete removes everything; save file restores | Tested on a real database here. Needs phone testing |
 | 6. Accessibility, icon, release | Installs, no internet permission, works in airplane mode, with TalkBack and large text | First build running |
-| 7. Builders and Explorers | Each plays start to finish; no typing in Explorers; update keeps data | Written. Scripted students finish both. Needs phone testing |
+| 7. Builders and Explorers | Each plays start to finish; no typing in Explorers; update keeps data | Both played start to finish by a script in a browser preview. Needs phone testing |
 | 8. Guides and write-up | Vishali approves | Drafts ready |
 | 9. Live crew | Optional | Not started. Needs a decision on cost |
+
+## Checked in a browser preview, 25 December
+A throwaway browser copy, with saving replaced by a stand-in, was played by a script at 360 x 740. Leaders was also played at 277 x 570 to imitate large text. It checked for page errors, cut-off text, small touch targets and missing labels. It cannot show how the phone handles the keyboard, back button, saving, sharing, speech or TalkBack.
+
+Found and fixed: the Explorers picture and Zoya disagreed when too many buckets went out; the heading said the village "ran short" when the water was unsafe; the page title was cut off; Quick job results opened out of sight; the usable pond in Quick jobs was always the cloudy one.
 
 ## Decision log
 
@@ -29,6 +34,7 @@ Updated 25 December 2026. On that day Vishali asked for the whole app to be buil
 | A repeated mistake brings the hint, not the same question | Asking again rarely helps |
 | "Strong Builders" means both plans held | The plan did not define it. The lead chapter can be skipped |
 | Built on this laptop, not Expo's cloud | Android Studio is already here, and nothing leaves the laptop |
+| Heading "The water was not safe yet" for unsafe water | `CONTENT.md` has one line for every failure, and "ran short" was not true here. Vishali to approve |
 | Quick jobs added early (planned for 1.1) | One mission gives the personal model too few decisions |
 | A multiplication question guards the grown-up page | Young children could delete everything |
 
