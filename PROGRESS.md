@@ -43,7 +43,7 @@ Found and fixed: the Explorers picture and Zoya disagreed when too many buckets 
 | A multiplication question guards the grown-up page | Young children could delete everything |
 
 ## Needs Vishali
-- Back up `C:\Users\gokul\.fillo-agent` (the signing key).
+- Back up the `.fillo-agent` folder in your home folder (the signing key).
 - Play it on the OPPO A78 in airplane mode.
 - Check the wording in `docs/TEXT-REVIEW.md`. An adult should check the distress message and helpline numbers.
 - Fill in the [brackets] in `docs/WRITE-UP.md`, `docs/INTERVIEW.md` and `docs/FEEDBACK-FORM.md`.
