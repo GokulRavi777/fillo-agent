@@ -53,12 +53,12 @@ export function LeadScreen({ onHome }: { onHome: () => void }) {
             {def.talk.filter((t) => t.to === line.speaker).map((t) => {
               const said = lead.talk.find((x) => x.id === t.id);
               return said ? <View key={t.id} style={s.reply}><Text style={s.you}>You: {t.ask}</Text><CrewLine line={said.line} /></View>
-                : <View key={t.id} style={s.reply}><Button kind="plain" label={t.ask} onPress={() => act({ type: 'talk', id: t.id }).then(() => set({ page: 1 }))} /></View>;
+                : <View key={t.id} style={s.reply}><Button kind="plain" label={t.ask} onPress={() => act({ type: 'talk', id: t.id })} /></View>;
             })}
           </View>
         ))}
         {lead.hintOpened ? <Card><Small style={{ fontWeight: '800' }}>Where could I start?</Small><Say>{def.hint}</Say></Card>
-          : <Button kind="plain" label="Where could I start?" onPress={() => act({ type: 'open_hint' }).then(() => set({ page: 1 }))} />}
+          : <Button kind="plain" label="Where could I start?" onPress={() => act({ type: 'open_hint' })} />}
       </Screen>
     );
   return (

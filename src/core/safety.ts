@@ -28,7 +28,7 @@ export const SUPPORT = {
   lines: [
     'Something you wrote sounds important, and you matter more than the game.',
     'Please talk to a grown-up you trust now: a parent, a teacher, a relative or a school counsellor.',
-    'In India you can call Childline on 1098 or Tele-MANAS on 14416. They are free.',
+    'In India you can call the Child Helpline on 1098 or Tele-MANAS on 14416. They are free.',
     'If you are in danger now, call 112. Outside India, call your local emergency number.',
     'This app cannot tell anyone for you, and we did not save what you wrote.',
   ],

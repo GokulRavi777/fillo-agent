@@ -1,0 +1,28 @@
+# Privacy: what is stored and what can leave the phone
+
+## Stored on the phone, in one private database file (`fillo.db`)
+| What | Why |
+|---|---|
+| A picture and a level for each player. No name, age or email | To keep players apart |
+| The current mission: decisions, explanations and the log shown in "Behind the crew" | To carry on after closing the app |
+| Half-typed answers | So a phone call loses nothing |
+| The personal model: four starting values, corrections, past decisions (seat, difficulty, help, held or not) and six numbers | To choose the next job |
+
+If something a student writes sounds like distress, those words are not stored.
+
+## What can leave the phone
+| Route | When |
+|---|---|
+| Save file | Only when someone taps "Save file" on the grown-up page and picks where to send it. It contains the student's explanations and model. |
+| Thinking report | Only when someone taps "Save or show a teacher" and picks where to send it. It contains the student's explanations. |
+| Anything else | None. The release has no internet permission, no analytics and no crash reporting, and Android backup is off. |
+
+Copies made for sharing are removed the next time the app starts, and when a player is deleted. A file that was already sent somewhere else is outside the app's control.
+
+Reading aloud uses the phone's own speech app. Fillo Agent only picks voices that are not marked as needing a network.
+
+## Deleting
+"Delete everything" removes every player. The database overwrites deleted data and is then rebuilt. A test (`src/storage/storage.test.ts`) saves a secret phrase, deletes, and checks that the phrase is no longer in the raw file.
+
+## Before a public launch
+An adult should check the child data rules that apply. In India, rules on verifiable parental consent apply from 13 May 2027. Google Play also requires a privacy policy on a public web page. This page is not legal advice.

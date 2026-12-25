@@ -27,6 +27,7 @@ const config: ExpoConfig = {
     ...(offline && {
       blockedPermissions: [
         'android.permission.INTERNET',
+        'android.permission.VIBRATE',
         'android.permission.ACCESS_NETWORK_STATE',
         'android.permission.ACCESS_WIFI_STATE',
         'android.permission.SYSTEM_ALERT_WINDOW',

@@ -115,8 +115,10 @@ export function useAppData(): AppData {
           const level = ninetyDryDays[g.level];
           const deps: Deps = { level, net: STARTERS[g.level], brain: brainFor(g.level, null, wait), now: Date.now };
           const next = await step({ game: g.game, model: g.model }, action, deps);
-          // The words that stopped the game are not kept, not even as a draft.
-          put({ level: g.level, model: next.model, game: next.game, draft: {} });
+          // Asking a question or opening a hint keeps half-typed work. Every other step starts clean, so
+          // words that stopped the game are not kept, not even as a draft.
+          const keep = action.type === 'talk' || action.type === 'open_hint';
+          put({ level: g.level, model: next.model, game: next.game, draft: keep ? (live.current.progress?.draft ?? {}) : {} });
           setError(null);
           return true;
         } catch (e) {
