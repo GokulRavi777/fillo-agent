@@ -14,7 +14,11 @@ import {
   addPlayer, deleteEverything, deletePlayer, listPlayers, loadProgress, saveProgress, setLevel,
   type Db, type Draft, type Player, type Progress,
 } from '../storage/repo';
+import { liveAddress, liveBrain } from '../live/live-brain';
 import { hush } from './voice';
+
+/** Set only when a live build is made. The offline release has no address and no internet permission. */
+export const LIVE_ADDRESS = liveAddress(process.env.EXPO_PUBLIC_LIVE_URL);
 
 let db: Db | null = null;
 const store = (): Db => (db ??= openDevice());
@@ -40,6 +44,9 @@ export interface AppData {
   removePlayer(p: Player): void;
   removeAll(): void;
   refresh(): void;
+  /** The class code while the live crew is on. It is never saved. */
+  live: string | null;
+  setLive(code: string | null): void;
 }
 
 export function useAppData(): AppData {
@@ -47,6 +54,8 @@ export function useAppData(): AppData {
   const [player, setPlayer] = useState<Player | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [liveCode, setLiveCode] = useState<string | null>(null);
+  const code = useRef<string | null>(null);
   const live = useRef<{ player: Player | null; progress: Progress | null }>({ player: null, progress: null });
   const busy = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -87,7 +96,8 @@ export function useAppData(): AppData {
       setProgress(null);
     };
     return {
-      db: store(), players, player, progress, error,
+      db: store(), players, player, progress, error, live: liveCode,
+      setLive: (c) => { code.current = c; setLiveCode(c); },
       choosePlayer: open,
       createPlayer: (avatar, level) => {
         const p = addPlayer(store(), avatar, level);
@@ -118,7 +128,7 @@ export function useAppData(): AppData {
         hush();
         try {
           const level = ninetyDryDays[g.level];
-          const deps: Deps = { level, net: STARTERS[g.level], brain: brainFor(g.level, null, wait), now: Date.now };
+          const deps: Deps = { level, net: STARTERS[g.level], brain: brainFor(g.level, LIVE_ADDRESS && code.current ? liveBrain(LIVE_ADDRESS, code.current, fetch) : null, wait), now: Date.now };
           const next = await step({ game: g.game, model: g.model }, action, deps);
           // Asking a question or opening a hint keeps half-typed work. Every other step starts clean, so
           // words that stopped the game are not kept, not even as a draft.
@@ -168,7 +178,7 @@ export function useAppData(): AppData {
       },
       refresh: () => setPlayers(listPlayers(store())),
     };
-  }, [players, player, progress, error, flush, put]);
+  }, [players, player, progress, error, flush, put, liveCode]);
 }
 
 export const AppContext = createContext<AppData | null>(null);

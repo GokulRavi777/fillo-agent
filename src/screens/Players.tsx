@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Level } from '../core/mission';
-import { useApp } from '../ui/app-state';
+import { LIVE_ADDRESS, useApp } from '../ui/app-state';
 import { useBack } from '../ui/back';
 import { Button, Choice, Heading, Say, Screen, Small } from '../ui/kit';
 import { Avatar, avatarName, AVATARS } from '../ui/Pictures';
+import { Seats } from '../ui/Seats';
 import { color, radius, space } from '../ui/theme';
 
 export const LEVELS: { id: Level; name: string; detail: string }[] = [
@@ -46,6 +47,7 @@ export function Players({ onGrownUp }: { onGrownUp: () => void }) {
       <View style={s.brand}>
         <Text accessibilityRole="header" style={s.name}>Fillo Agent</Text>
         <Text style={s.tag}>The crew cannot finish without you.</Text>
+        <Seats onDark />
       </View>
       <Heading style={{ fontSize: 21 }}>{picking ? 'Pick your picture' : 'Who is playing?'}</Heading>
       <View style={s.grid}>
@@ -64,7 +66,7 @@ export function Players({ onGrownUp }: { onGrownUp: () => void }) {
               );
             })}
       </View>
-      {picking ? <Say>We never ask for your name. Everything stays on this phone.</Say> : null}
+      {picking ? <Say>{LIVE_ADDRESS ? 'We never ask for your name.' : 'We never ask for your name. Everything stays on this phone.'}</Say> : null}
     </Screen>
   );
 }

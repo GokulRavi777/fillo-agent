@@ -6,6 +6,8 @@ export const color = {
   soft: '#4C5F5C',
   line: '#D9CDB4',
   water: '#17708A',
+  waterDark: '#0E4C5F',
+  clayDark: '#7A2E10',
   waterLight: '#D9EDF1',
   clay: '#A8431B',
   clayLight: '#F8E1D3',

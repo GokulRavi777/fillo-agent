@@ -51,7 +51,7 @@ export function Button({ label, onPress, kind = 'main', disabled, hint }: {
 }) {
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} accessibilityHint={hint} disabled={disabled} onPress={onPress}
-      style={({ pressed }) => [s.button, kind === 'plain' && s.plain, kind === 'danger' && s.danger, disabled && s.off, pressed && s.pressed]}>
+      style={({ pressed }) => [s.button, kind === 'main' && s.chunky, kind === 'plain' && s.plain, kind === 'danger' && [s.danger, s.chunkyDanger], disabled && s.off, pressed && s.sink]}>
       <Text style={[s.buttonText, kind === 'plain' && s.plainText]}>{label}</Text>
     </Pressable>
   );
@@ -108,16 +108,16 @@ export function Stepper({ label, value, min, max, onChange }: { label: string; v
   );
 }
 
-export function TextBox({ value, onChange, label, numeric, placeholder }: {
-  value: string; onChange: (t: string) => void; label: string; numeric?: boolean; placeholder?: string;
+export function TextBox({ value, onChange, label, numeric, line, placeholder }: {
+  value: string; onChange: (t: string) => void; label: string; numeric?: boolean; line?: boolean; placeholder?: string;
 }) {
   const [focus, setFocus] = useState(false);
   return (
     <View>
       <Text style={s.label}>{label}</Text>
-      <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} multiline={!numeric} keyboardType={numeric ? 'number-pad' : 'default'}
+      <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} multiline={!numeric && !line} keyboardType={numeric ? 'number-pad' : 'default'}
         maxLength={numeric ? 9 : 1000} placeholder={placeholder} placeholderTextColor={color.soft} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
-        style={[s.input, !numeric && s.inputTall, focus && s.inputOn]} textAlignVertical={numeric ? 'center' : 'top'} />
+        style={[s.input, !numeric && !line && s.inputTall, focus && s.inputOn]} textAlignVertical={numeric || line ? 'center' : 'top'} />
     </View>
   );
 }
@@ -176,8 +176,12 @@ const s = StyleSheet.create({
   speaker: { width: TOUCH, height: TOUCH, borderRadius: TOUCH / 2, backgroundColor: color.sun, alignItems: 'center', justifyContent: 'center' },
   speakerIcon: { fontSize: 24 },
   button: { minHeight: TOUCH, borderRadius: radius.m, backgroundColor: color.water, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s },
+  // A solid lower edge makes buttons look like something to press.
+  chunky: { borderBottomWidth: 5, borderBottomColor: color.waterDark },
+  chunkyDanger: { borderBottomWidth: 5, borderBottomColor: color.clayDark },
+  sink: { transform: [{ translateY: 2 }] },
   buttonText: { color: color.white, fontSize: 18, fontWeight: '700', textAlign: 'center' },
-  plain: { backgroundColor: 'transparent', borderWidth: 2, borderColor: color.water },
+  plain: { backgroundColor: color.card, borderWidth: 2, borderColor: color.water },
   plainText: { color: color.water },
   danger: { backgroundColor: color.clay },
   off: { opacity: 0.4 },

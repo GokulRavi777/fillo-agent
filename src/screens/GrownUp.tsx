@@ -7,10 +7,11 @@ import { STARTERS } from '../core/model/starters';
 import { SEATS } from '../core/simulation';
 import { ninetyDryDays } from '../missions/ninety-dry-days';
 import { allProgress } from '../storage/repo';
-import { useApp } from '../ui/app-state';
+import { LIVE_ADDRESS, useApp } from '../ui/app-state';
 import { useBack } from '../ui/back';
 import { Button, Card, Heading, Row, Say, Screen, Small, TextBox, TopBar } from '../ui/kit';
 import { Avatar, avatarName } from '../ui/Pictures';
+import { LiveCrew } from './LiveCrew';
 import { LEVELS } from './Players';
 
 /** A quick sum keeps young children away from deleting and sharing. It is not a security lock. */
@@ -50,10 +51,11 @@ function GrownUpPage({ onBack }: { onBack: () => void }) {
     <Screen top={<TopBar title="For grown-ups" onBack={onBack} />}>
       <Heading>What this app does</Heading>
       <Say>A crew of computer characters plans water for a made-up village. One job is left empty, and the plan fails until the student works it out. The crew asks questions and never gives the answer.</Say>
-      <Say>The characters are not people. In this version they follow written rules and do not use an online AI service.</Say>
+      <Say>{`The characters are not people. ${LIVE_ADDRESS ? 'They follow written rules, unless you turn on the live AI crew below.' : 'In this version they follow written rules and do not use an online AI service.'}`}</Say>
       <Heading style={{ fontSize: 21 }}>Privacy</Heading>
       <Say>Answers, progress and the learning model stay on this phone. There are no accounts, adverts or tracking.</Say>
-      <Say>The release version of this app has no internet permission, and Android backup is turned off.</Say>
+      <Say>{LIVE_ADDRESS ? 'This version can use the internet, only for the live AI crew. That is off until you turn it on. Android backup is turned off.' : 'The release version of this app has no internet permission, and Android backup is turned off.'}</Say>
+      {LIVE_ADDRESS ? <LiveCrew /> : null}
       <Say>Something leaves the app only if you tap “Save file” or “Save or show a teacher”, and then choose where to send it. Those files contain what the student wrote.</Say>
       <Say>If a student writes something that sounds like distress, the app stops and suggests talking to a trusted adult. It is a simple word check. It can miss things, and it cannot tell you.</Say>
       <Heading style={{ fontSize: 21 }}>What it has learned</Heading>

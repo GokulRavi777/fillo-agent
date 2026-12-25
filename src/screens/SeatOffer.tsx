@@ -6,6 +6,7 @@ import { useGame } from '../ui/app-state';
 import { useBack } from '../ui/back';
 import { CrewLine } from '../ui/CrewLine';
 import { Button, Card, Choice, Heading, Say, Screen, Small } from '../ui/kit';
+import { Seats } from '../ui/Seats';
 import { space } from '../ui/theme';
 import { Err, GameBar } from './parts';
 
@@ -19,6 +20,7 @@ export function SeatOffer({ onHome }: { onHome: () => void }) {
   return (
     <Screen top={<GameBar title={game.stage === 'chapter1' ? 'Job 1' : 'Job 2'} onHome={onHome} />}
       footer={<><Err /><Button label={level.writes ? 'Take this seat' : 'Yes!'} onPress={() => act({ type: 'take_seat' })} /><Button kind="plain" label={level.writes ? 'Choose another seat' : 'Pick another job'} onPress={() => setSwapping(true)} /></>}>
+      <Seats away={def.owner} />
       {game.stage === 'chapter1' && game.scout ? <Card><Small style={{ fontWeight: '800' }}>Scout</Small><Say>{game.scout}</Say></Card> : null}
       <Card>
         <Small style={{ fontWeight: '800' }}>Director</Small>
