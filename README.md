@@ -1,10 +1,17 @@
 # Fillo Agent
 
-**Learn by teaching an AI.** A mobile app for students aged 6 to 18 with short lessons in maths, science, humanities and social sciences. In every lesson an AI buddy makes a mistake, and it cannot get better until the student finds the mistake and explains the idea. Android first. It works offline, with no online account and no API key.
+**AI that makes you think, not just finish.** Many students use AI just to get assignments done, and the thinking gets skipped. Fillo Agent turns learning with AI into shared tasks: the student does the thinking, AI agents assist, and the AI's part depends on the student's.
+
+**[Download the Android app](https://github.com/GokulRavi777/fillo-agent/releases/tag/v1.3.1)** (Android 7 or later, 64-bit ARM) · **[Read the write-up](docs/WRITE-UP.md)**
+
+For students aged 6 to 18. It works offline, with no online account and no API key.
 
 ![Four Leaders screens: subjects, the learning path, finding the AI's mistake, and teaching the AI](docs/images/leaders.png)
 
-AI tutors usually give help, so the student can stay passive. Here the student corrects the AI and teaches it.
+## Three ways to learn with AI
+1. **Homework Room: share the work.** A teacher gives a student a problem and a subject agent. The agent's steps stay locked until the student has answered and explained why.
+2. **Lessons: teach the AI.** An AI buddy makes a mistake. The student finds it, fixes it and explains the idea.
+3. **Team mission: fill the empty seat.** A crew of AI agents is missing one skill, and the student has to supply it.
 
 ## One lesson
 1. **Learn** the idea in three short cards.
@@ -52,7 +59,7 @@ npm start             then scan the code with Expo Go, on the same Wi-Fi
 | `src/live/` | The app's side of the optional live crew. Not active in the offline release |
 | `server/` | Optional: LangGraph live crew and two MCP servers. See [server/README.md](server/README.md) |
 | `scripts/` | Pretraining, the text review file and the Android build |
-| `.github/workflows/` | Checks that will run on GitHub once the project is uploaded |
+| `.github/workflows/` | Checks that run on GitHub after every push |
 | `reference/` | The original simulation and trials |
 
 ## Change it

@@ -62,4 +62,4 @@ These students were simulated with rules that suit the method. The numbers show 
 **Why LangGraph?** The server needs branches, a retry and a fallback, and a graph shows them clearly. The app does not need it, so it stays small and offline.
 **Isn't this learning styles?** No. The Scout only picks a comfortable first seat. The second job moves to a weaker area.
 **How do you know students learn?** I don't yet. The first and last puzzles share a hidden idea, and a classroom study is planned.
-**How was AI used to build it?** Claude Code wrote most of the code and tests from my plan and rules. [Vishali: say what you decided, checked and changed.]
+**How was AI used to build it?** Claude Code wrote most of the code and tests from my plan and rules.

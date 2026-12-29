@@ -2,7 +2,7 @@
 
 Please do not include any student's name, photo, answers or report.
 
-**Send it to:** [Vishali: add the address or form link you want to share]
+**Send it to:** the person who gave you this form
 
 1. Which level did you use, and with about how many students?
 2. About how many finished the mission?
