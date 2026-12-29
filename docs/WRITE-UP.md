@@ -1,21 +1,25 @@
 # Fillo Agent: write-up for ConstructED 2026
 
-*Draft. Vishali: fill in the parts in [brackets], check every claim, and put it in your own voice.*
+**AI that makes you think, not just finish.** Students do the thinking, AI agents assist, and collaborative tasks make sure of it.
 
 ## Why I built this
-[Vishali: two or three sentences in your own words. What did you see, in yourself or in others, that made you care about this?]
+Many students now use AI just to get their assignments finished. The work gets done, but the thinking does not. Used blindly like this, AI can leave students less able to work things out for themselves.
+
+I don't think the answer is to ban AI. Students should learn with it: they put in the thinking the work needs, and AI agents assist them.
 
 ## The problem
-When AI does the thinking, students finish the work and learn less. In a [field experiment with nearly 1,000 high school maths students](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), a standard chat assistant raised practice grades by 48%. When it was taken away, those students scored 17% worse than students who never had it. A tutor with safeguards largely avoided that harm, so the design matters.
+Research points the same way. In a [field experiment with nearly 1,000 high school maths students](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), a standard chat assistant raised practice grades by 48%. When it was taken away, those students scored 17% worse than students who never had it. A tutor with safeguards largely avoided that harm, so the design matters.
 
 Many AI learning tools share a weakness: a student can be passive and the work still gets done.
 
-## The idea: Homework Room
-A teacher gives a student a problem and an AI agent to share it with. Each agent is an expert in one subject: maths, science, humanities or social sciences. The steps are split between them, and **neither can finish alone**.
+## The idea: collaborative tasks
+Asking students to "use AI responsibly" is easy to ignore, so here the task itself needs their thinking. The AI's part depends on the student's part. The app does this in three ways:
 
-The agent knows the subject. It does not know how the student thinks. So its steps stay locked until the student has done theirs and explained why. That makes the student a partner, not someone who copies an answer.
+1. **Homework Room: share the work.** A teacher gives a student a problem and an AI agent that is an expert in maths, science, humanities or social sciences. The steps are split between them. The agent's steps stay locked until the student has answered and explained why.
+2. **Lessons: teach the AI.** In 36 short lessons for ages 6 to 18, an AI buddy makes a mistake. The student finds it, fixes it and explains the idea.
+3. **Team mission: fill the empty seat.** A crew of AI agents plans water for a village, but one skill is missing. The student has to supply it. A small model on the phone chooses which skill, so that the gap fits the student.
 
-## How it works
+## How Homework Room works
 1. **The teacher logs in** with a PIN, picks a student, an agent and a problem, and can add a note.
 2. **They meet.** The agent says what it knows. If they have worked together before, it repeats something the student taught it.
 3. **They take turns.** The student answers and gives a reason. Then the agent's next step unlocks, and it builds on that idea.
@@ -25,10 +29,6 @@ The agent knows the subject. It does not know how the student thinks. So its ste
 7. **The teacher sees the process:** each answer, reason, question and request for the answer. There are no marks. If the student is stuck, they can ask the teacher, who can write back.
 
 There are ten problems so far, for ages 10 and up.
-
-## Also in the app
-- **36 short lessons** in which an AI buddy makes a mistake and the student corrects and teaches it, for ages 6 to 18.
-- **A team mission** about water for a village. A small model on the phone chooses which skill the crew should be missing, so that the gap fits the student.
 
 ## Keeping it honest and safe
 - **Code decides facts.** Agents cannot invent a result.
@@ -47,7 +47,10 @@ Two MCP servers let an AI app such as Claude Desktop use the same tested code. O
 | Leak attempts written for the tests | All blocked |
 | Every hint, example and agent step in the ten homework problems, checked for answers that are still open | None gives one away |
 
-The simulated students follow rules that suit this method, so these results show that the software works. **They do not show that students learn.** No real student has used it yet. [Update this if you run a pilot.]
+The simulated students follow rules that suit this method, so these results show that the software works. **They do not show that students learn.** No real student has used it yet.
+
+## What I learned
+Telling students not to depend on AI is not enough, and neither is an AI that only refuses to give answers. The task has to be designed so that the student's thinking is a part the work cannot continue without. Then AI becomes a partner in learning, not a shortcut around it.
 
 ## What comes next
 1. Homework Room for two students on two phones, with live AI agents. The design is ready. For now, the teacher and student share one phone.
@@ -55,4 +58,4 @@ The simulated students follow rules that suit this method, so these results show
 3. A classroom study with two similar groups, where people mark the explanations without knowing the group.
 
 ## How AI was used
-I set the idea, the rules and the decisions. Claude helped write the plan, and Claude Code wrote most of the code, tests and first-draft text from it. [Vishali: say what you reviewed, changed and tested yourself.] The app itself does not call an online AI service.
+I set the idea, the rules and the decisions. Claude helped write the plan, and Claude Code wrote most of the code, tests and first-draft text from it. The app itself does not call an online AI service.
