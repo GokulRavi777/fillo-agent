@@ -5,6 +5,7 @@ import { isLessonState, type LessonState } from '../core/lesson';
 import type { Level } from '../core/mission';
 import { newModel, type PersonalModel } from '../core/model/personal';
 import { lockPin, pinMatches } from '../core/pin';
+import { isRoomState, newRoom, type RoomState } from '../core/room';
 import { isQuickState, type QuickState } from '../core/quick';
 
 export interface Db {
@@ -31,7 +32,12 @@ export interface Progress {
   quick: QuickState | null;
 }
 
-export const SCHEMA_VERSION = 3;
+/** A teacher on this phone. Like students, only a nickname and a scrambled PIN are kept. */
+export interface Teacher { id: number; name: string; hasPin: boolean }
+/** One piece of homework: a teacher put one student and one subject agent in a room. */
+export interface Room { id: number; teacher: number; player: number; problem: string; note: string; state: RoomState }
+
+export const SCHEMA_VERSION = 4;
 
 /** Safe to run on every start. Later versions add steps here and never drop a table. */
 export function migrate(db: Db): void {
@@ -61,6 +67,17 @@ export function migrate(db: Db): void {
       );
       PRAGMA user_version = 3;
     `);
+  if (version < 4)
+    db.exec(`
+      CREATE TABLE teachers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, pin TEXT);
+      CREATE TABLE rooms (
+        id INTEGER PRIMARY KEY,
+        teacher INTEGER NOT NULL REFERENCES teachers(id) ON DELETE CASCADE,
+        player INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+        problem TEXT NOT NULL, note TEXT NOT NULL, state TEXT NOT NULL
+      );
+      PRAGMA user_version = 4;
+    `);
 }
 
 export const listPlayers = (db: Db): Player[] =>
@@ -79,6 +96,38 @@ export const setPin = (db: Db, player: number, pin: string | null): void =>
 export function checkPin(db: Db, player: number, pin: string): boolean {
   const saved = db.all<{ pin: string | null }>('SELECT pin FROM players WHERE id = ?', [player])[0]?.pin;
   return saved === null || (saved !== undefined && pinMatches(pin, saved));
+}
+
+export const listTeachers = (db: Db): Teacher[] =>
+  db.all<{ id: number; name: string; pin: string | null }>('SELECT id, name, pin FROM teachers ORDER BY id', []).map(({ pin, ...t }) => ({ ...t, hasPin: pin !== null }));
+export const setTeacherPin = (db: Db, teacher: number, pin: string | null): void =>
+  db.run('UPDATE teachers SET pin = ? WHERE id = ?', [pin === null ? null : lockPin(pin, `t${teacher}-${Math.random().toString(36).slice(2, 10)}`), teacher]);
+export function addTeacher(db: Db, name: string, pin: string): Teacher {
+  db.run('INSERT INTO teachers (name) VALUES (?)', [name]);
+  const t = listTeachers(db).at(-1)!;
+  setTeacherPin(db, t.id, pin);
+  return { ...t, hasPin: true };
+}
+export function checkTeacherPin(db: Db, teacher: number, pin: string): boolean {
+  const saved = db.all<{ pin: string | null }>('SELECT pin FROM teachers WHERE id = ?', [teacher])[0]?.pin;
+  return saved === null || (saved !== undefined && pinMatches(pin, saved));
+}
+export function deleteTeacher(db: Db, teacher: number): void {
+  db.run('DELETE FROM rooms WHERE teacher = ?', [teacher]);
+  db.run('DELETE FROM teachers WHERE id = ?', [teacher]);
+  db.exec('VACUUM');
+}
+
+/** A teacher sees only the rooms they made, and a student only their own. */
+export const loadRooms = (db: Db, who: { teacher: number } | { player: number }): Room[] =>
+  db.all<Omit<Room, 'state'> & { state: string }>(`SELECT id, teacher, player, problem, note, state FROM rooms WHERE ${'teacher' in who ? 'teacher' : 'player'} = ? ORDER BY id`, ['teacher' in who ? who.teacher : who.player])
+    .flatMap((r) => { const state: unknown = JSON.parse(r.state); return isRoomState(state) ? [{ ...r, state }] : []; });
+export const addRoom = (db: Db, teacher: number, player: number, problem: string, note: string): void =>
+  db.run('INSERT INTO rooms (teacher, player, problem, note, state) VALUES (?, ?, ?, ?, ?)', [teacher, player, problem, note, JSON.stringify(newRoom())]);
+export const saveRoom = (db: Db, room: number, s: RoomState): void => db.run('UPDATE rooms SET state = ? WHERE id = ?', [JSON.stringify(s), room]);
+export function deleteRoom(db: Db, room: number): void {
+  db.run('DELETE FROM rooms WHERE id = ?', [room]);
+  db.exec('VACUUM');
 }
 
 export function loadLessons(db: Db, player: number): Record<string, LessonState> {
@@ -119,10 +168,11 @@ export function saveProgress(db: Db, player: number, p: Progress): void {
 export function deletePlayer(db: Db, player: number): void {
   db.run('DELETE FROM progress WHERE player = ?', [player]);
   db.run('DELETE FROM lessons WHERE player = ?', [player]);
+  db.run('DELETE FROM rooms WHERE player = ?', [player]);
   db.run('DELETE FROM players WHERE id = ?', [player]);
   db.exec('VACUUM');
 }
 export function deleteEverything(db: Db): void {
-  db.exec('DELETE FROM progress; DELETE FROM lessons; DELETE FROM players;');
+  db.exec('DELETE FROM rooms; DELETE FROM teachers; DELETE FROM progress; DELETE FROM lessons; DELETE FROM players;');
   db.exec('VACUUM');
 }

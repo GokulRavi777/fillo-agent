@@ -11,13 +11,14 @@ import { Avatar } from '../ui/Pictures';
 import { color, radius, space, SUBJECT_COLOR } from '../ui/theme';
 import { LEVELS, levelName } from './levels';
 import { shownName } from './Login';
+import { HomeworkCards } from './RoomView';
 import { ProgressView } from './Progress';
 
 export type Tab = 'learn' | 'progress' | 'me';
 const TABS: { id: Tab; label: string; icon: string }[] = [{ id: 'learn', label: 'Learn', icon: '📚' }, { id: 'progress', label: 'Progress', icon: '🌱' }, { id: 'me', label: 'Me', icon: '🙂' }];
 
-export function Home({ tab, setTab, onSubject, onLesson, onMission, onGrownUp }: {
-  tab: Tab; setTab: (t: Tab) => void; onSubject: (s: Subject) => void; onLesson: (id: string) => void; onMission: () => void; onGrownUp: () => void;
+export function Home({ tab, setTab, onSubject, onLesson, onRoom, onMission, onGrownUp }: {
+  tab: Tab; setTab: (t: Tab) => void; onSubject: (s: Subject) => void; onLesson: (id: string) => void; onRoom: (id: number) => void; onMission: () => void; onGrownUp: () => void;
 }) {
   const app = useApp();
   const p = app.player!;
@@ -35,14 +36,14 @@ export function Home({ tab, setTab, onSubject, onLesson, onMission, onGrownUp }:
   );
   return (
     <Screen key={tab} footer={bar}>
-      {tab === 'learn' ? <Learn onSubject={onSubject} onLesson={open} /> : null}
+      {tab === 'learn' ? <Learn onSubject={onSubject} onLesson={open} onRoom={onRoom} /> : null}
       {tab === 'progress' ? <><Heading>Your progress</Heading><ProgressView level={p.level} lessons={app.lessons} onLesson={open} /></> : null}
       {tab === 'me' ? <Me onMission={onMission} onGrownUp={onGrownUp} /> : null}
     </Screen>
   );
 }
 
-function Learn({ onSubject, onLesson }: { onSubject: (s: Subject) => void; onLesson: (id: string) => void }) {
+function Learn({ onSubject, onLesson, onRoom }: { onSubject: (s: Subject) => void; onLesson: (id: string) => void; onRoom: (id: number) => void }) {
   const { player, lessons } = useApp();
   const all = LESSONS[player!.level];
   const next = nextLesson(all, lessons);
@@ -53,6 +54,7 @@ function Learn({ onSubject, onLesson }: { onSubject: (s: Subject) => void; onLes
         <Avatar id={player!.avatar} size={52} />
         <View style={{ flex: 1 }}><Heading>Hi, {shownName(player!)}!</Heading><Small>{levelName(player!.level)}</Small></View>
       </Row>
+      <HomeworkCards onRoom={onRoom} />
       {next ? (
         <View style={[s.next, { backgroundColor: SUBJECT_COLOR[next.lesson.subject].light, borderColor: SUBJECT_COLOR[next.lesson.subject].main }]}>
           <Row style={{ gap: space.m }}>

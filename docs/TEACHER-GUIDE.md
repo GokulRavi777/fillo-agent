@@ -1,5 +1,23 @@
 # Teacher guide: Fillo Agent
 
+## Homework Room
+For ages 10 and up. You put one student and one subject agent together on one problem. The agent does its steps only after the student has answered and explained theirs.
+
+1. The student makes a nickname first, with **New student**.
+2. On the first page, tap **I am a teacher**, then **New teacher**. Choose a name and a PIN.
+3. Tap **Give homework**. Choose the student, the agent and the problem. You can add a note.
+4. Log out. The student logs in and finds it at the top of their page.
+5. Log in again to read how they worked, or to answer a request for help.
+
+| Agent | Builders (10 to 13) | Leaders (14 to 18) |
+|---|---|---|
+| Arun, Maths | The class trip | Which phone plan?, How tall is the tree? |
+| Zoya, Science | Keep the ice cold | Will the car stop?, The plant that wilted in wet soil |
+| Meera, Humanities | What Ravi did not say | Is the article fair? |
+| Dev, Social Sciences | Fix the park | The price of tomatoes |
+
+**Please note:** everyone uses the same phone for now. Tell students that you can read their homework. The agents look for key words, so they can miss a good reason or accept a weak one. Read the reasons yourself. The record shows what was typed, not who typed it.
+
 ## Subject lessons
 Each lesson takes roughly 10 to 15 minutes, which is an estimate and has not been timed with students. The student learns an idea, finds the AI buddy's mistake, answers five questions and teaches the idea back.
 

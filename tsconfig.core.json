@@ -12,6 +12,6 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["src/core", "src/missions", "src/lessons"],
+  "include": ["src/core", "src/missions", "src/lessons", "src/homework"],
   "exclude": ["**/*.test.ts", "src/core/model/check-level.ts", "src/core/stress-level.ts"]
 }

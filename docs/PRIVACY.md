@@ -6,6 +6,7 @@
 | A nickname, a picture and a level for each student. No email, and please do not use a full name | To keep students apart |
 | A scrambled form of the PIN, if the student makes one | To keep other children out. It is not strong security |
 | Lessons: the step reached, results, days used and the latest explanation | To carry on later and show progress |
+| Homework: the teacher's nickname and scrambled PIN, the problem, the teacher's note, and every answer, reason and agent message | So the student can carry on, the agent can use the student's reasons next time, and the teacher can read it on this phone |
 | The current mission: decisions, explanations and the log shown in "Behind the crew" | To carry on after closing the app |
 | The quick job in progress: which job, its number seed and the last answer | To carry on after closing the app |
 | Half-typed answers | So a phone call loses nothing |
@@ -32,7 +33,7 @@ When it is on, some crew moments in Leaders send three things to our server, whi
 ## Deleting
 The grown-up page opens after a multiplication question. This stops young children from deleting work by accident. It is not a password.
 
-"Delete everything" removes every player. The database overwrites deleted data and is then rebuilt. A test (`src/storage/storage.test.ts`) saves a secret phrase, deletes, and checks that the phrase is no longer in the raw file.
+"Delete everything" removes every student, teacher and piece of homework. The database overwrites deleted data and is then rebuilt. A test (`src/storage/storage.test.ts`) saves a secret phrase, deletes, and checks that the phrase is no longer in the raw file.
 
 ## Before a public launch
 An adult should check the child data rules that apply. In India, rules on verifiable parental consent apply from 13 May 2027. Google Play also requires a privacy policy on a public web page. This page is not legal advice.

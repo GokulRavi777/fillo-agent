@@ -10,7 +10,8 @@ import { STARTERS } from '../core/model/starters';
 import { ninetyDryDays } from '../missions/ninety-dry-days';
 import { newLesson } from '../core/lesson';
 import { tidyName } from '../core/pin';
-import { addPlayer, checkPin, deleteEverything, deletePlayer, listPlayers, loadLessons, loadProgress, migrate, saveLesson, saveProgress, setPin, type Db } from './repo';
+import { newRoom } from '../core/room';
+import { addRoom, addTeacher, checkTeacherPin, deleteTeacher, listTeachers, loadRooms, saveRoom, setTeacherPin, addPlayer, checkPin, deleteEverything, deletePlayer, listPlayers, loadLessons, loadProgress, migrate, saveLesson, saveProgress, setPin, type Db } from './repo';
 import { exportPlayer, importPlayer, parseSaveFile } from './save-file';
 
 let dir: string;
@@ -179,4 +180,44 @@ test('nicknames are tidied', () => {
   expect(tidyName('  Asha   K \n')).toBe('Asha K');
   expect(tidyName('x'.repeat(40))).toHaveLength(16);
   expect(tidyName('   ')).toBe('');
+});
+
+test('homework: each teacher and each student sees only their own rooms', () => {
+  const db = openDb('a.db');
+  const a = addPlayer(db, 'owl', 'leaders', 'Asha'), b = addPlayer(db, 'fox', 'leaders', 'Ravi');
+  const t = addTeacher(db, 'Ms Rao', '4821'), u = addTeacher(db, 'Mr Das', '4821');
+  addRoom(db, t.id, a.id, 'l-plans', 'Take your time');
+  addRoom(db, u.id, b.id, 'l-tree', '');
+  expect(loadRooms(db, { teacher: t.id }).map((r) => r.problem)).toEqual(['l-plans']);
+  expect(loadRooms(db, { player: b.id }).map((r) => r.problem)).toEqual(['l-tree']);
+  const [room] = loadRooms(db, { player: a.id });
+  expect(room).toMatchObject({ note: 'Take your time', state: newRoom() });
+  const state = { ...newRoom(), stage: 'work' as const, reason: 'half typed' };
+  saveRoom(db, room.id, state);
+  open.pop()!.close();
+  const again = openDb('a.db');
+  expect(loadRooms(again, { player: a.id })[0].state).toEqual(state);
+  expect(loadRooms(again, { player: b.id })[0].state).toEqual(newRoom());
+});
+test('a teacher needs the right PIN, and it is never stored as typed', () => {
+  const db = openDb('a.db');
+  const t = addTeacher(db, 'Ms Rao', '4821');
+  expect(listTeachers(db)).toEqual([t]);
+  expect([checkTeacherPin(db, t.id, '4821'), checkTeacherPin(db, t.id, '1111'), checkTeacherPin(db, t.id, ''), checkTeacherPin(db, 99, '4821')]).toEqual([true, false, false, false]);
+  expect(db.all<{ pin: string }>('SELECT pin FROM teachers', [])[0].pin).not.toContain('4821');
+  setTeacherPin(db, t.id, null);
+  expect(checkTeacherPin(db, t.id, '')).toBe(true);
+});
+test('deleting a student, a teacher or everything removes the homework, even from the raw file', () => {
+  for (const how of ['student', 'teacher', 'all']) {
+    const name = `${how}.db`;
+    const db = openDb(name);
+    const p = addPlayer(db, 'owl', 'leaders'), t = addTeacher(db, 'Ms Rao', '4821');
+    addRoom(db, t.id, p.id, 'l-plans', SECRET);
+    if (how === 'student') deletePlayer(db, p.id); else if (how === 'teacher') deleteTeacher(db, t.id); else deleteEverything(db);
+    expect(loadRooms(db, { teacher: t.id })).toEqual([]);
+    expect(listTeachers(db)).toHaveLength(how === 'student' ? 1 : 0);
+    open.pop()!.close();
+    expect(readFileSync(join(dir, name)).includes(SECRET), how).toBe(false);
+  }
 });

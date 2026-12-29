@@ -10,27 +10,31 @@ When AI does the thinking, students finish the work and learn less. In a [field 
 
 Many AI learning tools share a weakness: a student can be passive and the work still gets done.
 
-## The idea
-Fillo Agent turns this round. A crew of four AI characters must plan water for a village facing 90 dry days, and one seat on the crew is empty. The plan fails until the student does that reasoning.
+## The idea: Homework Room
+A teacher gives a student a problem and an AI agent to share it with. Each agent is an expert in one subject: maths, science, humanities or social sciences. The steps are split between them, and **neither can finish alone**.
 
-Machine learning is normally used to make agents more capable. Here it decides what the crew should *not* be able to do, so that the gap fits one student. I have not found this elsewhere, although adaptive difficulty, multi-agent tutors and simulated students all exist already.
+The agent knows the subject. It does not know how the student thinks. So its steps stay locked until the student has done theirs and explained why. That makes the student a partner, not someone who copies an answer.
 
 ## How it works
-1. **Scout:** four quick situations show where the student starts from. It never labels them.
-2. **Director:** a small model on the phone rehearses 12 possible gaps (four seats, three levels of help) and picks one that should be hard but possible.
-3. **The crew loses that skill.** Its evidence is withheld, so the crew falls back on a tempting mistake. Without a Builder, they trust the average and plan no tank.
-4. **The student decides and explains.** Tested code runs the village day by day. A wrong plan breaks on a particular day, and one crew member asks one question about it.
-5. **The village runs twice,** with and without the student. "With your tank, Neerur had enough safe water for 33 more days." This replaces scores.
-6. **The student leads.** The crew disagree, and one agent is confidently wrong with a true average.
-7. **Two puzzles with the same hidden idea,** one at the start and one at the end, show the student how their explanation changed.
+1. **The teacher logs in** with a PIN, picks a student, an agent and a problem, and can add a note.
+2. **They meet.** The agent says what it knows. If they have worked together before, it repeats something the student taught it.
+3. **They take turns.** The student answers and gives a reason. Then the agent's next step unlocks, and it builds on that idea.
+4. **A right answer is not enough.** If the reason does not show the idea, the agent asks for it once.
+5. **"Just tell me the answer" never works.** The agent asks what the student already knows. The student can also ask where to start, or for a similar example.
+6. **The agent learns.** It keeps the student's own reasons in a notebook and uses them next time.
+7. **The teacher sees the process:** each answer, reason, question and request for the answer. There are no marks. If the student is stuck, they can ask the teacher, who can write back.
 
-There are three levels: Explorers (6 to 9) tap and listen, Builders (10 to 13) choose and write a little, and Leaders (14 to 18) calculate and defend a decision.
+There are ten problems so far, for ages 10 and up.
+
+## Also in the app
+- **36 short lessons** in which an AI buddy makes a mistake and the student corrects and teaches it, for ages 6 to 18.
+- **A team mission** about water for a village. A small model on the phone chooses which skill the crew should be missing, so that the gap fits the student.
 
 ## Keeping it honest and safe
 - **Code decides facts.** Agents cannot invent a result.
-- **A Guard checks every message** and blocks answers, however the number is written, and wording that gives away the missing step.
-- **Private by design.** No account, name, advert or tracking. The Android release has no internet permission, and the personal model stays on the phone.
-- **The crew in this version is built in.** It follows written rules and prepared questions, so it cannot understand free writing the way a large language model can. An optional live crew for ages 14 and up is built with LangGraph and Claude, but has not been tried with the real service yet.
+- **A Guard checks every agent message** and blocks answers, however the number is written, and wording that gives away the missing step.
+- **Private by design.** No online account, advert or tracking. Logins are nicknames and PINs kept on the phone. The Android release has no internet permission, and the personal model stays on the phone.
+- **The agents in this version are built in.** They follow written rules and prepared questions. They look for key words in a reason, so they can miss a good one, and they cannot understand free writing the way a large language model can. What they "learn" is the student's own words, kept and used again. An optional live crew for ages 14 and up is built with LangGraph and Claude, but has not been tried with the real service yet.
 
 ## Tools for teachers
 Two MCP servers let an AI app such as Claude Desktop use the same tested code. One gives students practice jobs and never returns an answer. The other helps teachers run "what if" plans, make worksheets with new numbers and plan a lesson.
@@ -38,16 +42,17 @@ Two MCP servers let an AI app such as Claude Desktop use the same tested code. O
 ## What I tested
 | Check | Result |
 |---|---|
-| Personal model against the starter model, decisions 21 to 40, on 400 simulated Leaders | 70.2% predicted correctly, against 64.7% |
-| Director picks a good fit (true chance 55% to 85%), on 300 simulated Leaders | 69.4%, against 50.3% for the starter model and 41.3% for random choice |
+| Team mission: personal model against the starter model, decisions 21 to 40, on 400 simulated Leaders | 70.2% predicted correctly, against 64.7% |
+| Team mission: Director picks a good fit (true chance 55% to 85%), on 300 simulated Leaders | 69.4%, against 50.3% for the starter model and 41.3% for random choice |
 | Leak attempts written for the tests | All blocked |
+| Every hint, example and agent step in the ten homework problems, checked for answers that are still open | None gives one away |
 
 The simulated students follow rules that suit this method, so these results show that the software works. **They do not show that students learn.** No real student has used it yet. [Update this if you run a pilot.]
 
 ## What comes next
-1. A pilot with 6 to 10 students, with permission from a parent or guardian.
-2. A classroom study with two similar groups, where people mark the explanations without knowing the group.
-3. Short extra jobs, because one mission gives the personal model very few decisions to learn from.
+1. Homework Room for two students on two phones, with live AI agents. The design is ready. For now, the teacher and student share one phone.
+2. A pilot with 6 to 10 students, with permission from a parent or guardian.
+3. A classroom study with two similar groups, where people mark the explanations without knowing the group.
 
 ## How AI was used
 I set the idea, the rules and the decisions. Claude helped write the plan, and Claude Code wrote most of the code, tests and first-draft text from it. [Vishali: say what you reviewed, changed and tested yourself.] The app itself does not call an online AI service.

@@ -13,6 +13,7 @@ AI tutors usually give help, so the student can stay passive. Here the student c
 4. **Teach the AI** in your own words. It asks about an idea you missed.
 
 ## What is in it
+- **Homework Room:** a teacher gives a student a problem and a subject agent to share it with. The agent's steps stay locked until the student has done and explained theirs
 - **36 lessons:** three in each subject for Explorers (6 to 9), Builders (10 to 13) and Leaders (14 to 18)
 - **A learning path** that suggests the next lesson and says why
 - **A progress page** in words and pictures, with no marks, ranks or streaks
@@ -26,7 +27,7 @@ AI tutors usually give help, so the student can stay passive. Here the student c
 *Screens from a browser preview of the app.*
 
 ## Status
-Version 1.2.0 has **not yet been tested on a real phone**, and the live crew has not been tried with the real Claude service. The buddies follow written rules and do not use an online AI. They look for key words in explanations, so they can miss a good point. A teacher has not checked the lessons yet. All testing so far used software and simulated students. **It has not been shown to improve learning.** See [progress and decisions](PROGRESS.md).
+Version 1.3.1 has **not yet been tested on a real phone**, and the live crew has not been tried with the real Claude service. The buddies follow written rules and do not use an online AI. They look for key words in explanations, so they can miss a good point. A teacher has not checked the lessons yet. All testing so far used software and simulated students. **It has not been shown to improve learning.** See [progress and decisions](PROGRESS.md).
 
 ## Run it
 You need Node.js 22.13 or later, or 24.3 or later.

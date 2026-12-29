@@ -8,14 +8,17 @@ import type { Decision, Level, LevelDef } from '../core/mission';
 import { dayOf } from '../core/pathway';
 import { lessonById } from '../lessons';
 import type { PersonalModel } from '../core/model/personal';
+import { newRoom, roomFits, roomStep, teacherReply, type RoomAction } from '../core/room';
+import { problemById } from '../homework/problems';
 import { answerQuick, nextQuick } from '../core/quick';
 import { STARTERS } from '../core/model/starters';
 import { ninetyDryDays } from '../missions/ninety-dry-days';
 import { makeJob } from '../missions/quick-jobs';
 import { clearCopies, openDevice } from '../storage/device';
 import {
+  addRoom, addTeacher, checkTeacherPin, deleteRoom, deleteTeacher, listTeachers, loadRooms, saveRoom, setTeacherPin,
   addPlayer, checkPin, deleteEverything, deletePlayer, listPlayers, loadLessons, loadProgress, saveLesson, saveProgress, setLevel, setPin,
-  type Db, type Draft, type Player, type Progress,
+  type Db, type Draft, type Player, type Progress, type Room, type Teacher,
 } from '../storage/repo';
 import { liveAddress, liveBrain } from '../live/live-brain';
 import { hush } from './voice';
@@ -38,6 +41,22 @@ export interface AppData {
   lessons: Record<string, LessonState>;
   /** Returns false if the writing suggests distress. Nothing written is kept then. */
   lessonAct(id: string, action: LessonAction): boolean;
+  teachers: Teacher[];
+  /** The teacher who is logged in. A teacher and a student are never logged in together. */
+  teacher: Teacher | null;
+  /** Homework rooms of whoever is logged in. */
+  rooms: Room[];
+  createTeacher(name: string, pin: string): void;
+  logInTeacher(t: Teacher, pin: string): boolean;
+  logOutTeacher(): void;
+  clearTeacherPin(t: Teacher): void;
+  removeTeacher(t: Teacher): void;
+  /** Puts a student and the agent of the problem's subject in a room. */
+  assign(player: number, problem: string, note: string): void;
+  replyInRoom(room: number, text: string): void;
+  removeRoom(room: number): void;
+  /** Returns false if the writing suggests distress. Nothing written is kept then. */
+  roomAct(room: number, action: RoomAction): boolean;
   createPlayer(name: string, avatar: string, level: Level, pin: string | null): void;
   /** Opens the student only if the PIN is right. */
   logIn(p: Player, pin: string): boolean;
@@ -66,6 +85,10 @@ export function useAppData(): AppData {
   const [error, setError] = useState<string | null>(null);
   const [lessons, setLessons] = useState<Record<string, LessonState>>({});
   const book = useRef<Record<string, LessonState>>({});
+  const [teachers, setTeachers] = useState<Teacher[]>(() => listTeachers(store()));
+  const [teacher, setTeacher] = useState<Teacher | null>(null);
+  const [rooms, setRooms] = useState<Room[]>([]);
+  const shelf = useRef<Room[]>([]);
   const [liveCode, setLiveCode] = useState<string | null>(null);
   const code = useRef<string | null>(null);
   const live = useRef<{ player: Player | null; progress: Progress | null }>({ player: null, progress: null });
@@ -92,8 +115,12 @@ export function useAppData(): AppData {
   }, [flush]);
 
   return useMemo<AppData>(() => {
+    const shelve = (list: Room[]) => { shelf.current = list; setRooms(list); };
+    const enter = (t: Teacher | null) => { open(null); setTeacher(t); shelve(t ? loadRooms(store(), { teacher: t.id }) : []); };
     const open = (p: Player | null) => {
       flush();
+      setTeacher(null);
+      shelve(p ? loadRooms(store(), { player: p.id }) : []);
       live.current = { player: p, progress: p ? loadProgress(store(), p.id, p.level) : null };
       setPlayer(p);
       setProgress(live.current.progress);
@@ -107,6 +134,8 @@ export function useAppData(): AppData {
       timer.current = null;
       live.current = { player: null, progress: null };
       setPlayer(null);
+      setTeacher(null);
+      shelve([]);
       setProgress(null);
       book.current = {};
       setLessons({});
@@ -121,6 +150,46 @@ export function useAppData(): AppData {
         return true;
       },
       clearPin: (p) => { setPin(store(), p.id, null); setPlayers(listPlayers(store())); },
+      teachers, teacher, rooms,
+      createTeacher: (name, pin) => { const t = addTeacher(store(), name, pin); setTeachers(listTeachers(store())); enter(t); },
+      logInTeacher: (t, pin) => {
+        if (!checkTeacherPin(store(), t.id, pin)) return false;
+        enter(t);
+        return true;
+      },
+      logOutTeacher: () => enter(null),
+      clearTeacherPin: (t) => { setTeacherPin(store(), t.id, null); setTeachers(listTeachers(store())); },
+      removeTeacher: (t) => { forget(); deleteTeacher(store(), t.id); setTeachers(listTeachers(store())); },
+      assign: (p, problem, note) => {
+        if (!teacher || !problemById(problem)) return;
+        addRoom(store(), teacher.id, p, problem, note.trim().slice(0, 300));
+        shelve(loadRooms(store(), { teacher: teacher.id }));
+      },
+      replyInRoom: (id, text) => {
+        const r = shelf.current.find((x) => x.id === id);
+        if (!teacher || !r) return;
+        saveRoom(store(), id, teacherReply(r.state, text));
+        shelve(loadRooms(store(), { teacher: teacher.id }));
+      },
+      removeRoom: (id) => {
+        if (!teacher || !shelf.current.some((x) => x.id === id)) return;
+        deleteRoom(store(), id);
+        shelve(loadRooms(store(), { teacher: teacher.id }));
+      },
+      roomAct: (id, action) => {
+        const r = shelf.current.find((x) => x.id === id);
+        const problem = r && problemById(r.problem);
+        if (!r || !problem || !live.current.player) return true;
+        if (action.type !== 'draft') hush();
+        const now = roomFits(problem, r.state) ? r.state : newRoom();
+        const result = roomStep(problem, now, action);
+        if (result === null) return true;
+        const next = result === 'support' ? { ...now, reason: '' } : result;
+        // Saved before it is shown, so closing the app loses nothing.
+        saveRoom(store(), id, next);
+        shelve(shelf.current.map((x) => (x.id === id ? { ...x, state: next } : x)));
+        return result !== 'support';
+      },
       lessons,
       lessonAct: (id, action) => {
         const l = lessonById(id);
@@ -214,10 +283,11 @@ export function useAppData(): AppData {
         deleteEverything(store());
         clearCopies();
         setPlayers([]);
+        setTeachers([]);
       },
       refresh: () => setPlayers(listPlayers(store())),
     };
-  }, [players, player, progress, error, flush, put, liveCode, lessons]);
+  }, [players, player, progress, error, flush, put, liveCode, lessons, teachers, teacher, rooms]);
 }
 
 export const AppContext = createContext<AppData | null>(null);

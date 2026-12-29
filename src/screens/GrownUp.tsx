@@ -17,7 +17,7 @@ import { shownName } from './Login';
 import { ProgressView } from './Progress';
 
 /** A quick sum keeps young children away from deleting and sharing. It is not a security lock. */
-function Check({ onPass, onBack }: { onPass: () => void; onBack: () => void }) {
+export function Check({ onPass, onBack, why = 'This page can delete work and share files. To open it, answer this:' }: { onPass: () => void; onBack: () => void; why?: string }) {
   const [sum] = useState(() => [12 + Math.floor(Math.random() * 7), 6 + Math.floor(Math.random() * 3)]);
   const [text, setText] = useState('');
   const right = Number(text) === sum[0] * sum[1];
@@ -25,7 +25,7 @@ function Check({ onPass, onBack }: { onPass: () => void; onBack: () => void }) {
   return (
     <Screen top={<TopBar title="For grown-ups" onBack={onBack} />} footer={<Button label="Continue" disabled={!right} onPress={onPass} />}>
       <Heading>Please ask a grown-up</Heading>
-      <Say>This page can delete work and share files. To open it, answer this:</Say>
+      <Say>{why}</Say>
       <TextBox numeric label={`What is ${sum[0]} × ${sum[1]}?`} value={text} onChange={setText} />
     </Screen>
   );
@@ -54,11 +54,12 @@ function GrownUpPage({ onBack }: { onBack: () => void }) {
       <Heading>What this app does</Heading>
       <Say>Short lessons in maths, science, humanities and social sciences. In each one an AI buddy makes a mistake. The student finds it, practises, and teaches the idea back. The buddy asks questions and never gives the answer.</Say>
       <Say>{`The characters are not people. ${LIVE_ADDRESS ? 'They follow written rules, unless you turn on the live AI crew below.' : 'In this version they follow written rules and do not use an online AI service.'}`}</Say>
+      <Say>In homework, a teacher gives a student a problem to share with a subject agent. The agent does its part only after the student has answered and given a reason. A teacher who logs in on this phone can read that homework.</Say>
       <Heading style={{ fontSize: 21 }}>Privacy</Heading>
       <Say>Nicknames, answers and progress stay on this phone. There are no online accounts, adverts or tracking. The PIN only keeps other children out. It is not strong security.</Say>
       <Say>{LIVE_ADDRESS ? 'This version can use the internet, only for the live AI crew. That is off until you turn it on. Android backup is turned off.' : 'The release version of this app has no internet permission, and Android backup is turned off.'}</Say>
       {LIVE_ADDRESS ? <LiveCrew /> : null}
-      <Say>Something leaves the app only if you tap “Save file” or “Save or show a teacher”, and then choose where to send it. Those files contain what the student wrote.</Say>
+      <Say>Something leaves the app only if you tap “Save file” or “Save or show a teacher”, and then choose where to send it. Those files contain what the student wrote. Homework is not included.</Say>
       <Say>If a student writes something that sounds like distress, the app stops and suggests talking to a trusted adult. It is a simple word check. It can miss things, and it cannot tell you.</Say>
       <Heading style={{ fontSize: 21 }}>Students and progress</Heading>
       <Small>“Strong” means nearly every practice question was right without a hint. It is a guide for what to do next, not a mark, so please do not use it to judge a child.</Small>
@@ -77,9 +78,16 @@ function GrownUpPage({ onBack }: { onBack: () => void }) {
           <Button kind="danger" label={`Delete ${shownName(p)}`} onPress={() => sure('Delete this student?', 'Their answers, progress and learning model will be removed from this phone. This cannot be undone.', () => { app.removePlayer(p); setMessage('Deleted.'); })} />
         </Card>
       ))}
+      {app.teachers.map((t) => (
+        <Card key={`t${t.id}`}>
+          <Heading style={{ fontSize: 19 }}>{t.name}, teacher</Heading>
+          {t.hasPin ? <Button kind="plain" label="Remove the PIN" onPress={() => { app.clearTeacherPin(t); setMessage(`${t.name} can now log in without a PIN.`); }} /> : null}
+          <Button kind="danger" label={`Delete ${t.name}`} onPress={() => sure('Delete this teacher?', 'All homework from this teacher, with the work of the students in it, will be removed from this phone. This cannot be undone.', () => { app.removeTeacher(t); setMessage('Deleted.'); })} />
+        </Card>
+      ))}
       <Button kind="plain" label="Load a save file" onPress={load} />
       {message ? <Say>{message}</Say> : null}
-      {app.players.length ? <Button kind="danger" label="Delete everything" onPress={() => sure('Delete everything?', 'Every student on this phone will be removed. This cannot be undone.', () => { app.removeAll(); setMessage('Everything was deleted.'); })} /> : null}
+      {app.players.length || app.teachers.length ? <Button kind="danger" label="Delete everything" onPress={() => sure('Delete everything?', 'Every student and teacher on this phone will be removed. This cannot be undone.', () => { app.removeAll(); setMessage('Everything was deleted.'); })} /> : null}
       <Small>Tested with software and simulated students. It has not been shown to improve learning.</Small>
     </Screen>
   );

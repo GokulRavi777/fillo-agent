@@ -30,6 +30,7 @@ The offline release has no internet permission, so the dotted line cannot be use
 ## Main parts
 | Part | File | Job |
 |---|---|---|
+| Homework Room | `src/core/room.ts`, `src/homework/` | Turn-taking between a student and an agent, the agent's notebook, and ten problems as plain data |
 | Lessons | `src/core/lesson.ts`, `src/lessons/` | The lesson steps, and 36 lessons as plain data |
 | Learning path | `src/core/pathway.ts` | Chooses the next lesson and sums up progress |
 | Simulation | `src/core/simulation.ts` | Works out what happens each day. The only source of facts |

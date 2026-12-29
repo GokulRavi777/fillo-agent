@@ -1,5 +1,5 @@
 // Choosing a student, the PIN, and making a new student. Everything stays on the phone.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Level } from '../core/mission';
 import { tidyName } from '../core/pin';
@@ -15,7 +15,7 @@ import { LEVELS, levelName } from './levels';
 
 export const shownName = (p: Player): string => p.name || avatarName(p.avatar);
 
-function Keypad({ onDone, onType }: { onDone: (pin: string) => void; onType?: () => void }) {
+export function Keypad({ onDone, onType }: { onDone: (pin: string) => void; onType?: () => void }) {
   const [pin, setPin] = useState('');
   const press = (k: string) => {
     onType?.();
@@ -43,16 +43,17 @@ function Keypad({ onDone, onType }: { onDone: (pin: string) => void; onType?: ()
   );
 }
 
-export function Login({ onGrownUp }: { onGrownUp: () => void }) {
+export function Login({ onGrownUp, onTeacher }: { onGrownUp: () => void; onTeacher: () => void }) {
   const app = useApp();
   const [adding, setAdding] = useState(false);
   const [who, setWho] = useState<Player | null>(null);
-  if (who) return <Unlock player={who} onBack={() => setWho(null)} onGrownUp={onGrownUp} />;
+  if (who) return <Unlock name={shownName(who)} picture={<Avatar id={who.avatar} size={84} />} tryPin={(pin) => app.logIn(who, pin)} onBack={() => setWho(null)} onGrownUp={onGrownUp} />;
   if (adding) return <SignUp onBack={() => setAdding(false)} />;
   const none = app.players.length === 0;
   return (
     <Screen footer={<>
       <Button kind={none ? 'main' : 'plain'} label={none ? 'Get started' : 'New student'} onPress={() => setAdding(true)} />
+      <Button kind="plain" label="I am a teacher" onPress={onTeacher} />
       <Button kind="plain" label="For grown-ups" onPress={onGrownUp} />
     </>}>
       <View style={s.hero}>
@@ -78,8 +79,7 @@ export function Login({ onGrownUp }: { onGrownUp: () => void }) {
   );
 }
 
-function Unlock({ player, onBack, onGrownUp }: { player: Player; onBack: () => void; onGrownUp: () => void }) {
-  const app = useApp();
+export function Unlock({ name, picture, tryPin, onBack, onGrownUp }: { name: string; picture?: ReactNode; tryPin: (pin: string) => boolean; onBack: () => void; onGrownUp: () => void }) {
   const [wrong, setWrong] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   useAnnounce(note);
@@ -87,9 +87,9 @@ function Unlock({ player, onBack, onGrownUp }: { player: Player; onBack: () => v
   const stuck = wrong >= 5;
   return (
     <Screen top={<TopBar title="Log in" onBack={onBack} />} footer={stuck ? <Button label="For grown-ups" onPress={onGrownUp} /> : null}>
-      <View style={s.center}><Avatar id={player.avatar} size={84} /><Heading>Hi, {shownName(player)}!</Heading>
+      <View style={s.center}>{picture}<Heading>Hi, {name}!</Heading>
         <Text style={[s.note, note && s.noteBad]}>{stuck ? 'Ask a grown-up to remove the PIN on their page.' : (note ?? 'Type your 4-number PIN')}</Text></View>
-      {stuck ? null : <Keypad onType={() => setNote(null)} onDone={(pin) => { if (!app.logIn(player, pin)) { setWrong(wrong + 1); setNote('That is not it. Try again.'); } }} />}
+      {stuck ? null : <Keypad onType={() => setNote(null)} onDone={(pin) => { if (!tryPin(pin)) { setWrong(wrong + 1); setNote('That is not it. Try again.'); } }} />}
     </Screen>
   );
 }

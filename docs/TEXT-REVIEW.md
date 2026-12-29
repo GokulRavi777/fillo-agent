@@ -1095,6 +1095,109 @@ Tell needs from wants when you choose.
 - A coat is a want in the hot summer. When is it a need? **When it is very cold** / When it is pretty / When it is new. *Hint:* When would you be in danger without it? *Why:* A need can depend on where you are.
 - **Teach it.** Dev asks: what should I buy first? **Things I need to live.** / The shiniest thing. / Everything I see.. *Hint:* What did Dev have to buy before the toy?
 
+# Homework Room
+File: `src/homework/problems.ts`. The right answer is in bold.
+
+## Maths, leaders: Which phone plan?
+Plan A costs ₹120 a month plus ₹10 for each GB. Plan B costs ₹200 a month plus ₹6 for each GB. Your cousin uses 30 GB a month. Which plan should they choose, and when would the other be better?
+
+- **Write plan A.** Which expression gives the monthly cost of plan A for g GB? **120 + 10g** / 130g / 10 + 120g. *Hints:* Which cost is paid once, and which grows with every GB? / Try 2 GB. What would plan A cost, and which expression agrees? *Example:* A taxi costs ₹50 to start and ₹8 for each km. For k km it costs 50 + 8k. *Asks for the reason:* How did you decide which number goes with g?
+- **Agent does "Write plan B":** I used your idea of a fixed part and a part that grows. Plan B is 200 + 6g. Now we can compare them.
+- **Find the balance.** At how many GB do the two plans cost the same? **20** GB. *Hints:* What is true about the two costs when the plans are equal? / Plan B starts higher but grows more slowly. How much of the gap closes with each GB? *Example:* If 50 + 8k = 80 + 5k, the gap of 30 closes by 3 each km, so k = 10. *Asks for the reason:* What did you do to the two expressions to find that?
+- **Agent does "Check both plans":** I put your number into both plans. Each one costs ₹320, so they do balance there.
+- **Decide.** Which plan is right for your cousin, at 30 GB? **Plan B is cheaper** / Plan A is cheaper / They cost the same. *Hints:* Is your cousin above or below the balance point? / After the balance point, which plan grows more slowly? *Example:* If two taxis cost the same at 10 km, then on a longer trip the one with the lower price per km wins. *Asks for the reason:* What happens to the two costs after the balance point?
+- **Explain it.** Your cousin asks, "So which plan is best?" Explain it so they could choose again next year. The agent may ask: At what point does the best choice change? What if they used much less data?
+
+## Maths, leaders: How tall is the tree?
+You cannot climb the tree. A stick 1.5 m tall has a shadow 2 m long. At the same moment, the shadow of the tree is 12 m long. How tall is the tree?
+
+- **Find the link.** Why can the stick tell us about the tree? **The sun meets both at the same angle** / They have the same height / Their shadows have the same length. *Hints:* What is the same for both of them at that moment? / Picture the two triangles made by height, shadow and sunlight. What do they share? *Example:* Two photos of one door, small and large, have different sizes but the same shape. *Asks for the reason:* What does that tell you about the two triangles?
+- **Agent does "Use the stick":** You showed the triangles have the same shape. For the stick, height ÷ shadow is 1.5 ÷ 2 = 0.75.
+- **Find the height.** How tall is the tree? **9** m. *Hints:* What does the ratio from the stick mean for the tree? / The shadow of the tree is several times longer. What must happen to the height? *Example:* If a 1 m stick has a 4 m shadow, a pole with a 20 m shadow is 5 m tall. *Asks for the reason:* How did you get from the shadow to the height?
+- **Agent does "Check it backwards":** I checked your height the other way. 9 ÷ 12 = 0.75, the same as the stick.
+- **Later that day.** An hour later the shadow of the stick is 3 m. How long is the shadow of the tree now? **18** m. *Hints:* Which things changed in that hour, and which stayed the same? / What is the new ratio for the stick? *Example:* If a 1 m stick now has a 5 m shadow, then the shadow is five times the height for everything nearby. *Asks for the reason:* What did you keep the same, and what did you change?
+- **Explain it.** Explain to a friend how to measure any tall thing with a stick, and when it would fail. The agent may ask: Why does the stick work at all? When would this method go wrong?
+
+## Science, leaders: Will the car stop?
+A car moves at 20 m/s. A ball rolls into the road 45 m ahead. The driver takes 0.5 s to react, then the brakes slow the car by 5 m/s every second. Does it stop before the ball?
+
+- **The first half second.** What does the car do while the driver is reacting? **It keeps moving at 20 m/s** / It starts to slow down / It stops at once. *Hints:* Is any new force acting on the car before the brakes are pressed? / What does an object do when the forces on it do not change? *Example:* A ball rolling on smooth ice carries on at a steady speed until something pushes on it. *Asks for the reason:* What would have to happen for its speed to change?
+- **Agent does "Thinking distance":** Because you said the speed stays steady, I can work it out: 20 × 0.5 = 10 m before the brakes even start.
+- **Braking time.** After the brakes are pressed, how many seconds does the car take to stop? **4** s. *Hints:* How much speed must the car lose altogether? / It loses the same amount each second. How many seconds until nothing is left? *Example:* A bicycle at 6 m/s that loses 2 m/s every second stops in 3 seconds. *Asks for the reason:* How did you use the 5 m/s in that?
+- **Agent does "Braking distance":** The speed falls evenly from 20 to 0, so the average is 10 m/s. In your time that is 40 m.
+- **Decide.** Does the car stop before the ball? **No, it needs 50 m** / Yes, it needs 40 m / Yes, it needs 10 m. *Hints:* Which distances does the car cover from the moment the ball appears? / Did you count the time before the brakes were pressed? *Example:* If you walk 3 m before you notice your friend and 6 m after, you have walked both parts. *Asks for the reason:* Which parts of the journey did you count?
+- **Explain it.** Explain why a driver who looks at a phone needs far more road to stop, even with perfect brakes. The agent may ask: What changes when the driver is not looking? What is the car doing during that extra time?
+
+## Science, leaders: The plant that wilted in wet soil
+Two pots hold the same kind of plant in the same place. Both get the same amount of water, but the water for pot B is very salty. In two days the plant in pot B wilts, although its soil is still wet. Why?
+
+- **Find the difference.** Which difference between the pots can explain the wilting? **The salt in the water** / The amount of water / The kind of plant. *Hints:* What was kept the same in both pots? / Cross out everything that matches in the two pots. What is left? *Example:* If two cakes differ only in the oven they used, look at the oven first. *Asks for the reason:* How do you know it is not one of the others?
+- **Agent does "Rule out dryness":** The soil in pot B is still wet, so it did not simply run out of water. With your clue, I will look at the roots.
+- **Follow the water.** The soil water is now saltier than the root cells. Which way does the water move? **Out of the root cells** / Into the root cells / It does not move. *Hints:* Water crosses the cell membrane towards which side: more salty or less salty? / What happens to cucumber slices when you sprinkle salt on them? *Example:* Raisins in plain water swell up, because water moves towards the sugary side. *Asks for the reason:* What makes the water go that way?
+- **Agent does "Link to wilting":** Now I can add my part. Cells that lose water lose their firmness, so stems and leaves go limp.
+- **Help the plant.** What is the best first way to help the plant? **Rinse the soil with fresh water** / Give it more of the salty water / Add plenty of fertiliser. *Hints:* What do you need to change about the water around the roots? / Which choice would make the soil water less salty? *Example:* If soup is too salty, adding plain water makes each spoonful less salty. *Asks for the reason:* How would that change the direction of the water?
+- **Explain it.** A farmer near the sea says, "My field is wet, so my plants cannot be thirsty." What would you explain? The agent may ask: What might be in the water near the sea? What does that do to the water in the roots?
+
+## Humanities, leaders: Is the article fair?
+A school magazine says: "Phones ruin sleep. I asked 20 of my friends, and most of those who use phones at night said they feel tired. So the school should ban phones." How strong is this argument?
+
+- **Find the main claim.** Which sentence is the claim that everything else is meant to support? **The school should ban phones** / I asked 20 of my friends / Most said they feel tired. *Hints:* Which sentence tells people what to do or believe? / One part starts with "so". What does that word usually signal? *Example:* In "It is cloudy, so take an umbrella", the advice is the claim and the clouds are the reason. *Asks for the reason:* What job do the other sentences do?
+- **Agent does "Lay out the argument":** You separated the claim from its support. I set it out: a small survey, then "phones ruin sleep", then your claim at the end.
+- **Test the evidence.** What is the most serious weakness in the survey? **The friends may not represent the whole school** / The survey was done by a student / The answers were not in a table. *Hints:* Who was asked, and who was left out? / Would another group in the school give the same answers? *Example:* Asking only the football team about the best sport tells you little about everyone else. *Asks for the reason:* Why does it matter who was asked?
+- **Agent does "Add a second doubt":** I will add one from my side. Being tired and using a phone happened together, but that alone does not show which caused which.
+- **Make it stronger.** Which change would improve the evidence most? **Ask students picked at random from every class** / Ask 20 more friends / Use stronger words. *Hints:* Which weakness did you find, and which choice repairs it? / Would more answers help if they come from the same kind of people? *Example:* To learn what a whole pot of dal tastes like, stir it first and then taste a spoonful. *Asks for the reason:* How does that repair the weakness you found?
+- **Explain it.** Write to the author. Say what is good, what is weak and what to do next. The agent may ask: What is weak about the evidence? What could the author do next?
+
+## Social Sciences, leaders: The price of tomatoes
+Floods destroy many tomato fields. The price jumps from ₹30 to ₹90 a kg. Some people want a law that no one may charge more than ₹40. Would it help?
+
+- **Why did it rise?.** What did the flood change first? **There are fewer tomatoes to sell** / People want more tomatoes / Shops became greedy. *Hints:* What was destroyed, and who usually sells it? / Did the flood change how hungry people are, or how much there is? *Example:* When a train is cancelled, the next one is crowded because there are fewer seats, not more travellers. *Asks for the reason:* How does that push the price up?
+- **Agent does "Name the change":** Economists call what you described a fall in supply. The same buyers now compete for less, so sellers can ask for more.
+- **Test the law.** At a top price of ₹40, what would most likely happen? **More people want tomatoes than there are tomatoes** / Every family gets enough tomatoes / Farmers send more tomatoes. *Hints:* Does the law grow any new tomatoes? / At a low price, what do buyers do, and what do farmers do? *Example:* If concert tickets cost far too little, they sell out in minutes and many people get none. *Asks for the reason:* What happens to buyers and to sellers at that price?
+- **Agent does "Count who gains":** I looked at the other side. A family that does find tomatoes pays ₹50 less for each kg. So some gain and some get none.
+- **Find a better idea.** Which idea helps poorer families without lowering what farmers earn? **Give poorer families money for food** / Lower the top price again / Stop farmers selling in other towns. *Hints:* Who pays for each idea? / Which choice leaves the price farmers receive alone? *Example:* A bus pass for students helps them travel without cutting the pay of the driver. *Asks for the reason:* What does it do for the farmer, and what does it do for the family?
+- **Explain it.** A friend says, "Just make tomatoes cheap by law." Give a fair answer with both sides. The agent may ask: What could go wrong with the law? Who might the law help?
+
+## Maths, builders: The class trip
+27 students and 3 teachers go on a trip. Each van has 12 seats and costs ₹800. Everyone pays the same. How much does each person pay?
+
+- **Count the people.** How many people need a seat? **30** people. *Hints:* Who is going on the trip? / Did you count every person who needs a seat, not only the students? *Example:* For 10 players and 2 coaches, you need 12 seats. *Asks for the reason:* Which groups did you count?
+- **Agent does "Fill the vans":** You counted everyone, so I can fill vans: 30 ÷ 12 is 2 full vans, with 6 people left over.
+- **How many vans?.** How many vans do we need? **3** vans. *Hints:* What happens to the people who are left over? / Can a van go with some empty seats? *Example:* If 9 eggs go in boxes of 4, two boxes are full and one egg still needs a box. So you need another box. *Asks for the reason:* What did you do about the people left over?
+- **Agent does "Add up the cost":** Your number of vans times ₹800 is ₹2,400. That is for everyone together.
+- **Share the cost.** How much does each person pay? **80** ₹. *Hints:* How many people share the cost? / Which sum shares an amount equally? *Example:* If 4 friends share a ₹200 pizza, each pays ₹50. *Asks for the reason:* How did you share it out?
+- **Explain it.** Your friend says 2 vans are enough, because 30 ÷ 12 is about 2. Explain what you think. The agent may ask: Who would not get a seat? So what should we do about it?
+
+## Science, builders: Keep the ice cold
+Three cups hold ice. One is wrapped in wool, one in paper, and one has nothing. The ice melts in 40 minutes with wool, 25 with paper and 20 with nothing. Why? And would wool keep tea hot?
+
+- **Make it fair.** What must be the same in all three cups to make the test fair? **The amount of ice** / The wrapping / The melting time. *Hints:* What are we testing, and what could spoil the test? / If one cup had a tiny piece of ice, could we trust the result? *Example:* To see which shoes are fastest, the same runner must run the same distance. *Asks for the reason:* What could go wrong if it was different?
+- **Agent does "Order the results":** The test is fair, so I put the times in order: 20, 25, 40. The wool cup kept its ice the longest.
+- **What wool does.** What does the wool do? **It slows the heat going in** / It makes the ice colder / It lets more heat in. *Hints:* Where does the heat that melts the ice come from? / Does wool have any cold of its own? *Example:* A closed door does not make a room quiet by itself. It slows the noise coming in. *Asks for the reason:* Where does the heat come from, and what is in its way?
+- **Agent does "Name the science":** That is called insulation. Wool holds tiny pockets of air, and heat moves through still air slowly.
+- **Now try tea.** Would wool help to keep a cup of tea hot? **Yes, it slows the heat going out** / No, wool only keeps things cold / Yes, wool makes heat. *Hints:* Which way does heat move when the cup is hotter than the room? / Does wool care which way the heat is going? *Example:* A wall slows people walking in, and it slows people walking out too. *Asks for the reason:* Which way is the heat moving this time?
+- **Explain it.** Your little cousin says, "Sweaters are warm, so they will melt my ice cream." What would you tell them? The agent may ask: What does the sweater do to heat? So what would happen to the ice cream?
+
+## Humanities, builders: What Ravi did not say
+Read this: Ravi looked at the empty bowl. He tipped half his rice into it and pushed it to his sister. "I ate at school," he said. Under the table, his stomach growled. What is really happening?
+
+- **Read the clue.** What does the last sentence tell us about Ravi? **He is still hungry** / He feels ill / He is angry. *Hints:* What does a stomach do when it needs food? / Do his words and his body tell the same story? *Example:* If someone says "I am fine" with tears in their eyes, their eyes tell you more. *Asks for the reason:* Which words in the story show you that?
+- **Agent does "Compare the clues":** I put your clue next to his words. He says he ate, but his body says something else. So his words are not the whole truth.
+- **Find the reason.** Why does he say he ate at school? **So his sister will take the rice** / So his sister will leave / Because he hates rice. *Hints:* What did he do with his rice just before he spoke? / How might his sister feel if she knew the truth? *Example:* A father says "I am not tired" and carries a sleepy child home. *Asks for the reason:* What did he do that helps you know?
+- **Agent does "Collect the evidence":** Here is what I collected: the empty bowl, the half he gave away, and what he said. They all point the same way.
+- **Choose a word.** Which word describes Ravi best? **Caring** / Greedy / Lazy. *Hints:* What did it cost him to do this? / Who does he think about first? *Example:* Someone who gives up a seat on a bus is thoughtful. We know it from what they do. *Asks for the reason:* Which thing he did shows that?
+- **Explain it.** The writer never says how Ravi feels about his sister. Explain how we can still tell. The agent may ask: What did he do? What was he hiding from her?
+
+## Social Sciences, builders: Fix the park
+A town has ₹10,000 for its park. Lights cost ₹5,000, swings cost ₹6,000 and benches cost ₹3,000. In a survey, 40 people want lights, 25 want swings and 15 want benches. What should the town do?
+
+- **Read the survey.** Each person chose one thing. How many people answered? **80** people. *Hints:* Where in the question can you see how many people chose each thing? / Did you count all three groups? *Example:* If 5 people pick tea and 7 pick milk, 12 people answered. *Asks for the reason:* Which numbers did you put together?
+- **Agent does "Compare the groups":** With your total I can compare. Lights got 40 votes, which is half of everyone who answered.
+- **Spend the money.** Which plan fits the money and gives the most people what they want? **Lights and benches** / Swings and benches / Lights and swings. *Hints:* What does each pair cost together? / Of the plans that fit, how many people does each one please? *Example:* With ₹50, you can buy a ₹30 book and a ₹15 pen, but not two books. *Asks for the reason:* How did you check the money and the people?
+- **Agent does "Check the budget":** Your plan costs ₹8,000. That leaves ₹2,000 for repairs.
+- **Who is missing?.** Who should the town also ask before it decides? **People who did not answer the survey** / Only the people who won / People in another country. *Hints:* Whose voices are not in the numbers? / Who uses the park but might not see a survey? *Example:* If only the front row votes for a film, the back row may be unhappy. *Asks for the reason:* Why does it matter if they are left out?
+- **Explain it.** Speak at the town meeting. Say what you would do, and why it is fair. The agent may ask: What would you buy? Why is that a fair choice?
+
 # Distress message
 File: `src/core/safety.ts`. An adult should check the wording and phone numbers.
 
